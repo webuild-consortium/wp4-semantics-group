@@ -324,6 +324,10 @@
                     "@id": "https://w3id.org/ebwv#employee",
                     "@type": "@id"
                 },
+                "hasSite": {
+                    "@id": "https://w3id.org/ebwv#hasSite",
+                    "@type": "@id"
+                },
                 "identifier": "https://w3id.org/ebwv#identifier",
                 "jurisdiction": {
                     "@id": "https://w3id.org/ebwv#jurisdiction",
@@ -1125,16 +1129,7 @@
                 },
                 "scopeOfPower": {
                     "@id": "https://w3id.org/ebwv#scopeOfPower",
-                    "@type": "@vocab",
-                    "@context": {
-                        "FormationOfCompanies": "https://w3id.org/ebwv#FormationOfCompanies",
-                        "ConstitutionOfCompanies": "https://w3id.org/ebwv#ConstitutionOfCompanies",
-                        "RegistrationAndClosingOfBranches": "https://w3id.org/ebwv#RegistrationAndClosingOfBranches",
-                        "CrossBoarderConversions": "https://w3id.org/ebwv#CrossBoarderConversions",
-                        "CrossBoarderMergers": "https://w3id.org/ebwv#CrossBoarderMergers",
-                        "CrossBorderDivisions": "https://w3id.org/ebwv#CrossBorderDivisions",
-                        "@vocab": "ebwv:INVALID_VALUE:"
-                    }
+                    "@type": "@id"
                 }
             }
         },
@@ -1243,7 +1238,7 @@
                 }
             }
         },
-        "ScopeOfPower": "https://w3id.org/ebwv#ScopeOfPower",
+        "EuScopeOfPower": "https://w3id.org/ebwv#EuScopeOfPower",
         "Share": {
             "@id": "https://w3id.org/ebwv#Share",
             "@context": {

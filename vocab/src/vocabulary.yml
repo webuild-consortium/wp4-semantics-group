@@ -1947,10 +1947,10 @@ class:
             "issuer": "did:key:$publicKeyOfIssuer$"
           }
 
-  - id: ScopeOfPower
+  - id: EuScopeOfPower
     label: scope of power
-    comment: the scope of power delegated to a mandatee in the context of representing a company
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower
+    comment: the scope of power delegated to a mandatee in the context of representing a company in the cases defined in European Union company law Directive (EU) 2017/1132 amended by DIRECTIVE (EU) 2019/2121
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/euscopeofpower
 
   - id: Share
     label: share
@@ -2067,7 +2067,7 @@ individual:   # code lists
 
   - id: ConstitutionOfCompanies
     label: constitution of companies
-    type: ScopeOfPower
+    type: EuScopeOfPower
     comment: Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies
 
@@ -2078,19 +2078,19 @@ individual:   # code lists
 
   - id: CrossBoarderConversions
     label: cross boarder conversions
-    type: ScopeOfPower
+    type: EuScopeOfPower
     comment: All legal transactions regarding cross-border conversions involving the Company.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/crossboarderconversions
 
   - id: CrossBoarderMergers
     label: cross boarder mergers
-    type: ScopeOfPower
+    type: EuScopeOfPower
     comment: All legal transactions regarding cross border mergers involving the Company.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/crossboardermergers
 
   - id: CrossBorderDivisions
     label: cross border divisions
-    type: ScopeOfPower
+    type: EuScopeOfPower
     comment: All legal transactions regarding cross border divisions involving the Company
     defined_by: https:/w3id.org/ebwv/terminology#/concept/crossborderdivisions
 
@@ -2151,7 +2151,7 @@ individual:   # code lists
 
   - id: FormationOfCompanies
     label: formation of companies
-    type: ScopeOfPower
+    type: EuScopeOfPower
     comment: The formation of companies.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/sopeofpower
 
@@ -2195,7 +2195,7 @@ individual:   # code lists
 
   - id: RegistrationAndClosingOfBranches
     label: registration and closing of branches
-    type: ScopeOfPower
+    type: EuScopeOfPower
     comment: Registration and closure of branches of the Company.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/registrationandclosingofbranches
 
@@ -2845,13 +2845,6 @@ property:
 
   - id: hasAddress
     label: hasAddress
-    domain: Site
-    range: Address
-    comment: the address of an entity, provided the address is not of a specific type like registered address or temporary address
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/hasaddress
-
-  - id: hasAddress
-    label: hasAddress
     domain:
       - Site
       - Residency
@@ -2891,6 +2884,7 @@ property:
     domain:
       - SocialSecurityContribution
       - QmsCertificate
+      - EconomicOperator
     range: Site
     comment: a place, premises or location at which an organisation is present or located
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/site
@@ -3698,28 +3692,7 @@ property:
   - id: scopeOfPower
     label: scope of power
     domain: PowerOfAttorney
-    range: ScopeOfPower
-    one_of:
-      - FormationOfCompanies
-      - ConstitutionOfCompanies
-      - RegistrationAndClosingOfBranches
-      - CrossBoarderConversions
-      - CrossBoarderMergers
-      - CrossBorderDivisions
-    comment: The scope of the power given to a mandatee.
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower
-
-  - id: scopeOfPower
-    label: scope of power
-    domain: PowerOfAttorney
-    range: ScopeOfPower
-    one_of:
-      - FormationOfCompanies
-      - ConstitutionOfCompanies
-      - RegistrationAndClosingOfBranches
-      - CrossBoarderConversions
-      - CrossBoarderMergers
-      - CrossBorderDivisions
+    range: EuScopeOfPower
     comment: The scope of the power given to a mandatee.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower
 
