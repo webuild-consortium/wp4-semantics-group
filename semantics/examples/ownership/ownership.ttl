@@ -1,4 +1,5 @@
 @prefix ex: <https://example.org/ownership-pattern/> .
+@prefix ebwv: <https://w3id.org/ebwv#> .
 @prefix ebwsm: <https://w3id.org/ebwv/semantic-model#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -9,7 +10,7 @@
 # Unknown interval bounds and ownership percentages are deliberately omitted.
 ex:soleProprietorshipUndividedEstate a ebwsm:LegalForm ;
     rdfs:label "Eenmanszaak met meerdere eigenaren (onverdeelde boedel)"@nl .
-ex:bv a ebwsm:LegalForm ; rdfs:label "BV"@nl .
+ex:bv a ebwsm:LegalPerson ; rdfs:label "BV"@nl .
 
 ex:bicycleService a prov:Organization ;
     rdfs:label "Fietsenservice Jansen"@nl ;
@@ -26,7 +27,7 @@ ex:period1 a dcterms:PeriodOfTime .
 ex:period2 a dcterms:PeriodOfTime .
 
 ex:braindex a prov:Organization ; rdfs:label "Braindex"@nl ; ebwsm:hasLegalForm ex:bv .
-ex:binkHolding a prov:Organization ; rdfs:label "Bink beheer BV"@nl ;
+ex:binkHolding a prov:Organization, ebwv:LegalPerson ; rdfs:label "Bink beheer BV"@nl ;
     ebwsm:hasLegalForm ex:bv ; owl:differentFrom ex:braindex .
 ex:shareholderRole a ebwsm:Shareholder ; ebwsm:hasContext ex:braindex .
 ex:shareholding a ebwsm:RoleFulfillment ;

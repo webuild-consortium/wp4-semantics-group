@@ -20,11 +20,11 @@ The [PROV-O SoftwareAgent definition](https://www.w3.org/TR/prov-o/#SoftwareAgen
 
 Bart initially requested `"Natural Person"@en-GB` as a `skos:altLabel` of `prov:Person`. The subsequent legal-context discussion showed that he wants to distinguish the human actor from the legal classification. The alternative label is withdrawn in the consolidated revision of 23 November 2026. The preferred label stays “Person” and the imported IRI and definition are unchanged.
 
-PROV Person denotes human Agents. A natural-person legal classification may describe that same human individual; distinguishing concepts does not establish different individual identities or disjoint classes. It also does not prove a global equivalence. LegalPerson must not be placed under PROV Person or treated as a legal-form code. The discussion's phrase “legal persons/legal subjects” was imprecise; Dutch *rechtspersoon* and *rechtssubject* are not synonyms. Any common juridical superclass and mappings to existing EBWV terms remain separately reviewable.
+PROV Person denotes human Agents. A natural-person legal classification may describe that same human individual; distinguishing concepts does not establish different individual identities or disjoint classes. It also does not prove a global equivalence. The published ebwv:LegalPerson must not be placed under PROV Person or treated as a legal-form code. The discussion's phrase “legal persons/legal subjects” was imprecise; Dutch *rechtspersoon* and *rechtssubject* are not synonyms. Any common juridical superclass and mappings to existing EBWV terms remain separately reviewable.
 
 The [WEBUILD terminology draft](https://sanastot.suomi.fi/terminology/webuild/concept/concept-6005) inspected on 23 November lists person/individual as synonyms and Agent as broader concept. That is terminology evidence, not approval of an OWL equivalence or of a hierarchy with a broad juridical Person parent. The local generated vocabulary has NaturalPerson and LegalPerson under LegalEntity and CredentialSubject, but predates the pinned reuse baseline. Neither source is silently changed.
 
-No local NaturalPerson or LegalPerson class, equivalence, subclass mapping, disjointness or profile constraint is added by this consolidation. See [the current legal-form and ownership conclusions](../../MODEL_STATUS.md#human-actor-legal-classification-and-legal-form).
+The 23 November consolidation introduced no local legal-person class. On 27 November the central model adopted `ebwsm:LegalPerson` for a category of legal forms. See [the current legal-form and ownership conclusions](../../MODEL_STATUS.md#human-actor-legal-classification-and-legal-form).
 
 ### Actor hierarchy
 
@@ -35,19 +35,21 @@ prov:Agent
   prov:SoftwareAgent   (imported)
 
 ebwv:Agent
-  ebwsm:Machine        (physical actor)
-  ebwsm:Software       (software actor)
+  ebwsm:MachineAgent     (physical actor)
+  ebwsm:SoftwareAgent    (running software instance)
 ```
 
-On 26 November 2026 Bart selected `ebwv:Agent` as the sole direct named superclass of `ebwsm:Machine`. A machine inherits the WEBUILD, FOAF and Dublin Core Agent types. The example payment terminal also qualifies as a PROV Agent through its explicit association with a payment activity.
+On 26 November 2026 Bart selected `ebwv:Agent` as the sole direct named superclass of `ebwsm:MachineAgent`. A machine inherits the WEBUILD, FOAF and Dublin Core Agent types. The example payment terminal also qualifies as a PROV Agent through its explicit association with a payment activity.
 
-Machine is an ebwv:Agent embodied in physical hardware that can autonomously execute predetermined processes under software control. “Autonomous” means that execution can proceed without step-by-step human intervention. It does not require the device to choose its own goals, and it does not make every passive hardware component an Agent.
+A machine agent is an ebwv:Agent embodied in physical hardware that can autonomously execute predetermined processes under software control. “Autonomous” means that execution can proceed without step-by-step human intervention. It does not require the device to choose its own goals, and it does not make every passive hardware component an Agent.
+
+Two robots can run separate instances of the same controller program. Each running instance can be described as an `ebwsm:SoftwareAgent`. The installed program is a software artifact. A parked robot can still qualify as a machine agent through its capacity to act.
 
 Bart's motivating examples are a payment terminal and an autonomous robot such as Optimus. These are examples of the intended physical-actor category, not assertions about a manufacturer's current capabilities or a particular product's legal status.
 
-`ebwsm:runsSoftwareAgent` links the machine to a separately represented executing software actor. A class-level all-values restriction on Machine types every such object as `ebwsm:Software`. Through `ebwv:Agent` it inherits the FOAF and Dublin Core Agent types. A PROV activity association can independently type either participant as a PROV Agent. The relation does not identify hardware and software, assert delegation, or automatically associate either actor with a particular activity.
+`ebwsm:runsSoftwareAgent` links the machine to a separately represented executing software actor. A class-level all-values restriction on `ebwsm:MachineAgent` types every such object as `ebwsm:SoftwareAgent`. Through `ebwv:Agent` it inherits the FOAF and Dublin Core Agent types. A PROV activity association can independently type either participant as a PROV Agent. The relation does not identify hardware and software, assert delegation, or automatically associate either actor with a particular activity.
 
-The link has no minimum or maximum count. Software-controlled operation is part of the Machine definition, but the model does not require a recorded SoftwareAgent link or imply that every piece of firmware is a responsible software actor. The physical character and execution capability are described in the definition, not automatically verified by the reasoner. No global domains/ranges, sibling-class disjointness, exhaustive partition, deployment-time model or generic software-asset class is introduced.
+The link has no minimum or maximum count. Software-controlled operation is part of the machine agent definition, but the model does not require a recorded SoftwareAgent link or imply that every piece of firmware is a responsible software actor. The physical character and execution capability are described in the definition, not automatically verified by the reasoner. No global domains/ranges, sibling-class disjointness, exhaustive partition, deployment-time model or generic software-asset class is introduced.
 
 The [synthetic example](../../examples/agents/machine-software.ttl) distinguishes the physical terminal/robot and running controller with separate IRIs and explicit inequality. Its activity associations are explicitly asserted rather than inferred from hosting. Do not type hardware as SoftwareAgent merely because it runs software, or assume those two IRIs denote the same thing.
 

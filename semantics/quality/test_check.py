@@ -21,6 +21,7 @@ class QualityChecks(unittest.TestCase):
         for term, kind in ((W.taxonomicDefinition, OWL.AnnotationProperty),
                            (W.legalDefinition, OWL.AnnotationProperty),
                            (W.businessDefinition, OWL.AnnotationProperty),
+                           (W.rationale, OWL.AnnotationProperty),
                            (W.Organization, OWL.Class),
                            (W.hasAddress, OWL.ObjectProperty),
                            (W.birthDate, OWL.DatatypeProperty)):
@@ -30,6 +31,43 @@ class QualityChecks(unittest.TestCase):
 
     def errors(self):
         return '\n'.join(check_graph(self.g)[0])
+
+    def justify(self, child, parent):
+        axiom = BNode()
+        for prop, value in ((RDF.type, OWL.Axiom), (OWL.annotatedSource, child),
+                            (OWL.annotatedProperty, RDFS.subClassOf), (OWL.annotatedTarget, parent),
+                            (W.rationale, Literal('The narrower class meets the broader definition.'))):
+            self.g.add((axiom, prop, value))
+        return axiom
+
+    def test_cross_namespace_rationale_must_match_each_asserted_axiom(self):
+        child = EBWV.Agent
+        parent = URIRef('http://xmlns.com/foaf/0.1/Agent')
+        other = URIRef('http://purl.org/dc/terms/Agent')
+        self.g.add((child, RDFS.subClassOf, parent))
+        self.g.add((child, RDFS.subClassOf, other))
+        self.g.add((child, W.rationale, Literal('Class annotation.')))
+        self.justify(parent, child)
+        self.assertEqual(2, self.errors().count('requires ebwsm:rationale'))
+        self.justify(child, parent)
+        self.assertIn(f'rdfs:subClassOf {other}:', self.errors())
+        self.justify(child, other)
+        self.assertEqual('', self.errors())
+
+    def test_cross_namespace_rationale_needs_text_on_an_owl_subclass_axiom(self):
+        child, parent = EBWV.Agent, URIRef('http://xmlns.com/foaf/0.1/Agent')
+        self.g.add((child, RDFS.subClassOf, parent))
+        axiom = self.justify(child, parent)
+        for value in (Literal('  '), Literal(0), URIRef('https://example.org/reason')):
+            with self.subTest(value=value):
+                self.g.set((axiom, W.rationale, value))
+                self.assertIn('requires ebwsm:rationale', self.errors())
+        self.g.set((axiom, W.rationale, Literal('Acting in a process qualifies.', lang='en-GB')))
+        self.g.set((axiom, OWL.annotatedProperty, OWL.equivalentClass))
+        self.assertIn('requires ebwsm:rationale', self.errors())
+        self.g.set((axiom, OWL.annotatedProperty, RDFS.subClassOf))
+        self.g.remove((axiom, RDF.type, OWL.Axiom))
+        self.assertIn('requires ebwsm:rationale', self.errors())
 
     def legal(self, text='Quoted definition.', lang='en-GB'):
         definition = Literal(text, lang=lang)
@@ -50,6 +88,7 @@ class QualityChecks(unittest.TestCase):
         self.g.bind('actors', URIRef(namespace))
         parent = URIRef(namespace + 'Organization')
         self.g.add((W.Organization, RDFS.subClassOf, parent))
+        self.justify(W.Organization, parent)
         self.g.add((W.Organization, W.businessDefinition, Literal('An actors:Organization.')))
         for reference in ('organization', 'foaf:Organization', 'actors:Organizations',
                           'actors:Organization.Member'):
@@ -82,6 +121,7 @@ class QualityChecks(unittest.TestCase):
 
     def test_owl_thing_and_anonymous_restriction_allow_a_base_definition(self):
         self.g.add((W.Organization, RDFS.subClassOf, OWL.Thing))
+        self.justify(W.Organization, OWL.Thing)
         self.g.add((W.Organization, RDFS.subClassOf, BNode()))
         self.assertEqual('', self.errors())
 
@@ -108,6 +148,21 @@ class QualityChecks(unittest.TestCase):
     def test_missing_preferred_label_is_rejected(self):
         self.g.remove((W.Organization, SKOS.prefLabel, None))
         self.assertIn('exactly one en-GB', self.errors())
+
+    def test_local_property_labels_start_with_lowercase_in_each_language(self):
+        for term, predicate, language in ((W.hasAddress, SKOS.prefLabel, 'nl'),
+                                          (W.birthDate, SKOS.altLabel, 'en-GB'),
+                                          (W.rationale, SKOS.altLabel, 'nl'),
+                                          (DCTERMS.temporal, SKOS.prefLabel, 'en-GB')):
+            with self.subTest(term=term):
+                if term == DCTERMS.temporal:
+                    self.g.add((term, RDF.type, OWL.ObjectProperty))
+                label = Literal('Example', lang=language)
+                self.g.add((term, predicate, label))
+                self.assertIn('property label must start with a lowercase letter', self.errors())
+                self.g.remove((term, predicate, label))
+                self.g.add((term, predicate, Literal('example', lang=language)))
+                self.assertEqual('', self.errors())
 
     def test_duplicate_preferred_label_in_same_language_is_rejected(self):
         self.g.add((W.Organization, SKOS.prefLabel, Literal('Organisation', lang='en-gb')))

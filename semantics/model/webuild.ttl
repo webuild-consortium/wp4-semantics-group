@@ -26,19 +26,19 @@ dcterms:source rdf:type owl:AnnotationProperty .
 
 # Definition annotations for the jointly developed model.
 ebwsm:taxonomicDefinition rdf:type owl:AnnotationProperty ;
-    skos:prefLabel "Taxonomic definition"@en-GB ;
+    skos:prefLabel "taxonomic definition"@en-GB ;
     ebwsm:taxonomicDefinition "An annotation property that associates a term with its taxonomic definition, naming its meaningful superclass or superproperty and distinguishing characteristics, or with a base definition for a class without a meaningful superclass or a property without a meaningful superproperty."@en-GB .
 
 ebwsm:legalDefinition rdf:type owl:AnnotationProperty ;
-    skos:prefLabel "Legal definition"@en-GB ;
+    skos:prefLabel "legal definition"@en-GB ;
     ebwsm:taxonomicDefinition "An annotation property that associates a term with an optional definition quoted verbatim from relevant legislation or regulations."@en-GB .
 
 ebwsm:businessDefinition rdf:type owl:AnnotationProperty ;
-    skos:prefLabel "Business definition"@en-GB ;
+    skos:prefLabel "business definition"@en-GB ;
     ebwsm:taxonomicDefinition "An annotation property that associates a term with an optional definition in everyday language."@en-GB .
 
 ebwsm:rationale a owl:AnnotationProperty ;
-    skos:prefLabel "Rationale"@en-GB ;
+    skos:prefLabel "rationale"@en-GB ;
     ebwsm:taxonomicDefinition "An annotation property that records why a modelling choice was made."@en-GB .
 
 # Local display label and source link for the imported Dublin Core interval.
@@ -57,15 +57,105 @@ ebwv:Agent a owl:Class ;
     owl:annotatedSource ebwv:Agent ;
     owl:annotatedProperty rdfs:subClassOf ;
     owl:annotatedTarget foaf:Agent ;
-    ebwsm:rationale "WEBUILD treats the ability to act, including being treated as acting within a process, as sufficient to qualify as a FOAF agent. A FOAF group may also be used simply to identify people together. For example, Piet and Noor are individually appointed and must both sign the same document. Describing them as a group gives no basis on its own for treating the group as an actor in that process. This supports asserting the subclass relationship in one direction."@en-GB .
+    ebwsm:rationale "The capacity to act or be treated as acting in a process qualifies a WEBUILD agent as a FOAF agent. A FOAF group may simply identify people together, so group membership alone does not establish that the group acts as a WEBUILD agent."@en-GB .
 
-ebwsm:Person a owl:Class ;
+[] a owl:AllDisjointClasses ;
+    owl:members ( foaf:Person foaf:Organization ) ;
+    dcterms:source <https://xmlns.com/foaf/spec/#term_Person> .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( foaf:Person foaf:Group ) ;
+    ebwsm:rationale "A person and a group of which that person is a member are distinct individuals. Piet and Noor can each be appointed personally and together form a group."@en-GB .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ebwsm:MachineAgent ebwsm:SoftwareAgent ebwsm:Organization ebwv:NaturalPerson ) .
+
+ebwv:LegalEntity a owl:Class ;
     rdfs:subClassOf ebwv:Agent ;
-    skos:prefLabel "Person"@en-GB ;
-    ebwsm:taxonomicDefinition "A person is an ebwv:Agent who is a human being."@en-GB .
+    skos:prefLabel "Legal entity"@en-GB, "Rechtssubject"@nl ;
+    skos:altLabel "Person"@en-GB, "Persoon"@nl ;
+    ebwsm:taxonomicDefinition "A legal entity is an ebwv:Agent that can hold rights and bear obligations under the applicable law."@en-GB ;
+    dcterms:source <https://w3id.org/ebwv#LegalEntity> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:LegalEntity ;
+    owl:annotatedProperty skos:altLabel ;
+    owl:annotatedTarget "Person"@en-GB ;
+    ebwsm:rationale "In a legal context, person can denote a bearer of rights and obligations, including a human being or a company. The applicable instrument determines its scope."@en-GB ;
+    dcterms:source <https://eur-lex.europa.eu/eli/reg/2023/1115/oj/eng#art_2> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:LegalEntity ;
+    owl:annotatedProperty skos:altLabel ;
+    owl:annotatedTarget "Persoon"@nl ;
+    ebwsm:rationale "In deze juridische betekenis kan een persoon drager van rechten en plichten zijn. De KVK Gegevenscatalogus gebruikt Persoon in die betekenis voor zowel natuurlijke als niet-natuurlijke personen."@nl ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, objecttype Persoon" .
+
+ebwsm:NotLegalEntity a owl:Class ;
+    rdfs:subClassOf ebwv:Agent ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf (
+        ebwv:Agent [ a owl:Class ; owl:complementOf ebwv:LegalEntity ]
+    ) ] ;
+    skos:prefLabel "Agent without legal subjectivity"@en-GB, "Agent zonder rechtssubjectiviteit"@nl ;
+    ebwsm:taxonomicDefinition "An agent without legal subjectivity is an ebwv:Agent that lacks the capacity to hold rights and bear obligations under the applicable law."@en-GB .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwsm:NotLegalEntity ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedTarget ebwv:Agent ;
+    ebwsm:rationale "The distinction concerns actors in a WEBUILD process. An object outside the agent hierarchy does not qualify merely because it lacks legal subjectivity."@en-GB .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ebwv:LegalEntity ebwsm:NotLegalEntity ) .
+
+ebwv:NaturalPerson a owl:Class ;
+    rdfs:subClassOf ebwv:Agent, ebwv:LegalEntity, foaf:Person ;
+    skos:prefLabel "Natural person"@en-GB, "Natuurlijk persoon"@nl ;
+    skos:altLabel "Person"@en-GB, "Persoon"@nl ;
+    ebwsm:taxonomicDefinition "A natural person is a legal entity that holds rights and bears obligations by virtue of being human."@en-GB ;
+    dcterms:source <https://w3id.org/ebwv#NaturalPerson> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:NaturalPerson ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedTarget ebwv:Agent ;
+    ebwsm:rationale "The explicit link identifies a natural person as a human actor alongside machine agents, software agents and organisations. Applications can use this actor classification without traversing the separate classification by legal subjectivity."@en-GB .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:NaturalPerson ;
+    owl:annotatedProperty skos:altLabel ;
+    owl:annotatedTarget "Person"@en-GB ;
+    ebwsm:rationale "In the biological sense, person means an individual human being."@en-GB .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:NaturalPerson ;
+    owl:annotatedProperty skos:altLabel ;
+    owl:annotatedTarget "Persoon"@nl ;
+    ebwsm:rationale "In biologische zin duidt persoon een individuele mens aan."@nl .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:NaturalPerson ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedTarget foaf:Person ;
+    ebwsm:rationale "Every natural person is human and falls within FOAF's concept of a person. FOAF also covers fictional people such as Sherlock Holmes, so FOAF personhood alone cannot establish legal capacity."@en-GB ;
+    dcterms:source <https://xmlns.com/foaf/spec/#term_Person> .
+
+ebwv:LegalPerson a owl:Class ;
+    rdfs:subClassOf ebwv:LegalEntity,
+        [ a owl:Restriction ; owl:onProperty ebwsm:hasLegalForm ; owl:allValuesFrom ebwsm:LegalForm ] ;
+    skos:prefLabel "Legal person"@en-GB ;
+    ebwsm:taxonomicDefinition "An ebwv:LegalPerson is a legal entity recognised by law as holding rights and obligations in its own name independently of its members, if any."@en-GB ;
+    dcterms:source <https://w3id.org/ebwv#LegalPerson> .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwv:LegalPerson ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedTarget ebwv:LegalEntity ;
+    ebwsm:rationale "A legal person holds rights and obligations in its own name and may act through an authorised representative."@en-GB .
 
 ebwsm:Organization a owl:Class ;
-    rdfs:subClassOf ebwv:Agent ;
+    rdfs:subClassOf ebwv:Agent,
+        [ a owl:Restriction ; owl:onProperty ebwsm:hasLegalForm ; owl:allValuesFrom ebwsm:LegalForm ] ;
     skos:prefLabel "Organisation"@en-GB ;
     ebwsm:taxonomicDefinition "An organisation is an ebwv:Agent formed by persons or other agents, with an identifiable structure through which it pursues a shared purpose as a collective entity."@en-GB ;
     dcterms:source <https://sanastot.suomi.fi/en/terminology/webuild/concept/organisation> .
@@ -84,28 +174,34 @@ prov:Person skos:prefLabel "Person"@en-GB ;
 prov:Organization skos:prefLabel "Organisation"@en-GB .
 prov:SoftwareAgent skos:prefLabel "Software agent"@en-GB .
 
-ebwsm:Software a owl:Class ;
+ebwsm:SoftwareAgent a owl:Class ;
     rdfs:subClassOf ebwv:Agent ;
-    skos:prefLabel "Software"@en-GB ;
-    ebwsm:taxonomicDefinition "Software is an ebwv:Agent implemented as a program or set of programs capable of acting within a process."@en-GB .
+    skos:prefLabel "Software agent"@en-GB ;
+    ebwsm:taxonomicDefinition "A software agent is an ebwv:Agent realised by a running instance of software that can act within a process."@en-GB .
 
-ebwsm:Machine a owl:Class ;
+[] a owl:Axiom ;
+    owl:annotatedSource ebwsm:SoftwareAgent ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedTarget ebwv:Agent ;
+    ebwsm:rationale "A running software instance can perform process actions, such as validating a document, and therefore qualifies as a WEBUILD agent."@en-GB .
+
+ebwsm:MachineAgent a owl:Class ;
     rdfs:subClassOf ebwv:Agent,
-        [ a owl:Restriction ; owl:onProperty ebwsm:runsSoftwareAgent ; owl:allValuesFrom ebwsm:Software ] ;
-    skos:prefLabel "Machine"@en-GB ;
-    ebwsm:taxonomicDefinition "A machine is an ebwv:Agent embodied in physical hardware that can execute predetermined processes autonomously under software control."@en-GB ;
+        [ a owl:Restriction ; owl:onProperty ebwsm:runsSoftwareAgent ; owl:allValuesFrom ebwsm:SoftwareAgent ] ;
+    skos:prefLabel "Machine agent"@en-GB ;
+    ebwsm:taxonomicDefinition "A machine agent is an ebwv:Agent embodied in physical hardware that can execute predetermined processes autonomously under software control."@en-GB ;
     rdfs:comment "A machine is the physical actor. The software it runs can be described as a separate actor. Illustrative machines include an automated payment terminal and an autonomous robot. Autonomy means that predefined processes can be executed without step-by-step human intervention; it does not require independently chosen goals. Classification does not confer permission, a mandate, legal personhood or representation authority. Permitted operations must be determined from applicable authorisations and scope. A software-agent link can describe a separately represented executing software actor; no software-agent filler is required because control software may be left implicit. The physical character and behavioural capability are defined in prose; the subclass axiom alone does not mechanically verify them."@en-GB ;
     dcterms:source <https://sanastot.suomi.fi/en/terminology/webuild/concept/concept-41> .
 
 [] a owl:Axiom ;
-    owl:annotatedSource ebwsm:Machine ;
+    owl:annotatedSource ebwsm:MachineAgent ;
     owl:annotatedProperty rdfs:subClassOf ;
     owl:annotatedTarget ebwv:Agent ;
     ebwsm:rationale "A machine qualifies as a WEBUILD agent by its capacity to act. Responsibility for a particular activity can be recorded separately using PROV."@en-GB .
 
 ebwsm:runsSoftwareAgent a owl:ObjectProperty ;
-    skos:prefLabel "Runs software agent"@en-GB ;
-    ebwsm:taxonomicDefinition "An object property that relates a machine to a separately represented running software agent that it executes."@en-GB ;
+    skos:prefLabel "runs software agent"@en-GB ;
+    ebwsm:taxonomicDefinition "An object property that relates a machine agent to a separately represented running software agent that it executes."@en-GB ;
     rdfs:comment "This distinguishes the physical actor from the executing software actor. It does not describe an installed software asset, identify the two actors, imply delegation or determine which actor performed a particular activity. No minimum or maximum count, global domain or global range is asserted. Execution time and deployment history require separate modelling if needed."@en-GB .
 
 # New extension classes with approved base definitions. No artificial named
@@ -133,22 +229,22 @@ ebwsm:RoleFulfillment rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty ebwsm:hasPeriod ; owl:allValuesFrom dcterms:PeriodOfTime ] .
 
 ebwsm:hasPlayer a owl:ObjectProperty ;
-    skos:prefLabel "Has player"@en-GB ;
+    skos:prefLabel "has player"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates a role fulfilment to the entity fulfilling its role during its continuous time interval."@en-GB ;
     rdfs:comment "The player is distinct from the role and the fulfilment. Generic role players need not be Agents. Using this property alone does not infer a subject type through a global domain."@en-GB .
 
 ebwsm:fulfillsRole a owl:ObjectProperty ;
-    skos:prefLabel "Fulfils role"@en-GB ;
+    skos:prefLabel "fulfils role"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates a role fulfilment to the particular contextual role fulfilled by its player."@en-GB ;
     rdfs:comment "The object is a role individual, not the class of its players or the role class itself. RoleFulfillment supplies its class-specific type and cardinality restrictions."@en-GB .
 
 ebwsm:hasPeriod a owl:ObjectProperty ;
-    skos:prefLabel "Has period"@en-GB ;
+    skos:prefLabel "has period"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates a role fulfilment to the continuous interval during which its player fulfils its role."@en-GB ;
     rdfs:comment "The interval is represented by dcterms:PeriodOfTime. No boundary properties or obligation to supply start and end dates are introduced."@en-GB .
 
 ebwsm:hasContext a owl:ObjectProperty ;
-    skos:prefLabel "Has context"@en-GB ;
+    skos:prefLabel "has context"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates a role to an entity that provides the setting in which that role has its meaning."@en-GB ;
     rdfs:comment "Contexts can include an organisation, a legal framework or a qualifying mandate. Several context resources may jointly describe a setting; no cardinality or new context class is imposed. A fulfilment obtains context through its role. A context link alone does not establish legal qualification, representation authority or the temporal validity of a mandate."@en-GB .
 
@@ -189,22 +285,74 @@ ebwsm:PublicSectorBody a owl:Class ;
     rdfs:comment "This class describes the contextual legal capacity, separately from the player's institutional status. It is informed by Article 3(5) of the Commission proposal COM(2025) 838 final of 19 November 2025; the source includes institutional categories as well as mandated private entities. Role modelling is the adopted WEBUILD interpretation, not a claim that every public institution's status depends on a temporary mandate. This class is not a subclass of Agent, is not equivalent to ebwv:PublicSectorBody and is not declared disjoint with EconomicOperator. Mandate qualification and its validity are not automatically checked by these axioms."@en-GB ;
     dcterms:source <https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:52025PC0838> .
 
+# KVK Gegevenscatalogus 3.0.4h, MaatschappelijkeActiviteit and Onderneming.
+ebwsm:SocietalActivity a owl:Class ;
+    skos:prefLabel "Societal activity"@en-GB, "Maatschappelijke activiteit"@nl ;
+    ebwsm:taxonomicDefinition "A societal activity is the totality of activities carried out by a natural or non-natural person within the scope of a register."@en-GB ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ebwsm:manifestsAsEnterprise ; owl:allValuesFrom ebwsm:Enterprise ] ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, MaatschappelijkeActiviteit" .
+
+ebwsm:Enterprise a owl:Class ;
+    skos:prefLabel "Enterprise"@en-GB, "Onderneming"@nl ;
+    ebwsm:taxonomicDefinition "An enterprise is an organisational unit that brings together labour or resources to supply goods, services or works to others with a view to obtaining material benefit."@en-GB ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, Onderneming" .
+
+ebwsm:manifestsAsEnterprise a owl:ObjectProperty ;
+    skos:prefLabel "manifests as"@en-GB, "manifesteert zich als"@nl ;
+    ebwsm:taxonomicDefinition "An object property that links a societal activity to an enterprise through which it is carried out."@en-GB ;
+    ebwsm:rationale "KVK relates MaatschappelijkeActiviteit and Onderneming through its association labelled Manifesteert zich als. A societal activity can be registered independently of an enterprise."@en-GB .
+
+ebwsm:ownsSocietalActivity a owl:ObjectProperty ;
+    skos:prefLabel "is owner of"@en-GB, "is eigenaar van"@nl ;
+    ebwsm:taxonomicDefinition "An object property that links the registered owner to the societal activity it owns in the registration being described."@en-GB ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, Persoon.isEigenaarVan" .
+
+ebwv:Agent rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty ebwsm:ownsSocietalActivity ; owl:allValuesFrom ebwsm:SocietalActivity ] .
+
 # Organisation / legal-form / ownership distinction consolidated on 23 November
 # 2026. Legal forms classify concrete actors; they do not play ownership roles.
 ebwsm:LegalForm a owl:Class ;
-    owl:disjointWith prov:Agent ;
     skos:prefLabel "Legal form"@en-GB ;
     ebwsm:taxonomicDefinition "A legal form is a classification of the legal structure under which an organisation or enterprise is constituted or operated within an applicable jurisdiction."@en-GB ;
-    rdfs:comment "Instances are classification values such as BV and sole proprietorship, not the concrete organisations or their owners. LegalForm is disjoint with prov:Agent to preserve that distinction. NaturalPerson and LegalPerson are legal actor categories, not interchangeable legal-form values. No exhaustive list, jurisdiction property, version scheme or temporal classification rule is prescribed by this declaration."@en-GB ;
+    rdfs:comment "Instances are classification values such as BV and sole proprietorship, not the concrete organisations or their owners. LegalForm is disjoint with prov:Agent to preserve that distinction. The published ebwv:NaturalPerson and ebwv:LegalPerson describe the parties that hold rights and obligations. No exhaustive list, jurisdiction property, version scheme or temporal classification rule is prescribed by this declaration."@en-GB ;
     dcterms:source <https://www.kvk.nl/starten/wat-is-een-rechtsvorm/> .
 
+[] a owl:AllDisjointClasses ;
+    owl:members ( ebwsm:LegalForm prov:Agent ) .
+
+ebwsm:LegalPerson a owl:Class ;
+    rdfs:subClassOf ebwsm:LegalForm ;
+    skos:prefLabel "Legal person"@en-GB ;
+    ebwsm:taxonomicDefinition "An ebwsm:LegalPerson is a legal form under which an organisation has legal personality in the applicable jurisdiction."@en-GB .
+
+[] a owl:Axiom ;
+    owl:annotatedSource ebwsm:LegalPerson ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedTarget ebwsm:LegalForm ;
+    ebwsm:rationale "WEBUILD uses Legal Person as the category for national legal forms such as the Dutch BV and NV. The published ebwv:LegalPerson identifies the entity that holds rights and obligations, for example a particular company constituted as a BV."@en-GB .
+
 ebwsm:hasLegalForm a owl:ObjectProperty ;
-    skos:prefLabel "Has legal form"@en-GB ;
-    ebwsm:taxonomicDefinition "An object property that relates an organisation to a classification of its applicable legal structure."@en-GB ;
-    rdfs:comment "The value is a LegalForm, not an owner, owned organisation or role player. A class-level restriction on prov:Organization supplies this target type. No global domain/range, existence requirement or maximum count is asserted; current-form selection, jurisdiction, history and data completeness need separate rules."@en-GB .
+    skos:prefLabel "has legal form"@en-GB, "rechtsvorm"@nl ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, Rechtspersoon.rechtsvorm (RechtsvormRechtspersoon)" ;
+    ebwsm:taxonomicDefinition "An object property that relates an organisation or legal person to a classification of its applicable legal structure."@en-GB ;
+    rdfs:comment "The value is a LegalForm, not an owner, owned organisation or role player. Class-level restrictions on ebwsm:Organization, prov:Organization and ebwv:LegalPerson supply this target type. No global domain/range, existence requirement or maximum count is asserted; current-form selection, jurisdiction, history and data completeness need separate rules."@en-GB .
 
 prov:Organization rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty ebwsm:hasLegalForm ; owl:allValuesFrom ebwsm:LegalForm ] .
+
+ebwsm:personLegalForm a owl:DatatypeProperty ;
+    skos:prefLabel "person legal form"@en-GB, "persoonrechtsvorm"@nl ;
+    ebwsm:taxonomicDefinition "A datatype property that records the legal-form text derived for a party in a particular register snapshot."@en-GB ;
+    rdfs:range xsd:string ;
+    rdfs:comment "In a Dutch registration, a natural person recorded as the owner of a societal activity yields Eenmanszaak. For a legal person, KVK uses the recorded legal form, with a newly reported legal form taking precedence when supplied. The derived text belongs to the registration snapshot."@en-GB ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, Persoon.persoonRechtsvorm, afleidingsregels" .
+
+ebwsm:newlyReportedLegalForm a owl:DatatypeProperty ;
+    skos:prefLabel "newly reported legal form"@en-GB, "nieuw gemelde rechtsvorm"@nl ;
+    ebwsm:taxonomicDefinition "A datatype property that records the text supplied to a register for a legal form awaiting recognition in its list of forms."@en-GB ;
+    rdfs:range xsd:string ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, Rechtspersoon.nieuwGemeldeRechtsvorm" .
 
 ebwsm:EnterpriseOwner a owl:Class ;
     rdfs:subClassOf ebwsm:Role,
@@ -247,41 +395,43 @@ ebwsm:Involvement a owl:Class ;
         [ a owl:Restriction ; owl:onProperty ebwsm:inOrganization ; owl:allValuesFrom prov:Organization ] .
 
 ebwsm:involvementCode a owl:DatatypeProperty ;
-    skos:prefLabel "Involvement code"@en-GB ;
+    skos:prefLabel "involvement code"@en-GB ;
     ebwsm:taxonomicDefinition "A string code assigned to an involvement."@en-GB .
 
 ebwsm:involvementName a owl:DatatypeProperty ;
-    skos:prefLabel "Involvement name"@en-GB ;
+    skos:prefLabel "involvement name"@en-GB ;
     ebwsm:taxonomicDefinition "The name of the capacity in which a party participates or is designated to participate, such as Principal or Attorney."@en-GB .
 
 # The pinned DCMI module contains classes only. Use the published property IRI.
 dcterms:temporal a owl:ObjectProperty ;
-    skos:prefLabel "Temporal coverage"@en-GB .
+    skos:prefLabel "temporal coverage"@en-GB .
 
 ebwsm:member a owl:ObjectProperty ;
-    skos:prefLabel "Member"@en-GB ;
+    skos:prefLabel "member"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that identifies the particular party designated by an involvement."@en-GB .
 
 ebwsm:hasRole a owl:ObjectProperty ;
-    skos:prefLabel "Has role"@en-GB ;
+    skos:prefLabel "has role"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates an involvement to the contextual role by which a party is described or selected."@en-GB .
 
 ebwsm:inOrganization a owl:ObjectProperty ;
-    skos:prefLabel "In organisation"@en-GB ;
+    skos:prefLabel "in organisation"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates an involvement to the organisation in which the specified party or role is situated."@en-GB .
 
 ebwsm:authorizer a owl:ObjectProperty ;
-    skos:prefLabel "Authoriser"@en-GB ;
+    skos:prefLabel "authoriser"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates an authorisation rule to an involvement designating an authorising party."@en-GB .
 
 ebwsm:authorizee a owl:ObjectProperty ;
-    skos:prefLabel "Authorisee"@en-GB ;
+    skos:prefLabel "authorisee"@en-GB ;
+    rdfs:comment "Power of Attorney derives its authorisee from the General Authorisation Model. The assignment rule designates an involvement, which can identify a person or machine as member or select a role in an organisation. Eligibility follows the particular authorisation. In the Dutch register, Gevolmachtigde is a standardised function that may be held by a natural person, a legal person or a partnership."@en-GB ;
+    dcterms:source "General Authorisation Model, Authorisation.PlantUML, AssignmentRule.authorisee and Involvement" ;
     ebwsm:taxonomicDefinition "An object property that relates an assignment rule to an involvement designating a grantee."@en-GB .
 
 ebwsm:entityConcerned a owl:ObjectProperty ;
-    skos:prefLabel "Entity concerned"@en-GB ;
+    skos:prefLabel "entity concerned"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates an authorisation to an involvement designating a party concerned by it."@en-GB .
 
 ebwsm:hasSupportingInvolvementOf a owl:ObjectProperty ;
-    skos:prefLabel "Has supporting involvement of"@en-GB ;
+    skos:prefLabel "has supporting involvement of"@en-GB ;
     ebwsm:taxonomicDefinition "An object property that relates an authorisation to an involvement designating a supporting party."@en-GB .

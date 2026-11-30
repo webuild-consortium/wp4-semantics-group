@@ -9,38 +9,49 @@ hide circle
 
 class "foaf:Agent" as FoafAgent #LightYellow;line:DarkRed;text:DarkRed
 class "ebwv:Agent" as WebuildAgent #LightYellow;line:DarkRed;text:DarkRed
-class "ebwsm:Software" as WebuildSoftware #LightYellow;line:DarkRed;text:DarkRed
-class "ebwsm:Person" as WebuildPerson #LightYellow;line:DarkRed;text:DarkRed
+class "ebwsm:SoftwareAgent" as WebuildSoftwareAgent #LightYellow;line:DarkRed;text:DarkRed
+class "ebwv:LegalPerson" as LegalPerson #LightYellow;line:DarkRed;text:DarkRed
+class "ebwv:LegalEntity" as LegalEntity #LightYellow;line:DarkRed;text:DarkRed
+class "ebwsm:NotLegalEntity" as NotLegalEntity #LightYellow;line:DarkRed;text:DarkRed
+class "foaf:Person" as FoafPerson #LightYellow;line:DarkRed;text:DarkRed
+class "ebwv:NaturalPerson" as NaturalPerson #LightYellow;line:DarkRed;text:DarkRed
 class "ebwsm:Organization" as WebuildOrganization #LightYellow;line:DarkRed;text:DarkRed
 class "prov:Agent" as Agent #LightYellow;line:DarkRed;text:DarkRed
 class "prov:Person\n<size:11><color:gray><i>Menselijke Agent</i></color></size>" as Person #LightYellow;line:DarkRed;text:DarkRed
 class "prov:Organization\n<size:11><color:gray><i>Organisation</i></color></size>" as Organization #LightYellow;line:DarkRed;text:DarkRed
 class "prov:SoftwareAgent\n<size:11><color:gray><i>Running software actor</i></color></size>" as SoftwareAgent #LightYellow;line:DarkRed;text:DarkRed
-class "ebwsm:Machine\n<size:11><color:gray><i>Physical software-controlled actor</i></color></size>" as Machine #LightYellow;line:DarkRed;text:DarkRed {
+class "ebwsm:MachineAgent\n<size:11><color:gray><i>Physical software-controlled actor</i></color></size>" as MachineAgent #LightYellow;line:DarkRed;text:DarkRed {
  +runsSoftwareAgent :
 }
 
 FoafAgent <|-- WebuildAgent #line:DarkRed;text:DarkRed
-WebuildAgent <|-- WebuildPerson #line:DarkRed;text:DarkRed
+WebuildAgent <|-- LegalEntity #line:DarkRed;text:DarkRed
+WebuildAgent <|-- NotLegalEntity #line:DarkRed;text:DarkRed
+LegalEntity <|-- LegalPerson #line:DarkRed;text:DarkRed
+LegalEntity <|-- NaturalPerson #line:DarkRed;text:DarkRed
+WebuildAgent <|-- NaturalPerson #line:DarkRed;text:DarkRed
+FoafAgent <|-- FoafPerson #line:DarkRed;text:DarkRed
+FoafPerson <|-- NaturalPerson #line:DarkRed;text:DarkRed
 WebuildAgent <|-- WebuildOrganization #line:DarkRed;text:DarkRed
 Agent <|-- Person #line:DarkRed;text:DarkRed
 Agent <|-- Organization #line:DarkRed;text:DarkRed
 Agent <|-- SoftwareAgent #line:DarkRed;text:DarkRed
-WebuildAgent <|-- WebuildSoftware #line:DarkRed;text:DarkRed
-WebuildAgent <|-- Machine #line:DarkRed;text:DarkRed
-Machine::runsSoftwareAgent -left-> WebuildSoftware #line:DarkRed;text:DarkRed
+WebuildAgent <|-- WebuildSoftwareAgent #line:DarkRed;text:DarkRed
+WebuildAgent <|-- MachineAgent #line:DarkRed;text:DarkRed
+MachineAgent::runsSoftwareAgent -left-> WebuildSoftwareAgent #line:DarkRed;text:DarkRed
 
-note bottom of Machine
+note bottom of MachineAgent
   Examples: an automated payment terminal or autonomous robot.
   Software execution and physical actor have separate identities.
   The software-agent link has no minimum or maximum count.
-  Agent/Machine membership does not grant permission or a mandate.
+  Agent/MachineAgent membership does not grant permission or a mandate.
 end note
 
 legend top left
   prov: classes and their existing hierarchy come from the pinned import.
-  Machine and runsSoftwareAgent are WEBUILD extension terms (ebwsm:).
+  MachineAgent and runsSoftwareAgent are WEBUILD extension terms (ebwsm:).
   The FOAF module equates foaf:Agent with dcterms:Agent.
-  Sibling classes are not declared disjoint or exhaustive.
+  LegalEntity and NotLegalEntity partition ebwv:Agent by legal subjectivity.
+  Hollow arrowheads point to superclasses.
 endlegend
 @enduml

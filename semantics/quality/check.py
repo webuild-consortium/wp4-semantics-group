@@ -6,7 +6,7 @@ import re
 import sys
 
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, split_uri
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD, split_uri
 
 from dependencies import load_dependencies
 
@@ -17,7 +17,7 @@ W = Namespace(f"{ONTOLOGY}#")
 EBWV = Namespace("https://w3id.org/ebwv#")
 # Extend only after reviewing reuse against the pinned vocabulary and recording
 # that decision. This is a reuse boundary, not a copy of the upstream ontology.
-REVIEWED_EBWV_DECLARATIONS = frozenset({EBWV.Agent})
+REVIEWED_EBWV_DECLARATIONS = frozenset({EBWV.Agent, EBWV.LegalEntity, EBWV.NaturalPerson, EBWV.LegalPerson})
 KINDS = (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty)
 
 
@@ -78,6 +78,26 @@ def check_taxonomic_wording(graph, term, definitions, warnings):
                 yield f"{term}: taxonomic definition must use a prefixed name for {parent}"
 
 
+def check_subclass_rationales(graph):
+    justified = set()
+    for axiom in graph.subjects(OWL.annotatedProperty, RDFS.subClassOf):
+        if (axiom, RDF.type, OWL.Axiom) not in graph:
+            continue
+        sources = list(graph.objects(axiom, OWL.annotatedSource))
+        targets = list(graph.objects(axiom, OWL.annotatedTarget))
+        if len(sources) != 1 or len(targets) != 1 or len(list(graph.objects(axiom, OWL.annotatedProperty))) != 1:
+            continue
+        if any(nonempty_text(text) and text.datatype in (None, RDF.langString, XSD.string)
+               for text in graph.objects(axiom, W.rationale)):
+            justified.add((sources[0], targets[0]))
+
+    for child, parent in graph.subject_objects(RDFS.subClassOf):
+        if not isinstance(child, URIRef) or not isinstance(parent, URIRef):
+            continue
+        if split_uri(child)[0] != split_uri(parent)[0] and (child, parent) not in justified:
+            yield f"{child} rdfs:subClassOf {parent}: cross-namespace subclass axiom requires ebwsm:rationale"
+
+
 def check_graph(graph):
     """Return errors and review warnings; do not fetch imports or source URIs."""
     errors, warnings = [], []
@@ -88,9 +108,11 @@ def check_graph(graph):
     if (ONTOLOGY, RDF.type, OWL.Ontology) not in graph:
         error(ONTOLOGY, "missing agreed ontology declaration")
     for prop in (SKOS.prefLabel, SKOS.altLabel, DCTERMS.source,
-                 W.taxonomicDefinition, W.legalDefinition, W.businessDefinition):
+                 W.taxonomicDefinition, W.legalDefinition, W.businessDefinition, W.rationale):
         if (prop, RDF.type, OWL.AnnotationProperty) not in graph:
             error(prop, "missing annotation property declaration")
+
+    errors.extend(check_subclass_rationales(graph))
 
     # Apply editorial rules to new extension terms and to reused EBWV terms
     # explicitly augmented with our definitions. A bare external declaration
@@ -101,6 +123,12 @@ def check_graph(graph):
         if (str(term).startswith(str(EBWV))
                 and term not in REVIEWED_EBWV_DECLARATIONS):
             error(term, "EBWV declarations require reviewed reuse; new terms belong in ebwsm")
+        if any((term, RDF.type, kind) in graph for kind in
+               (OWL.ObjectProperty, OWL.DatatypeProperty, OWL.AnnotationProperty, RDF.Property)):
+            for predicate in (SKOS.prefLabel, SKOS.altLabel):
+                for label in graph.objects(term, predicate):
+                    if nonempty_text(label) and not str(label)[0].islower():
+                        error(term, f"property label must start with a lowercase letter: {label}")
     definitions = (W.taxonomicDefinition, W.legalDefinition, W.businessDefinition)
     augmented = {s for prop in definitions for s in graph.subjects(prop, None)
                  if isinstance(s, URIRef) and str(s).startswith(str(EBWV))}

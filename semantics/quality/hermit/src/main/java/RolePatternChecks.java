@@ -119,22 +119,22 @@ public final class RolePatternChecks {
         verify(base, "running software is a PROV Agent", true, Set.of(instance(software, P)),
             instance(AGENT, P));
         count++;
-        verify(base, "a Machine can fall outside PROV Agent", true, Set.of(
-            instance(type("Machine"), P), instance(D.getOWLObjectComplementOf(AGENT), P)));
+        verify(base, "a MachineAgent can fall outside PROV Agent", true, Set.of(
+            instance(type("MachineAgent"), P), instance(D.getOWLObjectComplementOf(AGENT), P)));
         count++;
-        var webuildSoftware = type("Software");
-        verify(base, "a machine can run distinct WEBUILD Software with neither actor typed as PROV Agent", true, Set.of(
-            instance(type("Machine"), P), link(P, "runsSoftwareAgent", Q),
+        var webuildSoftwareAgent = type("SoftwareAgent");
+        verify(base, "a machine can run distinct WEBUILD SoftwareAgent with neither actor typed as PROV Agent", true, Set.of(
+            instance(type("MachineAgent"), P), link(P, "runsSoftwareAgent", Q),
             D.getOWLDifferentIndividualsAxiom(P, Q),
             instance(D.getOWLObjectComplementOf(AGENT), P), instance(D.getOWLObjectComplementOf(AGENT), Q)),
-            instance(webuildSoftware, Q));
+            instance(webuildSoftwareAgent, Q));
         count++;
-        verify(base, "Machine software link rejects a target outside WEBUILD Software", false, Set.of(
-            instance(type("Machine"), P), link(P, "runsSoftwareAgent", Q),
-            instance(D.getOWLObjectComplementOf(webuildSoftware), Q)));
+        verify(base, "MachineAgent software link rejects a target outside WEBUILD SoftwareAgent", false, Set.of(
+            instance(type("MachineAgent"), P), link(P, "runsSoftwareAgent", Q),
+            instance(D.getOWLObjectComplementOf(webuildSoftwareAgent), Q)));
         count++;
-        verify(base, "Machine does not require a separately represented software actor", true, Set.of(
-            instance(type("Machine"), P),
+        verify(base, "MachineAgent does not require a separately represented software actor", true, Set.of(
+            instance(type("MachineAgent"), P),
             instance(D.getOWLObjectMaxCardinality(0, property("runsSoftwareAgent")), P)));
         count++;
         verify(base, "a PROV Agent cannot be a PROV instantaneous event", false, Set.of(
@@ -150,18 +150,21 @@ public final class RolePatternChecks {
         var foafAgent = D.getOWLClass(IRI.create("http://xmlns.com/foaf/0.1/Agent"));
         var dcAgent = D.getOWLClass(IRI.create("http://purl.org/dc/terms/Agent"));
         var webuildAgent = D.getOWLClass(IRI.create("https://w3id.org/ebwv#Agent"));
-        verify(base, "Software inherits WEBUILD, FOAF and Dublin Core Agent", true,
-            Set.of(instance(webuildSoftware, P)),
+        verify(base, "SoftwareAgent inherits WEBUILD, FOAF and Dublin Core Agent", true,
+            Set.of(instance(webuildSoftwareAgent, P)),
             instance(webuildAgent, P), instance(foafAgent, P), instance(dcAgent, P));
         count++;
-        verify(base, "Machine inherits WEBUILD, FOAF and Dublin Core Agent", true,
-            Set.of(instance(type("Machine"), P)),
+        verify(base, "MachineAgent inherits WEBUILD, FOAF and Dublin Core Agent", true,
+            Set.of(instance(type("MachineAgent"), P)),
             instance(webuildAgent, P), instance(foafAgent, P), instance(dcAgent, P));
         count++;
         verify(base, "WEBUILD Agent infers FOAF and Dublin Core Agent", true,
             Set.of(instance(webuildAgent, P)), instance(foafAgent, P), instance(dcAgent, P));
         count++;
         var foafGroup = D.getOWLClass(IRI.create("http://xmlns.com/foaf/0.1/Group"));
+        verify(base, "a FOAF group can act as a WEBUILD Agent", true,
+            Set.of(instance(foafGroup, P), instance(webuildAgent, P)));
+        count++;
         verify(base, "a FOAF group can fall outside WEBUILD Agent", true,
             Set.of(instance(foafGroup, P), instance(D.getOWLObjectComplementOf(webuildAgent), P)),
             instance(foafAgent, P), instance(dcAgent, P));
@@ -181,18 +184,96 @@ public final class RolePatternChecks {
 
         var organisation = D.getOWLClass(IRI.create("http://www.w3.org/ns/prov#Organization"));
         var webuildOrganization = type("Organization");
-        verify(base, "WEBUILD Person inherits the three Agent types", true,
-            Set.of(instance(type("Person"), P)),
-            instance(webuildAgent, P), instance(foafAgent, P), instance(dcAgent, P));
-        count++;
         verify(base, "WEBUILD Organisation inherits the three Agent types", true,
             Set.of(instance(webuildOrganization, P)),
             instance(webuildAgent, P), instance(foafAgent, P), instance(dcAgent, P));
         count++;
         var foafOrganization = D.getOWLClass(IRI.create("http://xmlns.com/foaf/0.1/Organization"));
+        verify(base, "a FOAF Organization can act as a WEBUILD Agent", true,
+            Set.of(instance(foafOrganization, P), instance(webuildAgent, P)));
+        count++;
         verify(base, "WEBUILD Organisation alone does not entail PROV Agent or FOAF Organization", true,
             Set.of(instance(webuildOrganization, P), instance(D.getOWLObjectComplementOf(AGENT), P),
                 instance(D.getOWLObjectComplementOf(foafOrganization), P)));
+        count++;
+        var ebwvLegalPerson = D.getOWLClass(IRI.create("https://w3id.org/ebwv#LegalPerson"));
+        var legalEntity = D.getOWLClass(IRI.create("https://w3id.org/ebwv#LegalEntity"));
+        var notLegalEntity = type("NotLegalEntity");
+        var outsideLegalEntity = D.getOWLObjectComplementOf(legalEntity);
+        verify(base, "an agent known to lack legal subjectivity belongs to NotLegalEntity", true,
+            Set.of(instance(webuildSoftwareAgent, P), instance(outsideLegalEntity, P)), instance(notLegalEntity, P));
+        count++;
+        verify(base, "NotLegalEntity entails WEBUILD agency and excludes legal subjectivity", true,
+            Set.of(instance(notLegalEntity, P)), instance(webuildAgent, P), instance(outsideLegalEntity, P));
+        count++;
+        verify(base, "the two legal subjectivity classes exclude simultaneous membership", false,
+            Set.of(instance(legalEntity, P), instance(notLegalEntity, P)));
+        count++;
+        verify(base, "a software agent alone does not entail NotLegalEntity", true,
+            Set.of(instance(webuildSoftwareAgent, P), instance(D.getOWLObjectComplementOf(notLegalEntity), P)));
+        count++;
+        verify(base, "an individual outside WEBUILD Agent can lack legal subjectivity", true,
+            Set.of(instance(D.getOWLObjectComplementOf(webuildAgent), P), instance(outsideLegalEntity, P)),
+            instance(D.getOWLObjectComplementOf(notLegalEntity), P));
+        count++;
+        var naturalPerson = D.getOWLClass(IRI.create("https://w3id.org/ebwv#NaturalPerson"));
+        var actorKinds = List.of(type("MachineAgent"), webuildSoftwareAgent, webuildOrganization, naturalPerson);
+        for (int i = 0; i < actorKinds.size(); i++) {
+            for (int j = i + 1; j < actorKinds.size(); j++) {
+                var first = actorKinds.get(i);
+                var second = actorKinds.get(j);
+                verify(base, first + " and " + second + " are disjoint", false,
+                    Set.of(instance(first, P), instance(second, P)));
+                count++;
+            }
+        }
+        verify(base, "an organisation can be a legal person and inherits WEBUILD agency", true,
+            Set.of(instance(webuildOrganization, P), instance(ebwvLegalPerson, P)), instance(legalEntity, P), instance(webuildAgent, P));
+        count++;
+        var foafPerson = D.getOWLClass(IRI.create("http://xmlns.com/foaf/0.1/Person"));
+        verify(base, "a natural person inherits legal entity, FOAF Person and the three Agent types", true,
+            Set.of(instance(naturalPerson, P)), instance(legalEntity, P), instance(foafPerson, P),
+            instance(webuildAgent, P), instance(foafAgent, P), instance(dcAgent, P));
+        count++;
+        verify(base, "a single individual cannot be both a FOAF Person and a FOAF Group", false,
+            Set.of(instance(foafPerson, P), instance(foafGroup, P)));
+        count++;
+        verify(base, "a FOAF Group can also be a FOAF Organization", true,
+            Set.of(instance(foafGroup, P), instance(foafOrganization, P)));
+        count++;
+        verify(base, "a single individual cannot be both a FOAF Person and a FOAF Organization", false,
+            Set.of(instance(foafPerson, P), instance(foafOrganization, P)));
+        count++;
+        verify(base, "natural persons are FOAF persons and a FOAF person can lack legal capacity", true,
+            Set.of(instance(naturalPerson, P), instance(foafPerson, Q), instance(D.getOWLObjectComplementOf(legalEntity), Q)),
+            instance(foafPerson, P));
+        count++;
+        verify(base, "natural and legal persons are legal entities and WEBUILD agents", true,
+            Set.of(instance(naturalPerson, P), instance(ebwvLegalPerson, Q)),
+            instance(legalEntity, P), instance(webuildAgent, P), instance(legalEntity, Q), instance(webuildAgent, Q));
+        count++;
+        verify(base, "the legal entity inherits the Agent hierarchy while its form can fall outside it", true,
+            Set.of(instance(ebwvLegalPerson, P), link(P, "hasLegalForm", Q), instance(type("LegalPerson"), Q),
+                instance(D.getOWLObjectComplementOf(webuildAgent), Q)),
+            instance(webuildAgent, P), instance(foafAgent, P), instance(dcAgent, P), instance(type("LegalForm"), Q));
+        count++;
+        verify(base, "LegalPerson classifies the form held by an organisation", true, Set.of(
+            instance(organisation, P), link(P, "hasLegalForm", Q), instance(type("LegalPerson"), Q)),
+            instance(type("LegalForm"), Q), instance(D.getOWLObjectComplementOf(type("LegalPerson")), P));
+        count++;
+        verify(base, "registered ownership and enterprise links type their targets", true, Set.of(
+            instance(webuildAgent, P), link(P, "ownsSocietalActivity", Q), link(Q, "manifestsAsEnterprise", R)),
+            instance(type("SocietalActivity"), Q), instance(type("Enterprise"), R));
+        count++;
+        verify(base, "a societal activity can exist without a linked enterprise", true, Set.of(
+            instance(type("SocietalActivity"), Q),
+            instance(D.getOWLObjectMaxCardinality(0, property("manifestsAsEnterprise")), Q)));
+        count++;
+        verify(base, "a legal person's recorded form is a classification value", true, Set.of(
+            instance(ebwvLegalPerson, P), link(P, "hasLegalForm", Q)), instance(type("LegalForm"), Q));
+        count++;
+        verify(base, "WEBUILD organisation types its legal-form value", true, Set.of(
+            instance(webuildOrganization, P), link(P, "hasLegalForm", Q)), instance(type("LegalForm"), Q));
         count++;
         verify(base, "organisation's legal form is a classification value", true, Set.of(
             instance(organisation, P), link(P, "hasLegalForm", Q)), instance(type("LegalForm"), Q));

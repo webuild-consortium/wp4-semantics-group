@@ -1,0 +1,67 @@
+@prefix kvk: <https://w3id.org/ebwv/semantic-model/kvk/3.0.4h/> .
+@prefix nlform: <https://w3id.org/ebwv/semantic-model/kvk/3.0.4h/form/> .
+@prefix ebwsm: <https://w3id.org/ebwv/semantic-model#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+# Dutch register object type used by the undivided-estate derivation.
+kvk:EenmanszaakMetMeerdereEigenaren a <http://www.w3.org/2002/07/owl#Class> ;
+    skos:prefLabel "Eenmanszaak met meerdere eigenaren"@nl ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, BinnenlandseNietNatuurlijkPersoon / EenmanszaakMetMeerdereEigenaren" .
+
+# WEBUILD identifiers for the Dutch enumeration entries in this catalogue release.
+nlform:RechtsvormRechtspersoon a skos:ConceptScheme ;
+    skos:prefLabel "RechtsvormRechtspersoon"@nl ;
+    dcterms:source "KVK Gegevenscatalogus 3.0.4h, Enumeraties::RechtsvormRechtspersoon" .
+
+nlform:BeslotenVennootschap a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Besloten Vennootschap"@nl .
+
+nlform:NaamlozeVennootschap a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Naamloze Vennootschap"@nl .
+
+nlform:Cooperatie a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Coöperatie"@nl .
+
+nlform:Kerkgenootschap a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Kerkgenootschap"@nl .
+
+nlform:VerenigingVanEigenaars a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Vereniging van Eigenaars"@nl .
+
+nlform:OnderlingeWaarborgMaatschappij a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Onderlinge Waarborg Maatschappij"@nl .
+
+nlform:Stichting a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Stichting"@nl .
+
+nlform:EuropeesEconomischSamenwerkingsverband a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Europees economisch samenwerkingsverband"@nl .
+
+nlform:EuropeseNaamlozeVennootschap a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Europese naamloze vennootschap (SE)"@nl .
+
+nlform:Vereniging a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Vereniging"@nl .
+
+nlform:OverigePrivaatrechtelijkeRechtspersoon a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Overige Privaatrechtelijke Rechtspersoon"@nl .
+
+nlform:EuropeseCooperatieveVennootschap a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Europese coöperatieve vennootschap (SCE)"@nl .
+
+nlform:PubliekrechtelijkeRechtspersoon a skos:Concept, ebwsm:LegalPerson ;
+    skos:inScheme nlform:RechtsvormRechtspersoon ;
+    skos:prefLabel "Publiekrechtelijke Rechtspersoon"@nl .

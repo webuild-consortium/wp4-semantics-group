@@ -1,0 +1,24 @@
+@prefix kvk: <https://w3id.org/ebwv/semantic-model/kvk/3.0.4h/> .
+# Illustrative registration data; use with the 3.0.4h form list.
+@prefix ex: <https://example.org/kvk/> .
+@prefix ebwv: <https://w3id.org/ebwv#> .
+@prefix ebwsm: <https://w3id.org/ebwv/semantic-model#> .
+@prefix nlform: <https://w3id.org/ebwv/semantic-model/kvk/3.0.4h/form/> .
+
+ex:piet a ebwv:NaturalPerson ;
+    ebwsm:ownsSocietalActivity ex:activities .
+ex:activities a ebwsm:SocietalActivity ;
+    ebwsm:manifestsAsEnterprise ex:business .
+ex:business a ebwsm:Enterprise .
+
+ex:assignment ebwsm:authorizee ex:appointment .
+ex:appointment a ebwsm:Involvement ;
+    ebwsm:involvementName "Mandatary" ;
+    ebwsm:member ex:noor .
+ex:noor a ebwv:NaturalPerson .
+
+ex:binkHolding a ebwv:LegalPerson ;
+    ebwsm:hasLegalForm nlform:BeslotenVennootschap .
+
+# KVK registers the undivided estate as a party in its own right.
+ex:undividedEstate a kvk:EenmanszaakMetMeerdereEigenaren .

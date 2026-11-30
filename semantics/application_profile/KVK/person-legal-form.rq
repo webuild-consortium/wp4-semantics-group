@@ -1,0 +1,31 @@
+# Run against one current Dutch registration snapshot plus legal-forms.ttl.
+# Implements the natural-person owner, undivided-estate and Rechtspersoon branches of the KVK derivation.
+PREFIX kvk: <https://w3id.org/ebwv/semantic-model/kvk/3.0.4h/>
+PREFIX ebwv: <https://w3id.org/ebwv#>
+PREFIX ebwsm: <https://w3id.org/ebwv/semantic-model#>
+PREFIX nlform: <https://w3id.org/ebwv/semantic-model/kvk/3.0.4h/form/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+CONSTRUCT { ?party ebwsm:personLegalForm ?text }
+WHERE {
+    {
+        ?party a ebwv:NaturalPerson ; ebwsm:ownsSocietalActivity ?activity .
+        ?activity a ebwsm:SocietalActivity .
+        BIND("Eenmanszaak" AS ?text)
+    } UNION {
+        ?party a kvk:EenmanszaakMetMeerdereEigenaren .
+        BIND("Eenmanszaak met meerdere eigenaren" AS ?text)
+    } UNION {
+        ?party a ebwv:LegalPerson .
+        OPTIONAL {
+            ?party ebwsm:newlyReportedLegalForm ?reported .
+            FILTER(REGEX(STR(?reported), "\\S"))
+        }
+        OPTIONAL {
+            ?party ebwsm:hasLegalForm ?form .
+            ?form skos:inScheme nlform:RechtsvormRechtspersoon ; skos:prefLabel ?label .
+            FILTER(LANG(?label) = "nl")
+        }
+        BIND(COALESCE(STR(?reported), STR(?label)) AS ?text)
+    }
+}
