@@ -306,6 +306,11 @@ class:
     comment: any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-employed persons or a group of such persons, acting in a commercial or professional capacity
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/economicoperator
 
+  - id: Employment
+    label: Employment
+    comment: comment on employment
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employment
+
   - id: ElectronicAttestationOfAttributes
     label: Electronic Attestation Of Attributes
     upper_value: cred:VerifiableCredential
@@ -2648,6 +2653,7 @@ property:
     label: employee
     domain:
       - EconomicOperator
+      - Employment
     range: NaturalPerson
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
@@ -2660,6 +2666,13 @@ property:
     range: EconomicOperator
     comment: a party that engages a person to perform work under an employment relationship, with associated rights, duties, reporting obligations, or liabilities
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employer
+
+  - id: employmentCountry
+    label: employment country
+    domain:
+      - Employment
+    range: CountryCode
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
   - id: endDate
     label: end date of period of time
@@ -2864,6 +2877,12 @@ property:
     domain: ContactPoint
     range: xsd:string
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/email
+
+  - id: hasEmployee
+    label: has employee
+    domain: Employment
+    range: Person
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/hasemployee
 
   - id: hasFax
     label: has fax
@@ -3749,7 +3768,9 @@ property:
 
   - id: startDate
     label: start date of period of time
-    domain: PeriodOfTime
+    domain: 
+      - Employment
+      - PeriodOfTime 
     range: xsd:date
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/startDate
 
