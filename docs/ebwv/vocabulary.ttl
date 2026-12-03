@@ -16,7 +16,7 @@ ebwv: a owl:Ontology ;
     dc:title """European Business Wallet Vocabulary v0.1"""@en ;
     dc:description """Vocabulary used by the Verifiable Credentials of the European Business Wallet Framework"""^^rdf:HTML ;
     rdfs:seeAlso <https://webuild-consortium.github.io/wp4-semantics-group/ebwv> ;
-    dc:date "2026-11-30"^^xsd:date ;
+    dc:date "2026-12-03"^^xsd:date ;
 .
 
 # Property definitions
@@ -274,7 +274,7 @@ ebwv:certificationStandard a rdf:Property, owl:ObjectProperty ;
 
 ebwv:certifiedScope a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class; owl:unionOf (ebwv:QmsCertificate ebwv:CertifiedSite) ] ;
-    rdfs:range xsd:String ;
+    rdfs:range xsd:string ;
     rdfs:label "certified scope" ;
     rdfs:comment """<div>the scope of certification</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/certifiedscope>, <https://w3id.org/ebwv#> ;
@@ -1864,11 +1864,11 @@ ebwv:transparencyRegisterExtract a rdf:Property, owl:ObjectProperty ;
     vs:term_status "stable" ;
 .
 
-ebwv:type a rdf:Property, owl:DatatypeProperty ;
+ebwv:vatRegistrationUnitType a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:VATRegistrationUnit ;
     rdfs:range xsd:string ;
-    rdfs:label "type" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/type>, <https://w3id.org/ebwv#> ;
+    rdfs:label "vat registration unit type" ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/vatregistrationunittype>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 

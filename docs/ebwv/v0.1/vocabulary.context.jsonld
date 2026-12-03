@@ -223,7 +223,7 @@
                 "@protected": true,
                 "certifiedScope": {
                     "@id": "https://w3id.org/ebwv#certifiedScope",
-                    "@type": "http://www.w3.org/2001/XMLSchema#String"
+                    "@type": "http://www.w3.org/2001/XMLSchema#string"
                 },
                 "legalEntity": {
                     "@id": "https://w3id.org/ebwv#legalEntity",
@@ -1158,7 +1158,7 @@
                 },
                 "certifiedScope": {
                     "@id": "https://w3id.org/ebwv#certifiedScope",
-                    "@type": "http://www.w3.org/2001/XMLSchema#String"
+                    "@type": "http://www.w3.org/2001/XMLSchema#string"
                 },
                 "hasSite": {
                     "@id": "https://w3id.org/ebwv#hasSite",
@@ -1522,8 +1522,8 @@
             "@context": {
                 "@protected": true,
                 "identifier": "https://w3id.org/ebwv#identifier",
-                "type": {
-                    "@id": "https://w3id.org/ebwv#type",
+                "vatRegistrationUnitType": {
+                    "@id": "https://w3id.org/ebwv#vatRegistrationUnitType",
                     "@type": "http://www.w3.org/2001/XMLSchema#string"
                 }
             }
