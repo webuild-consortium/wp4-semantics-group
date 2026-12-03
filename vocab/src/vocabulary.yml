@@ -2674,6 +2674,13 @@ property:
     range: CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
+- id: employmentType
+    label: employment type
+    domain:
+      - Employment
+    range: xsd:string
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype
+
   - id: endDate
     label: end date of period of time
     domain:
@@ -2881,7 +2888,7 @@ property:
   - id: hasEmployee
     label: has employee
     domain: Employment
-    range: Person
+    range: NaturalPerson
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/hasemployee
 
   - id: hasFax
