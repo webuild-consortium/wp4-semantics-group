@@ -16,7 +16,7 @@ ebwv: a owl:Ontology ;
     dc:title """European Business Wallet Vocabulary v0.1"""@en ;
     dc:description """Vocabulary used by the Verifiable Credentials of the European Business Wallet Framework"""^^rdf:HTML ;
     rdfs:seeAlso <https://webuild-consortium.github.io/wp4-semantics-group/ebwv> ;
-    dc:date "2026-11-11"^^xsd:date ;
+    dc:date "2026-12-03"^^xsd:date ;
 .
 
 # Property definitions
@@ -274,7 +274,7 @@ ebwv:certificationStandard a rdf:Property, owl:ObjectProperty ;
 
 ebwv:certifiedScope a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class; owl:unionOf (ebwv:QmsCertificate ebwv:CertifiedSite) ] ;
-    rdfs:range xsd:String ;
+    rdfs:range xsd:string ;
     rdfs:label "certified scope" ;
     rdfs:comment """<div>the scope of certification</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/certifiedscope>, <https://w3id.org/ebwv#> ;
@@ -758,15 +758,6 @@ ebwv:hasAddress a rdf:Property, owl:ObjectProperty ;
     vs:term_status "stable" ;
 .
 
-ebwv:hasAddress a rdf:Property, owl:ObjectProperty ;
-    rdfs:domain [ a owl:Class; owl:unionOf (ebwv:Site ebwv:Residency) ] ;
-    rdfs:range ebwv:Address ;
-    rdfs:label "hasAddress" ;
-    rdfs:comment """<div>the address of an entity, provided the address is not of a specific type like registered address or temporary address</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/hasaddress>, <https://w3id.org/ebwv#> ;
-    vs:term_status "stable" ;
-.
-
 ebwv:hasDiscrepancyNote a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:TransparencyRegisterExtract ;
     rdfs:range xsd:boolean ;
@@ -803,7 +794,7 @@ ebwv:hash a rdf:Property, owl:DatatypeProperty ;
 .
 
 ebwv:hasSite a rdf:Property, owl:ObjectProperty ;
-    rdfs:domain [ a owl:Class; owl:unionOf (ebwv:SocialSecurityContribution ebwv:QmsCertificate) ] ;
+    rdfs:domain [ a owl:Class; owl:unionOf (ebwv:SocialSecurityContribution ebwv:QmsCertificate ebwv:EconomicOperator) ] ;
     rdfs:range ebwv:Site ;
     rdfs:label "has site" ;
     rdfs:comment """<div>a place, premises or location at which an organisation is present or located</div>"""^^rdf:HTML ;
@@ -1673,16 +1664,7 @@ ebwv:salutation a rdf:Property, owl:DatatypeProperty ;
 
 ebwv:scopeOfPower a rdf:Property, owl:ObjectProperty ;
     rdfs:domain ebwv:PowerOfAttorney ;
-    rdfs:range ebwv:ScopeOfPower, [ a owl:Class; owl:oneOf (ebwv:FormationOfCompanies ebwv:ConstitutionOfCompanies ebwv:RegistrationAndClosingOfBranches ebwv:CrossBoarderConversions ebwv:CrossBoarderMergers ebwv:CrossBorderDivisions) ] ;
-    rdfs:label "scope of power" ;
-    rdfs:comment """<div>The scope of the power given to a mandatee.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower>, <https://w3id.org/ebwv#> ;
-    vs:term_status "stable" ;
-.
-
-ebwv:scopeOfPower a rdf:Property, owl:ObjectProperty ;
-    rdfs:domain ebwv:PowerOfAttorney ;
-    rdfs:range ebwv:ScopeOfPower, [ a owl:Class; owl:oneOf (ebwv:FormationOfCompanies ebwv:ConstitutionOfCompanies ebwv:RegistrationAndClosingOfBranches ebwv:CrossBoarderConversions ebwv:CrossBoarderMergers ebwv:CrossBorderDivisions) ] ;
+    rdfs:range ebwv:EuScopeOfPower ;
     rdfs:label "scope of power" ;
     rdfs:comment """<div>The scope of the power given to a mandatee.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower>, <https://w3id.org/ebwv#> ;
@@ -1882,11 +1864,11 @@ ebwv:transparencyRegisterExtract a rdf:Property, owl:ObjectProperty ;
     vs:term_status "stable" ;
 .
 
-ebwv:type a rdf:Property, owl:DatatypeProperty ;
+ebwv:vatRegistrationUnitType a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:VATRegistrationUnit ;
     rdfs:range xsd:string ;
-    rdfs:label "type" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/type>, <https://w3id.org/ebwv#> ;
+    rdfs:label "vat registration unit type" ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/vatregistrationunittype>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2336,10 +2318,10 @@ ebwv:Residency a rdfs:Class ;
     vs:term_status "stable" ;
 .
 
-ebwv:ScopeOfPower a rdfs:Class ;
+ebwv:EuScopeOfPower a rdfs:Class ;
     rdfs:label "scope of power" ;
-    rdfs:comment """<div>the scope of power delegated to a mandatee in the context of representing a company</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower>, <https://w3id.org/ebwv#> ;
+    rdfs:comment """<div>the scope of power delegated to a mandatee in the context of representing a company in the cases defined in European Union company law Directive (EU) 2017/1132 amended by DIRECTIVE (EU) 2019/2121</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/euscopeofpower>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2496,7 +2478,7 @@ ebwv:CIP a ebwv:Incoterms ;
     vs:term_status "stable" ;
 .
 
-ebwv:ConstitutionOfCompanies a ebwv:ScopeOfPower ;
+ebwv:ConstitutionOfCompanies a ebwv:EuScopeOfPower ;
     rdfs:label "constitution of companies" ;
     rdfs:comment """<div>Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies>, <https://w3id.org/ebwv#> ;
@@ -2509,21 +2491,21 @@ ebwv:CPT a ebwv:Incoterms ;
     vs:term_status "stable" ;
 .
 
-ebwv:CrossBoarderConversions a ebwv:ScopeOfPower ;
+ebwv:CrossBoarderConversions a ebwv:EuScopeOfPower ;
     rdfs:label "cross boarder conversions" ;
     rdfs:comment """<div>All legal transactions regarding cross-border conversions involving the Company.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/crossboarderconversions>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
-ebwv:CrossBoarderMergers a ebwv:ScopeOfPower ;
+ebwv:CrossBoarderMergers a ebwv:EuScopeOfPower ;
     rdfs:label "cross boarder mergers" ;
     rdfs:comment """<div>All legal transactions regarding cross border mergers involving the Company.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/crossboardermergers>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
-ebwv:CrossBorderDivisions a ebwv:ScopeOfPower ;
+ebwv:CrossBorderDivisions a ebwv:EuScopeOfPower ;
     rdfs:label "cross border divisions" ;
     rdfs:comment """<div>All legal transactions regarding cross border divisions involving the Company</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/crossborderdivisions>, <https://w3id.org/ebwv#> ;
@@ -2596,7 +2578,7 @@ ebwv:FOB a ebwv:Incoterms ;
     vs:term_status "stable" ;
 .
 
-ebwv:FormationOfCompanies a ebwv:ScopeOfPower ;
+ebwv:FormationOfCompanies a ebwv:EuScopeOfPower ;
     rdfs:label "formation of companies" ;
     rdfs:comment """<div>The formation of companies.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/sopeofpower>, <https://w3id.org/ebwv#> ;
@@ -2648,7 +2630,7 @@ ebwv:QEAA a ebwv:AttestationLegalCategory ;
     vs:term_status "stable" ;
 .
 
-ebwv:RegistrationAndClosingOfBranches a ebwv:ScopeOfPower ;
+ebwv:RegistrationAndClosingOfBranches a ebwv:EuScopeOfPower ;
     rdfs:label "registration and closing of branches" ;
     rdfs:comment """<div>Registration and closure of branches of the Company.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/registrationandclosingofbranches>, <https://w3id.org/ebwv#> ;
