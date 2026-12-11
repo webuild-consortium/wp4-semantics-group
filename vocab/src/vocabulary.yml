@@ -311,6 +311,11 @@ class:
     comment: comment on employment
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employment
 
+  - id: EmploymentType
+    label: Employment Type
+    comment: the form of the employer in an employment relationship
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype
+
   - id: ElectronicAttestationOfAttributes
     label: Electronic Attestation Of Attributes
     upper_value: cred:VerifiableCredential
@@ -2134,6 +2139,11 @@ individual:   # code lists
     type: AttestationLegalCategory
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/EAA
 
+  - id: Employee
+    label: Employee
+    type: EmploymentType
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
+
   - id: EXW
     label: Ex Works
     type: Incoterms
@@ -2209,6 +2219,11 @@ individual:   # code lists
     type: DeliveryType
     comment: delivery type indicating that the KYC investigation was completed and the researched product is delivered
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/researchedproduct
+
+  - id: Self-employed
+    label: Self-employed
+    type: EmploymentType
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/selfemployed
 
   - id: Temporary
     label: Temporary
