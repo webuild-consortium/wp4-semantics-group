@@ -317,7 +317,7 @@ class:
 
   - id: EmploymentType
     label: Employment Type
-    comment: the form of the employer in an employment relationship
+    comment: the form of the employee role in an employment relationship
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype
 
   - id: ElectronicAttestationOfAttributes
@@ -2669,7 +2669,9 @@ property:
 
   - id: duration
     label: duration
-    domain: WorkAssignment
+    domain: 
+      - AppliedLegislation
+      - WorkAssignment
     range: PeriodOfTime
     comment: a temporal length representing how long an activity, status, validity period, assignment, mandate, process, event, or other time-bound condition lasts
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/duration
@@ -2699,7 +2701,15 @@ property:
     range: CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
-- id: employmentType
+  - id: employmentType
+    label: employment type
+    domain: A1Certificate
+    range: EmploymentType
+    one_of: [Employee, Self-employed]
+    comment: the form of the employee role in an employment relationship
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/typeofemployment
+
+  - id: employmentType
     label: employment type
     domain:
       - Employment
@@ -2831,7 +2841,7 @@ property:
 
   - id: fullPeriodCovered
     label: full period covered
-    domain: A1Certificate
+    domain: AppliedLegislation
     range: xsd:boolean
     comment: indicates that the PD A1 certificate applies for the entire duration of the cross-border work activity or posting for which the certificate is issued
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/fullperiodcovered
@@ -3544,9 +3554,9 @@ property:
 
   - id: provisionalDetermination
     label: provisional determination
-    domain: A1Certificate
+    domain: AppliedLegislation
     range: xsd:boolean
-    comment: A determination that has legal or administrative effect on a provisional basis and remains subject to confirmation, amendment, or withdrawal under the applicable procedure.
+    comment: a determination that has legal or administrative effect on a provisional basis and remains subject to confirmation, amendment, or withdrawal under the applicable procedure
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/provisionaldetermination
 
   - id: qualificationNote
@@ -3897,7 +3907,7 @@ property:
 
   - id: transitionalRules
     label: transitional rules
-    domain: A1Certificate
+    domain: AppliedLegislation
     range: xsd:boolean
     comment: a temporary legal or administrative rule set that applies to a case because the relevant situation falls within a transition from one regime, framework, or procedure to another
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/transitionalrules
@@ -3924,9 +3934,7 @@ property:
 
   - id: typeOfEmployment
     label: type of employment
-    domain:
-      - A1Certificate
-      - PostedWorkerNotification
+    domain: PostedWorkerNotification
     range: TypeOfEmployment
     one_of: [Permanent, Temporary]
     comment: the category or form of an employment relationship, indicating how a worker is employed or engaged by an employer
