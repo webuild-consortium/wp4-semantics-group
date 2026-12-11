@@ -2079,6 +2079,12 @@ individual:   # code lists
     type: Incoterms
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/cip
 
+  - id: CivilServant
+    label: Civil Servant
+    type: StatusConfirmation
+    comment: Civil servant
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/civilservant
+
   - id: ConstitutionOfCompanies
     label: constitution of companies
     type: EuScopeOfPower
@@ -2148,6 +2154,12 @@ individual:   # code lists
     type: EmploymentType
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
+  - id: EmployedManyStates
+    label: Employed Many States
+    type: StatusConfirmation
+    comment: Employed, working in two or more States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedemployed
+
   - id: EXW
     label: Ex Works
     type: Incoterms
@@ -2202,6 +2214,17 @@ individual:   # code lists
     type: TypeOfEmployment
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/permanent
 
+  - id: PostedEmployed
+    label: Posted Employed
+    type: StatusConfirmation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedemployed
+
+  - id: PostedSelfEmployed
+    label: Posted Self-Employed
+    type: StatusConfirmation
+    comment: Posted self-employed person
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedselfemployed
+
   - id: PuB-EAA
     label: Public Electronic Attestation of Attributes
     type: AttestationLegalCategory
@@ -2228,6 +2251,12 @@ individual:   # code lists
     label: Self-employed
     type: EmploymentType
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/selfemployed
+
+  - id: SelfEmployedManyStates
+    label: Self-employed Many States
+    type: StatusConfirmation
+    comment: Self-employed, working in two or more States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/selfemployedmanystates
 
   - id: Temporary
     label: Temporary
@@ -3833,9 +3862,10 @@ property:
   - id: statusConfirmation
     label: status confirmation
     domain: A1Certificate
-    range: xsd:boolean
+    range: StatusConfirmation
+    one_of:  [PostedEmployed, EmployedManyStates, PostedSelfEmployed, SelfEmployedManyStates, CivilServant, ContractStaff, Mariner, EmployedAndSelfEmployed, CivilServantAndEmployed, CabinCrew, EmployedSelfEmployedLegislation ]
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/statusconfirmation
-
+  
   - id: stockExchangeListing
     label: stock exchange listing
     domain: KycLegalEntity
