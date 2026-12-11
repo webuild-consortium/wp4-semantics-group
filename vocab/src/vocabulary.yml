@@ -2064,6 +2064,12 @@ individual:   # code lists
     comment: the representative can bind the company or principal alone, with their signature only.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/Alone
 
+  - id: CabinCrew
+    label: Cabin Crew
+    type: StatusConfirmation
+    comment: Flight or cabin crew member
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/cabincrew
+
   - id: CEO
     label: Chief Executive Officer
     type: CorporateRole
@@ -2085,11 +2091,23 @@ individual:   # code lists
     comment: Civil servant
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/civilservant
 
+  - id: CivilServantAndEmployed
+    label: Civil Servant and Employed
+    type: StatusConfirmation
+    comment: Working as a civil servant in one State and as an employed/self-employed person in one or more other States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/civilservantandemployed
+
   - id: ConstitutionOfCompanies
     label: constitution of companies
     type: EuScopeOfPower
     comment: Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies
+
+  - id: ContractStaff
+    label: Contract Staff
+    type: StatusConfirmation
+    comment: Contract staff
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/contractstaff
 
   - id: CPT
     label: Carriage Paid To
@@ -2154,6 +2172,12 @@ individual:   # code lists
     type: EmploymentType
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
+  - id: EmployedAndSelfEmployed
+    label: Employed and Self-employed
+    type: StatusConfirmation
+    comment: Working as an employed person and as a self-employed person in different States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employedandselfemployed
+
   - id: EmployedManyStates
     label: Employed Many States
     type: StatusConfirmation
@@ -2196,6 +2220,12 @@ individual:   # code lists
     type: TypeOfRepresentation
     comment: the representative can only act together with one or more other authorised representatives. A typical rule is "two managing directors jointly."
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/Jointly
+
+  - id: Mariner
+    label: Mariner
+    type: StatusConfirmation
+    comment: Mariner
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/mariner
 
   - id: OnboardingServiceProvider
     label: Onboarding Service Provider
