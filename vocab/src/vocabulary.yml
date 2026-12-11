@@ -43,6 +43,10 @@ class:
     label: Agent
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/agent
 
+  - id: AppliedLegislation
+    label: Applied Legislation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/appliedlegislation
+
   - id: AttestationLegalCategory
     label: Attestation Legal Category
     comment: a categorization of electronic attestations of attributes into three primary types, each associated with a distinct level of assurance and legal effect
@@ -2356,6 +2360,12 @@ property:
     comment: the transaction number assigned by the transparency register for the extract
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/applicationnumber
 
+  - id: appliedLegislation
+    label: applied legislation
+    domain: A1Certificate
+    range: AppliedLegislation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/appliedlegislation
+
   - id: arrivalDate
     label: arrival date
     domain: Residency
@@ -3070,10 +3080,10 @@ property:
   - id: jurisdiction
     label: jurisdiction
     domain:
+      - AppliedLegislation
       - EconomicOperator
-      - A1Certificate
-      - WorkAssignment
       - PublicSectorBody
+      - WorkAssignment
     range:
       - CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/jurisdiction
