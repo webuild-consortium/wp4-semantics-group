@@ -307,11 +307,11 @@ class:
 
   - id: EconomicOperator
     label: Economic Operator
-    comment: any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-employed persons or a group of such persons, acting in a commercial or professional capacity
+    comment: any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-ed persons or a group of such persons, acting in a commercial or professional capacity
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/economicoperator
 
   - id: Employment
-    label: Employment
+    label: Employement
     comment: comment on employment
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employment
 
@@ -2183,6 +2183,12 @@ individual:   # code lists
     type: StatusConfirmation
     comment: Employed, working in two or more States
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedemployed
+
+  - id: EmployedSelfEmployedLegislation
+    label: Employed Self-employed Legislation
+    type: StatusConfirmation
+    comment: Working as an employed / self-employed person in the State which legislation applies
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employedselfemployedlegislation
 
   - id: EXW
     label: Ex Works
