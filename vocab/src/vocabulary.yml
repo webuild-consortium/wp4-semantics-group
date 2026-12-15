@@ -1961,6 +1961,7 @@ class:
     label: shareholder
     upper_value: EquityHolder
     comment: The common attributes of a shareholder of a legal entity — the legal entity that's hold the share, the stake and the aggregated share in the focus entity. An equity holder who owns fractional shares of stock in a corporation (such as common or preferred stock). Shareholders have a claim on company value, and their financial liability is typically limited to the amount they invested in the stock.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/shareholder
 
   - id: ShareInFocus
     label: share in focus entity
@@ -2022,7 +2023,7 @@ class:
   - id: UBO
     label: Ultimate Beneficiary Owner
     comment: An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company).
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/UBO
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/ubo
 
   - id: VATRegistrationUnit
     label: VAT Registration Unit
@@ -2048,7 +2049,7 @@ individual:   # code lists
     label: Alone
     type: TypeOfRepresentation
     comment: the representative can bind the company or principal alone, with their signature only.
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/Alone
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/alone
 
   - id: CEO
     label: Chief Executive Officer
@@ -2069,7 +2070,7 @@ individual:   # code lists
     label: constitution of companies
     type: EuScopeOfPower
     comment: Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/constitutionofcompanies
 
   - id: CPT
     label: Carriage Paid To
@@ -2080,19 +2081,19 @@ individual:   # code lists
     label: cross boarder conversions
     type: EuScopeOfPower
     comment: All legal transactions regarding cross-border conversions involving the Company.
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/crossboarderconversions
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboarderconversions
 
   - id: CrossBoarderMergers
     label: cross boarder mergers
     type: EuScopeOfPower
     comment: All legal transactions regarding cross border mergers involving the Company.
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/crossboardermergers
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboardermergers
 
   - id: CrossBorderDivisions
     label: cross border divisions
     type: EuScopeOfPower
     comment: All legal transactions regarding cross border divisions involving the Company
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/crossborderdivisions
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/crossborderdivisions
 
   - id: DAP
     label: Delivered At Place
@@ -2127,7 +2128,7 @@ individual:   # code lists
   - id: EAA
     label: Electronic Attestation of Attributes
     type: AttestationLegalCategory
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/EAA
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/eaa
 
   - id: EXW
     label: Ex Works
@@ -2153,7 +2154,7 @@ individual:   # code lists
     label: formation of companies
     type: EuScopeOfPower
     comment: The formation of companies.
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/sopeofpower
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/formationofcompanies
 
   - id: HeadOfHR
     label: Head of Human Resources
@@ -2164,7 +2165,7 @@ individual:   # code lists
     label: Jointly
     type: TypeOfRepresentation
     comment: the representative can only act together with one or more other authorised representatives. A typical rule is "two managing directors jointly."
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/Jointly
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/jointly
 
   - id: OnboardingServiceProvider
     label: Onboarding Service Provider
@@ -2186,18 +2187,18 @@ individual:   # code lists
   - id: PuB-EAA
     label: Public Electronic Attestation of Attributes
     type: AttestationLegalCategory
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/PuB-EAA
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/pub-eaa
 
   - id: QEAA
     label: Qualified Electronic Attestation of Attributes
     type: AttestationLegalCategory
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/QEAA
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/qeaa
 
   - id: RegistrationAndClosingOfBranches
     label: registration and closing of branches
     type: EuScopeOfPower
     comment: Registration and closure of branches of the Company.
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/registrationandclosingofbranches
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/registrationandclosingofbranches
 
   - id: ResearchedProduct
     label: researched product
@@ -2308,14 +2309,14 @@ property:
     domain: Address
     range: CountryCode
     comment: the name of the uppermost level of the address, almost always a country
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL1
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl1
 
   - id: adminUnitL2
     label: administrative unit level 2
     domain: Address
     range: xsd:string
     comment: The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities.
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL2
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl2
 
   - id: alternativeName
     label: alternative name
@@ -2326,7 +2327,7 @@ property:
   - id: amount
     label: amount
     domain: MonetaryAmount
-    range: xsd:float
+    range: xsd:decimal
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/amount
 
   - id: applicationNumber
@@ -2396,7 +2397,7 @@ property:
     label: business entity
     domain: DUNS
     range: Company
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/businessEntity
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/businessentity
 
   - id: buyer
     label: buyer
@@ -2475,6 +2476,7 @@ property:
     range:
       - xsd:string
       - skos:Concept
+    range_union: true
     comment: in the SSC context, the assessed status of the fulfilment of the covered obligations
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/compliancestatus
 
@@ -2501,7 +2503,7 @@ property:
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/contributor
 
   - id: correspondenceAddress
-    label: correspondence Address
+    label: correspondence address
     domain:
       - Company
       - LegalPerson
@@ -2577,6 +2579,7 @@ property:
     range:
       - Location
       - Address
+    range_union: true
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/deliverylocation
 
   - id: deliveryType
@@ -2667,7 +2670,7 @@ property:
       - PeriodOfTime
       - Company
     range: xsd:date
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/endDate
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/enddate
 
   - id: entryDate
     label: entry date
@@ -3138,6 +3141,7 @@ property:
     range:
       - LegalPerson
       - PublicSectorBody
+    range_union: true
     comment: an organisation, legal person, trust, fund, government body, international organisation or other legally or administratively recognised entity that is eligible to be identified by a Legal Entity Identifier under the Global LEI System
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/leilegalentity
 
@@ -3183,7 +3187,7 @@ property:
     domain: GLN
     range: GS1CompanyPrefix
     comment: the GS1 Company Prefix assigned to the organization
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/licenceKey
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/licencekey
 
   - id: liquidationStatus
     label: liquidation status
@@ -3281,7 +3285,7 @@ property:
     domain: Membership
     range: OnboardingDetails
     comment: Onboarding details of member.
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/nofixedplaceofwork
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/onboardedby
 
   - id: operatingResult
     label: operating result
@@ -3331,9 +3335,9 @@ property:
 
   - id: ownershipPercentage
     label: ownership percentage
-    domain: TBD
-    range: xsd:float
-    defined_by: https:/w3id.org/ebwv/terminology#/concept/ownershipPercentage
+    domain: Share
+    range: xsd:decimal
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/ownershippercentage
 
   - id: participation
     label: participation
@@ -3365,7 +3369,8 @@ property:
     range:
      - xsd:duration
      - time:TemporalDuration
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentDue
+    range_union: true
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentdue
 
   - id: person
     label: person
@@ -3694,7 +3699,7 @@ property:
     domain: PowerOfAttorney
     range: EuScopeOfPower
     comment: The scope of the power given to a mandatee.
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower
 
   - id: share
     label: share
@@ -3751,7 +3756,7 @@ property:
     label: start date of period of time
     domain: PeriodOfTime
     range: xsd:date
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/startDate
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/startdate
 
   - id: statementDate
     label: statement date
@@ -3923,7 +3928,7 @@ property:
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/verificationdate
 
   - id: version
-    label: verson
+    label: version
     domain: GovernanceRulebook
     range: xsd:string
     comment: Version of the online rulebook at the time of acceptance.
@@ -3949,7 +3954,7 @@ datatype:
   - id: AccountType
     label: account type
     upper_value: xsd:string
-    comment: list of account types TBD
+    comment: free-text account type; a closed list of account types has not yet been defined
 
   - id: BanzNumber
     label: Bundesanzeiger number
@@ -3979,7 +3984,7 @@ datatype:
     label: Company identifier
     upper_value: xsd:string
     comment: internal check number (CompanyID) assigned by Bundesanzeiger Verlag that identifies a company in the UFDB
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/banznumber
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/companyid
 
   - id: CountryCode
     label: Country Code
@@ -4112,7 +4117,7 @@ datatype:
   - id: PublicSectorBodyId
     label: unique identifier of public body
     upper_value: xsd:string
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorBodyId
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorbodyid
 
   - id: Sic
     label: SIC 1987
