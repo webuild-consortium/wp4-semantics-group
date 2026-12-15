@@ -870,7 +870,7 @@
                 "@protected": true,
                 "amount": {
                     "@id": "https://w3id.org/ebwv#amount",
-                    "@type": "http://www.w3.org/2001/XMLSchema#float"
+                    "@type": "http://www.w3.org/2001/XMLSchema#decimal"
                 },
                 "currency": {
                     "@id": "https://w3id.org/ebwv#currency",
@@ -1251,6 +1251,10 @@
                     "@id": "https://w3id.org/ebwv#isDirectParticipation",
                     "@type": "http://www.w3.org/2001/XMLSchema#boolean"
                 },
+                "ownershipPercentage": {
+                    "@id": "https://w3id.org/ebwv#ownershipPercentage",
+                    "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+                },
                 "relativeShare": {
                     "@id": "https://w3id.org/ebwv#relativeShare",
                     "@type": "http://www.w3.org/2001/XMLSchema#decimal"
@@ -1563,10 +1567,6 @@
         "issuer": {
             "@id": "https://www.w3.org/2018/credentials#issuer",
             "@type": "@id"
-        },
-        "ownershipPercentage": {
-            "@id": "https://w3id.org/ebwv#ownershipPercentage",
-            "@type": "http://www.w3.org/2001/XMLSchema#float"
         },
         "termsOfUse": {
             "@id": "https://www.w3.org/2018/credentials#termsOfUse",
