@@ -1,0 +1,516 @@
+@prefix : <https://example.org/vocab/scope-type/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xkos: <http://rdf-vocabulary.ddialliance.org/xkos#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://example.org/vocab/scope-type/> .
+
+<https://example.org/vocab/scope-type> rdf:type owl:Ontology ;
+                                        dcterms:description "An OWL/SKOS vocabulary of scope types for authorisations to represent an Economic Operator. Direct whole-part decomposition is expressed from an overarching scope type to its immediate subordinate scope types using xkos:hasPart."@en ;
+                                        dcterms:title "Economic Operator Scope Type Vocabulary"@en ;
+                                        owl:versionInfo "0.1.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#notation
+skos:notation rdf:type owl:DatatypeProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+skos:prefLabel rdf:type owl:DatatypeProperty .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.w3.org/2004/02/skos/core#Concept
+skos:Concept rdf:type owl:Class ;
+             rdfs:subClassOf [ rdf:type owl:Restriction ;
+                               owl:onProperty skos:inScheme ;
+                               owl:someValuesFrom skos:ConceptScheme
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty xkos:hasPart ;
+                               owl:allValuesFrom skos:Concept
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty skos:notation ;
+                               owl:someValuesFrom xsd:string
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty skos:prefLabel ;
+                               owl:someValuesFrom rdf:langString
+                             ] ,
+                             [ rdf:type owl:Restriction ;
+                               owl:onProperty skos:definition ;
+                               owl:allValuesFrom rdf:langString
+                             ] .
+
+
+###  http://www.w3.org/2004/02/skos/core#ConceptScheme
+skos:ConceptScheme rdf:type owl:Class ;
+                   rdfs:subClassOf [ rdf:type owl:Restriction ;
+                                     owl:onProperty skos:hasTopConcept ;
+                                     owl:someValuesFrom skos:Concept
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty skos:hasTopConcept ;
+                                     owl:allValuesFrom skos:Concept
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty skos:prefLabel ;
+                                     owl:someValuesFrom rdf:langString
+                                   ] ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty skos:definition ;
+                                     owl:allValuesFrom rdf:langString
+                                   ] .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://example.org/vocab/scope-type#handleCargo
+:handleCargo rdf:type owl:NamedIndividual ;
+             xkos:hasPart :pickUpCargo ;
+             skos:notation "handleCargo" ;
+             skos:prefLabel "handle cargo"@en ;
+             skos:definition "Perform activities involving the handling of cargo."@en ;
+             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type#pickUpCargo
+:pickUpCargo rdf:type owl:NamedIndividual ;
+             skos:notation "pickUpCargo" ;
+             skos:prefLabel "Pick up cargo"@en ;
+             skos:definition "Take possession of cargo for which the party is authorised to perform the pickup."@en ,
+                             "" ;
+             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/accessEconomicOperatorInformation
+:accessEconomicOperatorInformation rdf:type owl:NamedIndividual ,
+                                            skos:Concept ;
+                                   skos:notation "accessEconomicOperatorInformation" ;
+                                   skos:prefLabel "access economic operator information"@en ;
+                                   skos:definition "Authority to access information concerning or belonging to an Economic Operator."@en ;
+                                   skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/amendConstitutionOrStatutes
+:amendConstitutionOrStatutes rdf:type owl:NamedIndividual ,
+                                      skos:Concept ;
+                             skos:notation "amendConstitutionOrStatutes" ;
+                             skos:prefLabel "amend constitution or statutes"@en ;
+                             skos:definition "Authority to amend the instrument of constitution or statutes of an Economic Operator."@en ;
+                             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/approvePayment
+:approvePayment rdf:type owl:NamedIndividual ,
+                         skos:Concept ;
+                skos:notation "approvePayment" ;
+                skos:prefLabel "approve payment"@en ;
+                skos:definition "Authority to approve payments on behalf of an Economic Operator."@en ;
+                skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/closeBranch
+:closeBranch rdf:type owl:NamedIndividual ,
+                      skos:Concept ;
+             skos:notation "closeBranch" ;
+             skos:prefLabel "close branch"@en ;
+             skos:definition "Authority to close or deregister a branch on behalf of an Economic Operator."@en ;
+             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/enterIntoContract
+:enterIntoContract rdf:type owl:NamedIndividual ,
+                            skos:Concept ;
+                   skos:notation "enterIntoContract" ;
+                   skos:prefLabel "enter into contract"@en ;
+                   xkos:hasPart :signContract ;
+                   skos:definition "Authority to enter into contracts that legally bind an Economic Operator."@en ;
+                   skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/enterIntoLegalCommitments
+:enterIntoLegalCommitments rdf:type owl:NamedIndividual ,
+                                    skos:Concept ;
+                           skos:notation "enterIntoLegalCommitments" ;
+                           skos:prefLabel "enter into legal commitments"@en ;
+                           xkos:hasPart :enterIntoContract ,
+                                        :signLegalDocument ;
+                           skos:definition "Authority to undertake legally binding commitments on behalf of an Economic Operator."@en ;
+                           skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/enterIntoProcurementContract
+:enterIntoProcurementContract rdf:type owl:NamedIndividual ,
+                                       skos:Concept ;
+                              skos:notation "enterIntoProcurementContract" ;
+                              skos:prefLabel "enter into procurement contract"@en ;
+                              skos:definition "Authority to enter into a contract resulting from a procurement procedure on behalf of an Economic Operator."@en ;
+                              skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/formCompany
+:formCompany rdf:type owl:NamedIndividual ,
+                      skos:Concept ;
+             skos:notation "formCompany" ;
+             skos:prefLabel "form company"@en ;
+             skos:definition "Authority to perform actions required to form a company on behalf of an Economic Operator."@en ;
+             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/initiatePayment
+:initiatePayment rdf:type owl:NamedIndividual ,
+                          skos:Concept ;
+                 skos:notation "initiatePayment" ;
+                 skos:prefLabel "initiate payment"@en ;
+                 skos:definition "Authority to initiate payments on behalf of an Economic Operator."@en ;
+                 skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/interactWithPublicAuthority
+:interactWithPublicAuthority rdf:type owl:NamedIndividual ,
+                                      skos:Concept ;
+                             skos:notation "interactWithPublicAuthority" ;
+                             skos:prefLabel "interact with public authority"@en ;
+                             xkos:hasPart :submitApplication ,
+                                          :submitNotification ,
+                                          :submitRegulatoryFiling ;
+                             skos:definition "Authority to perform administrative interactions with public or regulatory authorities on behalf of an Economic Operator."@en ;
+                             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/manageBanking
+:manageBanking rdf:type owl:NamedIndividual ,
+                        skos:Concept ;
+               skos:notation "manageBanking" ;
+               skos:prefLabel "manage banking"@en ;
+               xkos:hasPart :approvePayment ,
+                            :initiatePayment ,
+                            :operateBankAccount ;
+               skos:definition "Authority to perform and manage banking activities on behalf of an Economic Operator."@en ;
+               skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/manageBranch
+:manageBranch rdf:type owl:NamedIndividual ,
+                       skos:Concept ;
+              skos:notation "manageBranch" ;
+              skos:prefLabel "manage branch"@en ;
+              xkos:hasPart :closeBranch ,
+                           :registerBranch ;
+              skos:definition "Authority to manage the registration and closure of branches of an Economic Operator."@en ;
+              skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/manageCorporateAffairs
+:manageCorporateAffairs rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        skos:notation "manageCorporateAffairs" ;
+                        skos:prefLabel "manage corporate affairs"@en ;
+                        xkos:hasPart :amendConstitutionOrStatutes ,
+                                     :formCompany ,
+                                     :manageBranch ,
+                                     :performCorporateRestructuring ;
+                        skos:definition "Authority to perform corporate and company-law related actions on behalf of an Economic Operator."@en ;
+                        skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/manageEconomicOperatorInformation
+:manageEconomicOperatorInformation rdf:type owl:NamedIndividual ,
+                                            skos:Concept ;
+                                   skos:notation "manageEconomicOperatorInformation" ;
+                                   skos:prefLabel "manage economic operator information"@en ;
+                                   xkos:hasPart :accessEconomicOperatorInformation ,
+                                                :shareEconomicOperatorInformation ;
+                                   skos:definition "Authority to access and share information concerning or belonging to an Economic Operator."@en ;
+                                   skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/manageFinancialAffairs
+:manageFinancialAffairs rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        skos:notation "manageFinancialAffairs" ;
+                        skos:prefLabel "manage financial affairs"@en ;
+                        xkos:hasPart :manageBanking ,
+                                     :performFinancialTransaction ;
+                        skos:definition "Authority to perform and manage financial activities on behalf of an Economic Operator."@en ;
+                        skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/manageInvoices
+:manageInvoices rdf:type owl:NamedIndividual ,
+                         skos:Concept ;
+                skos:notation "manageInvoices" ;
+                skos:prefLabel "manage invoices"@en ;
+                xkos:hasPart :receiveInvoice ,
+                             :sendInvoice ;
+                skos:definition "Authority to send and receive invoices on behalf of an Economic Operator."@en ;
+                skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/noScope
+:noScope rdf:type owl:NamedIndividual ,
+                  skos:Concept ;
+         skos:notation "noScope" ;
+         skos:prefLabel "no scope"@en ;
+         skos:definition "Indicates that no specific scope type applies."@en ;
+         skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/operateBankAccount
+:operateBankAccount rdf:type owl:NamedIndividual ,
+                             skos:Concept ;
+                    skos:notation "operateBankAccount" ;
+                    skos:prefLabel "operate bank account"@en ;
+                    skos:definition "Authority to operate a bank account on behalf of an Economic Operator."@en ;
+                    skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/participateInProcurement
+:participateInProcurement rdf:type owl:NamedIndividual ,
+                                   skos:Concept ;
+                          skos:notation "participateInProcurement" ;
+                          skos:prefLabel "participate in procurement"@en ;
+                          xkos:hasPart :enterIntoProcurementContract ,
+                                       :submitTender ;
+                          skos:definition "Authority to represent an Economic Operator in procurement procedures."@en ;
+                          skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/performCorporateRestructuring
+:performCorporateRestructuring rdf:type owl:NamedIndividual ,
+                                        skos:Concept ;
+                               skos:notation "performCorporateRestructuring" ;
+                               skos:prefLabel "perform corporate restructuring"@en ;
+                               xkos:hasPart :performCrossBorderConversion ,
+                                            :performCrossBorderDivision ,
+                                            :performCrossBorderMerger ;
+                               skos:definition "Authority to perform legal transactions concerning the restructuring of an Economic Operator."@en ;
+                               skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/performCrossBorderConversion
+:performCrossBorderConversion rdf:type owl:NamedIndividual ,
+                                       skos:Concept ;
+                              skos:notation "performCrossBorderConversion" ;
+                              skos:prefLabel "perform cross-border conversion"@en ;
+                              skos:definition "Authority to perform legal transactions concerning a cross-border conversion involving an Economic Operator."@en ;
+                              skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/performCrossBorderDivision
+:performCrossBorderDivision rdf:type owl:NamedIndividual ,
+                                     skos:Concept ;
+                            skos:notation "performCrossBorderDivision" ;
+                            skos:prefLabel "perform cross-border division"@en ;
+                            skos:definition "Authority to perform legal transactions concerning a cross-border division involving an Economic Operator."@en ;
+                            skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/performCrossBorderMerger
+:performCrossBorderMerger rdf:type owl:NamedIndividual ,
+                                   skos:Concept ;
+                          skos:notation "performCrossBorderMerger" ;
+                          skos:prefLabel "perform cross-border merger"@en ;
+                          skos:definition "Authority to perform legal transactions concerning a cross-border merger involving an Economic Operator."@en ;
+                          skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/performFinancialTransaction
+:performFinancialTransaction rdf:type owl:NamedIndividual ,
+                                      skos:Concept ;
+                             skos:notation "performFinancialTransaction" ;
+                             skos:prefLabel "perform financial transaction"@en ;
+                             skos:definition "Authority to perform financial transactions on behalf of an Economic Operator."@en ;
+                             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/receiveInvoice
+:receiveInvoice rdf:type owl:NamedIndividual ,
+                         skos:Concept ;
+                skos:notation "receiveInvoice" ;
+                skos:prefLabel "receive invoice"@en ;
+                skos:definition "Authority to receive invoices on behalf of an Economic Operator."@en ;
+                skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/registerBranch
+:registerBranch rdf:type owl:NamedIndividual ,
+                         skos:Concept ;
+                skos:notation "registerBranch" ;
+                skos:prefLabel "register branch"@en ;
+                skos:definition "Authority to register a branch on behalf of an Economic Operator."@en ;
+                skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/reportTaxInformation
+:reportTaxInformation rdf:type owl:NamedIndividual ,
+                               skos:Concept ;
+                      skos:notation "reportTaxInformation" ;
+                      skos:prefLabel "report tax information"@en ;
+                      skos:definition "Authority to report tax-related information to a competent authority on behalf of an Economic Operator."@en ;
+                      skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/representEconomicOperator
+:representEconomicOperator rdf:type owl:NamedIndividual ,
+                                    skos:Concept ;
+                           skos:notation "representEconomicOperator" ;
+                           skos:prefLabel "represent economic operator"@en ;
+                           xkos:hasPart :handleCargo ,
+                                        :enterIntoLegalCommitments ,
+                                        :interactWithPublicAuthority ,
+                                        :manageCorporateAffairs ,
+                                        :manageEconomicOperatorInformation ,
+                                        :manageFinancialAffairs ,
+                                        :manageInvoices ,
+                                        :participateInProcurement ,
+                                        :representInLegalMatter ,
+                                        :representInTaxMatter ;
+                           skos:definition "Authority to represent an Economic Operator in dealings with third parties and in legal proceedings."@en ;
+                           skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/representInLegalMatter
+:representInLegalMatter rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        skos:notation "representInLegalMatter" ;
+                        skos:prefLabel "represent in legal matter"@en ;
+                        skos:definition "Authority to represent an Economic Operator in legal matters or legal proceedings."@en ;
+                        skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/representInTaxMatter
+:representInTaxMatter rdf:type owl:NamedIndividual ,
+                               skos:Concept ;
+                      skos:notation "representInTaxMatter" ;
+                      skos:prefLabel "represent in tax matter"@en ;
+                      xkos:hasPart :reportTaxInformation ,
+                                   :submitTaxDeclaration ;
+                      skos:definition "Authority to represent an Economic Operator in dealings with tax authorities and in tax-related matters."@en ;
+                      skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/scopeTypeScheme
+:scopeTypeScheme rdf:type owl:NamedIndividual ,
+                          skos:ConceptScheme ;
+                 skos:prefLabel "Economic Operator Scope Type Vocabulary"@en ;
+                 skos:definition "A controlled vocabulary of scope types for authorisations to represent an Economic Operator."@en ;
+                 skos:hasTopConcept :noScope ,
+                                    :representEconomicOperator .
+
+
+###  https://example.org/vocab/scope-type/sendInvoice
+:sendInvoice rdf:type owl:NamedIndividual ,
+                      skos:Concept ;
+             skos:notation "sendInvoice" ;
+             skos:prefLabel "send invoice"@en ;
+             skos:definition "Authority to send invoices on behalf of an Economic Operator."@en ;
+             skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/shareEconomicOperatorInformation
+:shareEconomicOperatorInformation rdf:type owl:NamedIndividual ,
+                                           skos:Concept ;
+                                  skos:notation "shareEconomicOperatorInformation" ;
+                                  skos:prefLabel "share economic operator information"@en ;
+                                  skos:definition "Authority to share information concerning or belonging to an Economic Operator with another party."@en ;
+                                  skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/signContract
+:signContract rdf:type owl:NamedIndividual ,
+                       skos:Concept ;
+              skos:notation "signContract" ;
+              skos:prefLabel "sign contract"@en ;
+              skos:definition "Authority to sign contracts on behalf of an Economic Operator."@en ;
+              skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/signLegalDocument
+:signLegalDocument rdf:type owl:NamedIndividual ,
+                            skos:Concept ;
+                   skos:notation "signLegalDocument" ;
+                   skos:prefLabel "sign legal document"@en ;
+                   skos:definition "Authority to sign legally relevant documents on behalf of an Economic Operator."@en ;
+                   skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/submitApplication
+:submitApplication rdf:type owl:NamedIndividual ,
+                            skos:Concept ;
+                   skos:notation "submitApplication" ;
+                   skos:prefLabel "submit application"@en ;
+                   skos:definition "Authority to submit applications on behalf of an Economic Operator."@en ;
+                   skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/submitNotification
+:submitNotification rdf:type owl:NamedIndividual ,
+                             skos:Concept ;
+                    skos:notation "submitNotification" ;
+                    skos:prefLabel "submit notification"@en ;
+                    skos:definition "Authority to submit notifications on behalf of an Economic Operator."@en ;
+                    skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/submitRegulatoryFiling
+:submitRegulatoryFiling rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        skos:notation "submitRegulatoryFiling" ;
+                        skos:prefLabel "submit regulatory filing"@en ;
+                        skos:definition "Authority to submit regulatory filings on behalf of an Economic Operator."@en ;
+                        skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/submitTaxDeclaration
+:submitTaxDeclaration rdf:type owl:NamedIndividual ,
+                               skos:Concept ;
+                      skos:notation "submitTaxDeclaration" ;
+                      skos:prefLabel "submit tax declaration"@en ;
+                      skos:definition "Authority to submit tax declarations on behalf of an Economic Operator."@en ;
+                      skos:inScheme :scopeTypeScheme .
+
+
+###  https://example.org/vocab/scope-type/submitTender
+:submitTender rdf:type owl:NamedIndividual ,
+                       skos:Concept ;
+              skos:notation "submitTender" ;
+              skos:prefLabel "submit tender"@en ;
+              skos:definition "Authority to submit a tender on behalf of an Economic Operator."@en ;
+              skos:inScheme :scopeTypeScheme .
+
+
+#################################################################
+#    Annotations
+#################################################################
+
+owl:Thing dcterms:title "Authorisation scope types"@en .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
