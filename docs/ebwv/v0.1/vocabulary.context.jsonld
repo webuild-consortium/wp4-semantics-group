@@ -352,6 +352,32 @@
                 }
             }
         },
+        "Employment": {
+            "@id": "https://w3id.org/ebwv#Employment",
+            "@context": {
+                "@protected": true,
+                "employee": {
+                    "@id": "https://w3id.org/ebwv#employee",
+                    "@type": "@id"
+                },
+                "employmentCountry": {
+                    "@id": "https://w3id.org/ebwv#employmentCountry",
+                    "@type": "https://w3id.org/ebwv#CountryCode"
+                },
+                "employmentType": {
+                    "@id": "https://w3id.org/ebwv#employmentType",
+                    "@type": "http://www.w3.org/2001/XMLSchema#string"
+                },
+                "hasEmployee": {
+                    "@id": "https://w3id.org/ebwv#hasEmployee",
+                    "@type": "@id"
+                },
+                "startDate": {
+                    "@id": "https://w3id.org/ebwv#startDate",
+                    "@type": "http://www.w3.org/2001/XMLSchema#date"
+                }
+            }
+        },
         "ElectronicAttestationOfAttributes": {
             "@id": "https://w3id.org/ebwv#ElectronicAttestationOfAttributes",
             "@context": {

@@ -2677,7 +2677,7 @@ property:
     range: CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
-- id: employmentType
+  - id: employmentType
     label: employment type
     domain:
       - Employment
