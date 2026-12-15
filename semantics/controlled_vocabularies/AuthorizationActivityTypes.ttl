@@ -1,0 +1,46 @@
+@prefix auth: <https://example.org/authorisation/activity-type/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+#################################################################
+# Ontology
+#################################################################
+
+<https://example.org/authorisation/activity-type/>
+    a owl:Ontology ;
+    rdfs:label "Authorisation Activity Types Vocabulary"@en-GB ;
+    rdfs:comment "An ontology defining a controlled SKOS vocabulary for classifying activities associated with authorisations."@en-GB .
+
+#################################################################
+# Concept Scheme
+#################################################################
+
+auth:ActivityTypeScheme
+    a skos:ConceptScheme, owl:NamedIndividual ;
+    skos:prefLabel "Authorisation activity types"@en-GB ;
+    dcterms:description "A controlled vocabulary of activity types associated with authorisations."@en-GB .
+
+#################################################################
+# Authorisation Granting
+#################################################################
+
+auth:AuthorisationGranting
+    a skos:Concept, owl:NamedIndividual ;
+    skos:inScheme auth:ActivityTypeScheme ;
+    skos:topConceptOf auth:ActivityTypeScheme ;
+    skos:prefLabel "Authorisation granting"@en-GB ;
+    skos:definition "An activity through which an authorisation is granted to an agent, establishing the authority to perform specified actions on behalf of another agent."@en-GB .
+
+#################################################################
+# Authorisation Revocation
+#################################################################
+
+auth:AuthorisationRevocation
+    a skos:Concept, owl:NamedIndividual ;
+    skos:inScheme auth:ActivityTypeScheme ;
+    skos:topConceptOf auth:ActivityTypeScheme ;
+    skos:prefLabel "Authorisation revocation"@en-GB ;
+    skos:definition "An activity through which a previously granted authorisation is withdrawn, terminating the authority conferred by that authorisation."@en-GB .
+
