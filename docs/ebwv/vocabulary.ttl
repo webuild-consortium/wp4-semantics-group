@@ -2014,7 +2014,7 @@ ebwv:BankAccount a rdfs:Class ;
 
 ebwv:BeneficialOwner a rdfs:Class ;
     rdfs:label "beneficial owner" ;
-    rdfs:comment """<div>a beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control</div>"""^^rdf:HTML ;
+    rdfs:comment """<div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company). It is specified here as beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/beneficialowner>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
@@ -2445,13 +2445,6 @@ ebwv:TypeOfRepresentation a rdfs:Class ;
     rdfs:label "type of representation" ;
     rdfs:comment """<div>type of representation meaning Alone or Jointly</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/typeofrepresentation>, <https://w3id.org/ebwv#> ;
-    vs:term_status "stable" ;
-.
-
-ebwv:UBO a rdfs:Class ;
-    rdfs:label "Ultimate Beneficiary Owner" ;
-    rdfs:comment """<div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company).</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/ubo>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 

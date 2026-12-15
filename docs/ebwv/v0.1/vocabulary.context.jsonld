@@ -1546,7 +1546,6 @@
         },
         "TypeOfEmployment": "https://w3id.org/ebwv#TypeOfEmployment",
         "TypeOfRepresentation": "https://w3id.org/ebwv#TypeOfRepresentation",
-        "UBO": "https://w3id.org/ebwv#UBO",
         "VATRegistrationUnit": {
             "@id": "https://w3id.org/ebwv#VATRegistrationUnit",
             "@context": {

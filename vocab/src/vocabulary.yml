@@ -83,7 +83,7 @@ class:
 
   - id: BeneficialOwner
     label: beneficial owner
-    comment: a beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control
+    comment: An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company). It is specified here as beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/beneficialowner
 
   - id: BeneficialOwnership
@@ -2024,11 +2024,6 @@ class:
     label: type of representation
     comment: type of representation meaning Alone or Jointly
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/typeofrepresentation
-
-  - id: UBO
-    label: Ultimate Beneficiary Owner
-    comment: An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company).
-    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/ubo
 
   - id: VATRegistrationUnit
     label: VAT Registration Unit
