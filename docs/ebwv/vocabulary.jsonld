@@ -64,7 +64,7 @@
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
         "rdfs:seeAlso": "https://webuild-consortium.github.io/wp4-semantics-group/ebwv",
-        "dc:date": "2026-12-03"
+        "dc:date": "2026-12-15"
     }, {
         "@id": "ebwv:a1",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
@@ -206,7 +206,7 @@
             "@value": "<div>the name of the uppermost level of the address, almost always a country</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL1", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl1", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:adminUnitL2",
@@ -218,7 +218,7 @@
             "@value": "<div>The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL2", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl2", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:alternativeName",
@@ -232,7 +232,7 @@
         "@id": "ebwv:amount",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
         "rdfs:domain": "ebwv:MonetaryAmount",
-        "rdfs:range": "xsd:float",
+        "rdfs:range": "xsd:decimal",
         "rdfs:label": "amount",
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/amount", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
@@ -349,7 +349,7 @@
         "rdfs:domain": "ebwv:DUNS",
         "rdfs:range": "ebwv:Company",
         "rdfs:label": "business entity",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/businessEntity", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/businessentity", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:buyer",
@@ -474,7 +474,10 @@
         "@id": "ebwv:complianceStatus",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
         "rdfs:domain": "ebwv:SocialSecurityContribution",
-        "rdfs:range": ["xsd:string", "skos:Concept"],
+        "rdfs:range": {
+            "@type": "ows:Class",
+            "owl:unionOf": ["xsd:string", "skos:Concept"]
+        },
         "rdfs:label": "compliance status",
         "rdfs:comment": {
             "@value": "<div>in the SSC context, the assessed status of the fulfilment of the covered obligations</div>",
@@ -525,7 +528,7 @@
             "owl:unionOf": ["ebwv:Company", "ebwv:LegalPerson"]
         },
         "rdfs:range": "ebwv:Address",
-        "rdfs:label": "correspondence Address",
+        "rdfs:label": "correspondence address",
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/correspondenceaddress", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
@@ -634,7 +637,10 @@
         "@id": "ebwv:deliveryLocation",
         "@type": ["rdf:Property", "owl:ObjectProperty"],
         "rdfs:domain": "ebwv:PaymentTerms",
-        "rdfs:range": ["ebwv:Location", "ebwv:Address"],
+        "rdfs:range": {
+            "@type": "ows:Class",
+            "owl:unionOf": ["ebwv:Location", "ebwv:Address"]
+        },
         "rdfs:label": "delivery location",
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/deliverylocation", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
@@ -746,7 +752,10 @@
     }, {
         "@id": "ebwv:employee",
         "@type": ["rdf:Property", "owl:ObjectProperty"],
-        "rdfs:domain": "ebwv:EconomicOperator",
+        "rdfs:domain": {
+            "@type": "owl:Class",
+            "owl:unionOf": ["ebwv:EconomicOperator", "ebwv:Employment"]
+        },
         "rdfs:range": "ebwv:NaturalPerson",
         "rdfs:label": "employee",
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/employee", "https://w3id.org/ebwv#"],
@@ -767,6 +776,22 @@
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/employer", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
+        "@id": "ebwv:employmentCountry",
+        "@type": ["rdf:Property", "owl:DatatypeProperty"],
+        "rdfs:domain": "ebwv:Employment",
+        "rdfs:range": "ebwv:CountryCode",
+        "rdfs:label": "employment country",
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/employee", "https://w3id.org/ebwv#"],
+        "vs:term_status": "stable"
+    }, {
+        "@id": "ebwv:employmentType",
+        "@type": ["rdf:Property", "owl:DatatypeProperty"],
+        "rdfs:domain": "ebwv:Employment",
+        "rdfs:range": "xsd:string",
+        "rdfs:label": "employment type",
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype", "https://w3id.org/ebwv#"],
+        "vs:term_status": "stable"
+    }, {
         "@id": "ebwv:endDate",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
         "rdfs:domain": {
@@ -775,7 +800,7 @@
         },
         "rdfs:range": "xsd:date",
         "rdfs:label": "end date of period of time",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/endDate", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/enddate", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:entryDate",
@@ -1092,6 +1117,14 @@
         "rdfs:range": "xsd:string",
         "rdfs:label": "email",
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/email", "https://w3id.org/ebwv#"],
+        "vs:term_status": "stable"
+    }, {
+        "@id": "ebwv:hasEmployee",
+        "@type": ["rdf:Property", "owl:ObjectProperty"],
+        "rdfs:domain": "ebwv:Employment",
+        "rdfs:range": "ebwv:NaturalPerson",
+        "rdfs:label": "has employee",
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/hasemployee", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:hasFax",
@@ -1446,7 +1479,10 @@
         "@id": "ebwv:leiLegalEntity",
         "@type": ["rdf:Property", "owl:ObjectProperty"],
         "rdfs:domain": "ebwv:LegalEntityIdentifier",
-        "rdfs:range": ["ebwv:LegalPerson", "ebwv:PublicSectorBody"],
+        "rdfs:range": {
+            "@type": "ows:Class",
+            "owl:unionOf": ["ebwv:LegalPerson", "ebwv:PublicSectorBody"]
+        },
         "rdfs:label": "legal entity as registered at lei issuer",
         "rdfs:comment": {
             "@value": "<div>an organisation, legal person, trust, fund, government body, international organisation or other legally or administratively recognised entity that is eligible to be identified by a Legal Entity Identifier under the Global LEI System</div>",
@@ -1516,7 +1552,7 @@
             "@value": "<div>the GS1 Company Prefix assigned to the organization</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/licenceKey", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/licencekey", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:liquidationStatus",
@@ -1676,7 +1712,7 @@
             "@value": "<div>Onboarding details of member.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/nofixedplaceofwork", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/onboardedby", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:operatingResult",
@@ -1756,10 +1792,10 @@
     }, {
         "@id": "ebwv:ownershipPercentage",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": "ebwv:TBD",
-        "rdfs:range": "xsd:float",
+        "rdfs:domain": "ebwv:Share",
+        "rdfs:range": "xsd:decimal",
         "rdfs:label": "ownership percentage",
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/ownershipPercentage", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/ownershippercentage", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:participation",
@@ -1800,9 +1836,12 @@
         "@id": "ebwv:paymentDue",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
         "rdfs:domain": "ebwv:PaymentTerms",
-        "rdfs:range": ["xsd:duration", "time:TemporalDuration"],
+        "rdfs:range": {
+            "@type": "ows:Class",
+            "owl:unionOf": ["xsd:duration", "time:TemporalDuration"]
+        },
         "rdfs:label": "due period of payment",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentDue", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentdue", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:person",
@@ -2308,7 +2347,7 @@
             "@value": "<div>The scope of the power given to a mandatee.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:share",
@@ -2394,10 +2433,13 @@
     }, {
         "@id": "ebwv:startDate",
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
-        "rdfs:domain": "ebwv:PeriodOfTime",
+        "rdfs:domain": {
+            "@type": "owl:Class",
+            "owl:unionOf": ["ebwv:Employment", "ebwv:PeriodOfTime"]
+        },
         "rdfs:range": "xsd:date",
         "rdfs:label": "start date of period of time",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/startDate", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/startdate", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:statementDate",
@@ -2672,7 +2714,7 @@
         "@type": ["rdf:Property", "owl:DatatypeProperty"],
         "rdfs:domain": "ebwv:GovernanceRulebook",
         "rdfs:range": "xsd:string",
-        "rdfs:label": "verson",
+        "rdfs:label": "version",
         "rdfs:comment": {
             "@value": "<div>Version of the online rulebook at the time of acceptance.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
@@ -2748,7 +2790,7 @@
         "@type": "rdfs:Class",
         "rdfs:label": "beneficial owner",
         "rdfs:comment": {
-            "@value": "<div>a beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control</div>",
+            "@value": "<div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company). It is specified here as beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/beneficialowner", "https://w3id.org/ebwv#"],
@@ -2843,6 +2885,16 @@
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/economicoperator", "https://w3id.org/ebwv#"],
+        "vs:term_status": "stable"
+    }, {
+        "@id": "ebwv:Employment",
+        "@type": "rdfs:Class",
+        "rdfs:label": "Employment",
+        "rdfs:comment": {
+            "@value": "<div>comment on employment</div>",
+            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
+        },
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/employment", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:ElectronicAttestationOfAttributes",
@@ -3186,7 +3238,7 @@
             "@value": "<div>The common attributes of a shareholder of a legal entity — the legal entity that's hold the share, the stake and the aggregated share in the focus entity. An equity holder who owns fractional shares of stock in a corporation (such as common or preferred stock). Shareholders have a claim on company value, and their financial liability is typically limited to the amount they invested in the stock.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": "https://w3id.org/ebwv#",
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/shareholder", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:ShareInFocus",
@@ -3296,16 +3348,6 @@
         "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/typeofrepresentation", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
-        "@id": "ebwv:UBO",
-        "@type": "rdfs:Class",
-        "rdfs:label": "Ultimate Beneficiary Owner",
-        "rdfs:comment": {
-            "@value": "<div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company).</div>",
-            "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
-        },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/UBO", "https://w3id.org/ebwv#"],
-        "vs:term_status": "stable"
-    }, {
         "@id": "ebwv:VATRegistrationUnit",
         "@type": "rdfs:Class",
         "rdfs:label": "VAT Registration Unit",
@@ -3342,7 +3384,7 @@
             "@value": "<div>the representative can bind the company or principal alone, with their signature only.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/Alone", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/alone", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:CEO",
@@ -3370,7 +3412,7 @@
             "@value": "<div>Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/constitutionofcompanies", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:CPT",
@@ -3386,7 +3428,7 @@
             "@value": "<div>All legal transactions regarding cross-border conversions involving the Company.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/crossboarderconversions", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboarderconversions", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:CrossBoarderMergers",
@@ -3396,7 +3438,7 @@
             "@value": "<div>All legal transactions regarding cross border mergers involving the Company.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/crossboardermergers", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboardermergers", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:CrossBorderDivisions",
@@ -3406,7 +3448,7 @@
             "@value": "<div>All legal transactions regarding cross border divisions involving the Company</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/crossborderdivisions", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/crossborderdivisions", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:DAP",
@@ -3448,7 +3490,7 @@
         "@id": "ebwv:EAA",
         "@type": "ebwv:AttestationLegalCategory",
         "rdfs:label": "Electronic Attestation of Attributes",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/EAA", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/eaa", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:EXW",
@@ -3482,7 +3524,7 @@
             "@value": "<div>The formation of companies.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/sopeofpower", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/formationofcompanies", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:HeadOfHR",
@@ -3498,7 +3540,7 @@
             "@value": "<div>the representative can only act together with one or more other authorised representatives. A typical rule is \"two managing directors jointly.\"</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/Jointly", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/jointly", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:OnboardingServiceProvider",
@@ -3530,13 +3572,13 @@
         "@id": "ebwv:PuB-EAA",
         "@type": "ebwv:AttestationLegalCategory",
         "rdfs:label": "Public Electronic Attestation of Attributes",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/PuB-EAA", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/pub-eaa", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:QEAA",
         "@type": "ebwv:AttestationLegalCategory",
         "rdfs:label": "Qualified Electronic Attestation of Attributes",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/QEAA", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/qeaa", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:RegistrationAndClosingOfBranches",
@@ -3546,7 +3588,7 @@
             "@value": "<div>Registration and closure of branches of the Company.</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https:/w3id.org/ebwv/terminology#/concept/registrationandclosingofbranches", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/registrationandclosingofbranches", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:ResearchedProduct",
@@ -3570,7 +3612,7 @@
         "rdfs:subClassOf": ["xsd:string"],
         "rdfs:label": "account type",
         "rdfs:comment": {
-            "@value": "<div>list of account types TBD</div>",
+            "@value": "<div>free-text account type; a closed list of account types has not yet been defined</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
         "rdfs:isDefinedBy": "https://w3id.org/ebwv#",
@@ -3634,7 +3676,7 @@
             "@value": "<div>internal check number (CompanyID) assigned by Bundesanzeiger Verlag that identifies a company in the UFDB</div>",
             "@type": "http://www.w3.org/1999/02/22-rdf-syntax-ns#HTML"
         },
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/banznumber", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/companyid", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:CountryCode",
@@ -3906,7 +3948,7 @@
         "@type": "rdfs:Datatype",
         "rdfs:subClassOf": ["xsd:string"],
         "rdfs:label": "unique identifier of public body",
-        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorBodyId", "https://w3id.org/ebwv#"],
+        "rdfs:isDefinedBy": ["https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorbodyid", "https://w3id.org/ebwv#"],
         "vs:term_status": "stable"
     }, {
         "@id": "ebwv:Sic",
@@ -3958,7 +4000,7 @@
     }, {
         "@id": "https://w3id.org/ebwv/v0.1",
         "@type": "jsonld:Context",
-        "mentions": ["cred:termsOfUse", "ebwv:A1Certificate", "ebwv:AbortedResearch", "ebwv:AccountType", "ebwv:Address", "ebwv:Agent", "ebwv:Alone", "ebwv:AttestationLegalCategory", "ebwv:BankAccount", "ebwv:BanzNumber", "ebwv:BeneficialOwner", "ebwv:BeneficialOwnership", "ebwv:BeneficialOwnershipVariant", "ebwv:Bic", "ebwv:CEO", "ebwv:CFO", "ebwv:CIP", "ebwv:CPT", "ebwv:CertificateRegistrationNumber", "ebwv:CertifiedSite", "ebwv:ClearingNumber", "ebwv:Company", "ebwv:CompanyId", "ebwv:ConstitutionOfCompanies", "ebwv:ContactPoint", "ebwv:CorporateRole", "ebwv:CountryCode", "ebwv:CrossBoarderConversions", "ebwv:CrossBoarderMergers", "ebwv:CrossBorderDivisions", "ebwv:Currency", "ebwv:DAP", "ebwv:DDP", "ebwv:DPU", "ebwv:DUNS", "ebwv:DataConsumer", "ebwv:DataProvider", "ebwv:DataRightsHolder", "ebwv:DataSpaceRole", "ebwv:DeliveryType", "ebwv:DunsNumber", "ebwv:EAA", "ebwv:EXW", "ebwv:EconomicOperator", "ebwv:ElectronicAttestationOfAttributes", "ebwv:Eori", "ebwv:EquityHolder", "ebwv:EquityPartner", "ebwv:EuScopeOfPower", "ebwv:Euid", "ebwv:EuropeanBusinessWalletOwner", "ebwv:EvidenceData", "ebwv:Excise", "ebwv:FAS", "ebwv:FCA", "ebwv:FOB", "ebwv:FinancialYear", "ebwv:FormationOfCompanies", "ebwv:GLN", "ebwv:GS1CompanyPrefix", "ebwv:GeneralPartner", "ebwv:GlobalLocationNumber", "ebwv:GovernanceRulebook", "ebwv:HeadOfHR", "ebwv:IatfCertificateNumber", "ebwv:IatfUsi", "ebwv:Iban", "ebwv:Incoterms", "ebwv:Isin", "ebwv:Jointly", "ebwv:KmgMid", "ebwv:KycCheck", "ebwv:KycLegalEntity", "ebwv:LegalEntity", "ebwv:LegalEntityIdentifier", "ebwv:LegalPerson", "ebwv:LegalRepresentative", "ebwv:Lei", "ebwv:LeiRegistration", "ebwv:LimitedLiabilityCompany", "ebwv:LimitedPartner", "ebwv:Location", "ebwv:MainCertificateRegistrationNumber", "ebwv:Membership", "ebwv:MonetaryAmount", "ebwv:Nace21", "ebwv:Naics", "ebwv:NationalBankCode", "ebwv:NaturalPerson", "ebwv:OnboardingDetails", "ebwv:OnboardingServiceProvider", "ebwv:Operator", "ebwv:Participation", "ebwv:Partnership", "ebwv:PaymentTerms", "ebwv:PeppolId", "ebwv:PeriodOfTime", "ebwv:Permanent", "ebwv:PostedWorkerNotification", "ebwv:PowerOfAttorney", "ebwv:PuB-EAA", "ebwv:PublicSectorBody", "ebwv:PublicSectorBodyId", "ebwv:QEAA", "ebwv:QmsCertificate", "ebwv:QmsStandard", "ebwv:RegisterIdentification", "ebwv:RegistrationAndClosingOfBranches", "ebwv:Regulator", "ebwv:ResearchedProduct", "ebwv:Residency", "ebwv:Share", "ebwv:ShareInFocus", "ebwv:ShareVotingPair", "ebwv:Shareholder", "ebwv:Sic", "ebwv:Site", "ebwv:SocialSecurityContribution", "ebwv:StatutoryPartner", "ebwv:StockExchange", "ebwv:StockExchangeListing", "ebwv:Temporary", "ebwv:Tin", "ebwv:TransparencyRegisterEntry", "ebwv:TransparencyRegisterExtract", "ebwv:TypeOfEmployment", "ebwv:TypeOfRepresentation", "ebwv:UBO", "ebwv:VATRegistrationUnit", "ebwv:VatId", "ebwv:Vessel", "ebwv:WorkAssignment", "ebwv:Wz2003", "ebwv:Wz2008", "ebwv:a1", "ebwv:absoluteShare", "ebwv:academicTitle", "ebwv:accG10", "ebwv:accG25", "ebwv:acceptedAt", "ebwv:accountName", "ebwv:accountType", "ebwv:activity", "ebwv:addressArea", "ebwv:adminUnitL1", "ebwv:adminUnitL2", "ebwv:administrativeRepresentative", "ebwv:alternativeName", "ebwv:amount", "ebwv:applicationNumber", "ebwv:arrivalDate", "ebwv:assignment", "ebwv:attestationLegalCategory", "ebwv:averagePeriodWorkforce", "ebwv:balanceSheetDate", "ebwv:balanceSheetTotal", "ebwv:beneficialOwnership", "ebwv:birthName", "ebwv:businessEntity", "ebwv:buyer", "ebwv:capitalBeneficialOwner", "ebwv:cdd", "ebwv:certificationStandard", "ebwv:certifiedScope", "ebwv:citizenship", "ebwv:companyCategory", "ebwv:companySize", "ebwv:complianceStatus", "ebwv:constructionSector", "ebwv:contactPoint", "ebwv:contributor", "ebwv:correspondenceAddress", "ebwv:countryOfBirth", "ebwv:countryOfDeath", "ebwv:coverageStatement", "ebwv:coveredObligationType", "ebwv:currency", "ebwv:dateOfBirth", "ebwv:dateOfDeath", "ebwv:dateOfRegistration", "ebwv:deliveryLocation", "ebwv:deliveryType", "ebwv:directParent", "ebwv:discrepancyReportNumber", "ebwv:dom10", "ebwv:dom25", "ebwv:domicile", "ebwv:duration", "ebwv:employee", "ebwv:employer", "ebwv:endDate", "ebwv:entryDate", "ebwv:equityHolder", "ebwv:evidenceSource", "ebwv:exchange", "ebwv:exchangeCountry", "ebwv:exchangeName", "ebwv:exitDate", "ebwv:familyName", "ebwv:fictitiousBeneficialOwner", "ebwv:fictitiousBoReason", "ebwv:financialYear", "ebwv:flagState", "ebwv:focusEntity", "ebwv:formerName", "ebwv:fullAddress", "ebwv:fullName", "ebwv:fullPeriodCovered", "ebwv:gender", "ebwv:geographicIdentifier", "ebwv:geographicName", "ebwv:givenName", "ebwv:handover", "ebwv:handoverDescription", "ebwv:handoverFlag", "ebwv:hasAddress", "ebwv:hasDiscrepancyNote", "ebwv:hasEmail", "ebwv:hasFax", "ebwv:hasSite", "ebwv:hasTelephone", "ebwv:hash", "ebwv:hostEntity", "ebwv:iban", "ebwv:identifier", "ebwv:insolvencyStatus", "ebwv:interestScope", "ebwv:interestType", "ebwv:isCsrdObligated", "ebwv:isDirectParticipation", "ebwv:isExemptFromSection181", "ebwv:isFoundation", "ebwv:isHighRisk", "ebwv:isTrust", "ebwv:jobTitle", "ebwv:jurisdiction", "ebwv:legalBasis", "ebwv:legalEntity", "ebwv:legalForm", "ebwv:legalIdentifier", "ebwv:legalName", "ebwv:legalRepresentative", "ebwv:legalStatus", "ebwv:legalSuccessionReason", "ebwv:lei", "ebwv:leiLastUpdate", "ebwv:leiLegalEntity", "ebwv:leiNextRenewal", "ebwv:leiRegistration", "ebwv:leiRegistrationDate", "ebwv:leiRegistrationStatus", "ebwv:leiStatus", "ebwv:liabilityOrContribution", "ebwv:licenceKey", "ebwv:liquidationStatus", "ebwv:listedOnRegulatedMarket", "ebwv:locatorDesignator", "ebwv:locatorName", "ebwv:managingLeiIssuer", "ebwv:mandatee", "ebwv:marketIdentificationCode", "ebwv:matronymicName", "ebwv:member", "ebwv:memberOf", "ebwv:noFixedPlaceOfWork", "ebwv:numberOfEmployees", "ebwv:onboardedBy", "ebwv:operatingResult", "ebwv:operator", "ebwv:organisation", "ebwv:otherControlBeneficialOwner", "ebwv:otherControlReason", "ebwv:owner", "ebwv:ownershipPercentage", "ebwv:participation", "ebwv:partner", "ebwv:patronymicName", "ebwv:paymentDue", "ebwv:person", "ebwv:personalAdministrativeNumber", "ebwv:placeOfBirth", "ebwv:placeOfDeath", "ebwv:placeOfWork", "ebwv:platform", "ebwv:poBox", "ebwv:portrait", "ebwv:postCode", "ebwv:postName", "ebwv:postedWorker", "ebwv:principal", "ebwv:processingNote", "ebwv:provenClaim", "ebwv:provenanceProof", "ebwv:provider", "ebwv:provisionalDetermination", "ebwv:qualificationNote", "ebwv:referenceNumber", "ebwv:register", "ebwv:registerLocation", "ebwv:registerNumber", "ebwv:registerType", "ebwv:registerTypeDescription", "ebwv:registeredAddress", "ebwv:registeredCompanyId", "ebwv:registeredCompanyIdCountry", "ebwv:regulatedId", "ebwv:regulator", "ebwv:regulatorClassification", "ebwv:regulatorName", "ebwv:relativeShare", "ebwv:relativeShareDirect", "ebwv:relativeVotingRights", "ebwv:relativeVotingRightsDirect", "ebwv:reportingMonth", "ebwv:reportingPeriod", "ebwv:researchTerminationReason", "ebwv:researchedSuccessorId", "ebwv:residency", "ebwv:revenue", "ebwv:role", "ebwv:salutation", "ebwv:scopeOfPower", "ebwv:share", "ebwv:shareInFocusAlongBranch", "ebwv:shareInFocusTotal", "ebwv:socialRepresentative", "ebwv:staffAverage", "ebwv:standard", "ebwv:startDate", "ebwv:stateOfInsurance", "ebwv:statementDate", "ebwv:statusConfirmation", "ebwv:stockExchangeListing", "ebwv:subscribedCapital", "ebwv:supplier", "ebwv:temporaryAddress", "ebwv:temporaryWorkAgency", "ebwv:terms", "ebwv:thoroughfare", "ebwv:tickerSymbol", "ebwv:totalPayroll", "ebwv:transitionalRules", "ebwv:transparencyRegister", "ebwv:transparencyRegisterExtract", "ebwv:typeOfEmployment", "ebwv:typeOfRepresentation", "ebwv:ultimateParent", "ebwv:url", "ebwv:validFromDate", "ebwv:vatRegistrationUnitType", "ebwv:verificationDate", "ebwv:version", "ebwv:votingRightsBeneficialOwner", "ebwv:website"]
+        "mentions": ["cred:termsOfUse", "ebwv:A1Certificate", "ebwv:AbortedResearch", "ebwv:AccountType", "ebwv:Address", "ebwv:Agent", "ebwv:Alone", "ebwv:AttestationLegalCategory", "ebwv:BankAccount", "ebwv:BanzNumber", "ebwv:BeneficialOwner", "ebwv:BeneficialOwnership", "ebwv:BeneficialOwnershipVariant", "ebwv:Bic", "ebwv:CEO", "ebwv:CFO", "ebwv:CIP", "ebwv:CPT", "ebwv:CertificateRegistrationNumber", "ebwv:CertifiedSite", "ebwv:ClearingNumber", "ebwv:Company", "ebwv:CompanyId", "ebwv:ConstitutionOfCompanies", "ebwv:ContactPoint", "ebwv:CorporateRole", "ebwv:CountryCode", "ebwv:CrossBoarderConversions", "ebwv:CrossBoarderMergers", "ebwv:CrossBorderDivisions", "ebwv:Currency", "ebwv:DAP", "ebwv:DDP", "ebwv:DPU", "ebwv:DUNS", "ebwv:DataConsumer", "ebwv:DataProvider", "ebwv:DataRightsHolder", "ebwv:DataSpaceRole", "ebwv:DeliveryType", "ebwv:DunsNumber", "ebwv:EAA", "ebwv:EXW", "ebwv:EconomicOperator", "ebwv:ElectronicAttestationOfAttributes", "ebwv:Employment", "ebwv:Eori", "ebwv:EquityHolder", "ebwv:EquityPartner", "ebwv:EuScopeOfPower", "ebwv:Euid", "ebwv:EuropeanBusinessWalletOwner", "ebwv:EvidenceData", "ebwv:Excise", "ebwv:FAS", "ebwv:FCA", "ebwv:FOB", "ebwv:FinancialYear", "ebwv:FormationOfCompanies", "ebwv:GLN", "ebwv:GS1CompanyPrefix", "ebwv:GeneralPartner", "ebwv:GlobalLocationNumber", "ebwv:GovernanceRulebook", "ebwv:HeadOfHR", "ebwv:IatfCertificateNumber", "ebwv:IatfUsi", "ebwv:Iban", "ebwv:Incoterms", "ebwv:Isin", "ebwv:Jointly", "ebwv:KmgMid", "ebwv:KycCheck", "ebwv:KycLegalEntity", "ebwv:LegalEntity", "ebwv:LegalEntityIdentifier", "ebwv:LegalPerson", "ebwv:LegalRepresentative", "ebwv:Lei", "ebwv:LeiRegistration", "ebwv:LimitedLiabilityCompany", "ebwv:LimitedPartner", "ebwv:Location", "ebwv:MainCertificateRegistrationNumber", "ebwv:Membership", "ebwv:MonetaryAmount", "ebwv:Nace21", "ebwv:Naics", "ebwv:NationalBankCode", "ebwv:NaturalPerson", "ebwv:OnboardingDetails", "ebwv:OnboardingServiceProvider", "ebwv:Operator", "ebwv:Participation", "ebwv:Partnership", "ebwv:PaymentTerms", "ebwv:PeppolId", "ebwv:PeriodOfTime", "ebwv:Permanent", "ebwv:PostedWorkerNotification", "ebwv:PowerOfAttorney", "ebwv:PuB-EAA", "ebwv:PublicSectorBody", "ebwv:PublicSectorBodyId", "ebwv:QEAA", "ebwv:QmsCertificate", "ebwv:QmsStandard", "ebwv:RegisterIdentification", "ebwv:RegistrationAndClosingOfBranches", "ebwv:Regulator", "ebwv:ResearchedProduct", "ebwv:Residency", "ebwv:Share", "ebwv:ShareInFocus", "ebwv:ShareVotingPair", "ebwv:Shareholder", "ebwv:Sic", "ebwv:Site", "ebwv:SocialSecurityContribution", "ebwv:StatutoryPartner", "ebwv:StockExchange", "ebwv:StockExchangeListing", "ebwv:Temporary", "ebwv:Tin", "ebwv:TransparencyRegisterEntry", "ebwv:TransparencyRegisterExtract", "ebwv:TypeOfEmployment", "ebwv:TypeOfRepresentation", "ebwv:VATRegistrationUnit", "ebwv:VatId", "ebwv:Vessel", "ebwv:WorkAssignment", "ebwv:Wz2003", "ebwv:Wz2008", "ebwv:a1", "ebwv:absoluteShare", "ebwv:academicTitle", "ebwv:accG10", "ebwv:accG25", "ebwv:acceptedAt", "ebwv:accountName", "ebwv:accountType", "ebwv:activity", "ebwv:addressArea", "ebwv:adminUnitL1", "ebwv:adminUnitL2", "ebwv:administrativeRepresentative", "ebwv:alternativeName", "ebwv:amount", "ebwv:applicationNumber", "ebwv:arrivalDate", "ebwv:assignment", "ebwv:attestationLegalCategory", "ebwv:averagePeriodWorkforce", "ebwv:balanceSheetDate", "ebwv:balanceSheetTotal", "ebwv:beneficialOwnership", "ebwv:birthName", "ebwv:businessEntity", "ebwv:buyer", "ebwv:capitalBeneficialOwner", "ebwv:cdd", "ebwv:certificationStandard", "ebwv:certifiedScope", "ebwv:citizenship", "ebwv:companyCategory", "ebwv:companySize", "ebwv:complianceStatus", "ebwv:constructionSector", "ebwv:contactPoint", "ebwv:contributor", "ebwv:correspondenceAddress", "ebwv:countryOfBirth", "ebwv:countryOfDeath", "ebwv:coverageStatement", "ebwv:coveredObligationType", "ebwv:currency", "ebwv:dateOfBirth", "ebwv:dateOfDeath", "ebwv:dateOfRegistration", "ebwv:deliveryLocation", "ebwv:deliveryType", "ebwv:directParent", "ebwv:discrepancyReportNumber", "ebwv:dom10", "ebwv:dom25", "ebwv:domicile", "ebwv:duration", "ebwv:employee", "ebwv:employer", "ebwv:employmentCountry", "ebwv:employmentType", "ebwv:endDate", "ebwv:entryDate", "ebwv:equityHolder", "ebwv:evidenceSource", "ebwv:exchange", "ebwv:exchangeCountry", "ebwv:exchangeName", "ebwv:exitDate", "ebwv:familyName", "ebwv:fictitiousBeneficialOwner", "ebwv:fictitiousBoReason", "ebwv:financialYear", "ebwv:flagState", "ebwv:focusEntity", "ebwv:formerName", "ebwv:fullAddress", "ebwv:fullName", "ebwv:fullPeriodCovered", "ebwv:gender", "ebwv:geographicIdentifier", "ebwv:geographicName", "ebwv:givenName", "ebwv:handover", "ebwv:handoverDescription", "ebwv:handoverFlag", "ebwv:hasAddress", "ebwv:hasDiscrepancyNote", "ebwv:hasEmail", "ebwv:hasEmployee", "ebwv:hasFax", "ebwv:hasSite", "ebwv:hasTelephone", "ebwv:hash", "ebwv:hostEntity", "ebwv:iban", "ebwv:identifier", "ebwv:insolvencyStatus", "ebwv:interestScope", "ebwv:interestType", "ebwv:isCsrdObligated", "ebwv:isDirectParticipation", "ebwv:isExemptFromSection181", "ebwv:isFoundation", "ebwv:isHighRisk", "ebwv:isTrust", "ebwv:jobTitle", "ebwv:jurisdiction", "ebwv:legalBasis", "ebwv:legalEntity", "ebwv:legalForm", "ebwv:legalIdentifier", "ebwv:legalName", "ebwv:legalRepresentative", "ebwv:legalStatus", "ebwv:legalSuccessionReason", "ebwv:lei", "ebwv:leiLastUpdate", "ebwv:leiLegalEntity", "ebwv:leiNextRenewal", "ebwv:leiRegistration", "ebwv:leiRegistrationDate", "ebwv:leiRegistrationStatus", "ebwv:leiStatus", "ebwv:liabilityOrContribution", "ebwv:licenceKey", "ebwv:liquidationStatus", "ebwv:listedOnRegulatedMarket", "ebwv:locatorDesignator", "ebwv:locatorName", "ebwv:managingLeiIssuer", "ebwv:mandatee", "ebwv:marketIdentificationCode", "ebwv:matronymicName", "ebwv:member", "ebwv:memberOf", "ebwv:noFixedPlaceOfWork", "ebwv:numberOfEmployees", "ebwv:onboardedBy", "ebwv:operatingResult", "ebwv:operator", "ebwv:organisation", "ebwv:otherControlBeneficialOwner", "ebwv:otherControlReason", "ebwv:owner", "ebwv:ownershipPercentage", "ebwv:participation", "ebwv:partner", "ebwv:patronymicName", "ebwv:paymentDue", "ebwv:person", "ebwv:personalAdministrativeNumber", "ebwv:placeOfBirth", "ebwv:placeOfDeath", "ebwv:placeOfWork", "ebwv:platform", "ebwv:poBox", "ebwv:portrait", "ebwv:postCode", "ebwv:postName", "ebwv:postedWorker", "ebwv:principal", "ebwv:processingNote", "ebwv:provenClaim", "ebwv:provenanceProof", "ebwv:provider", "ebwv:provisionalDetermination", "ebwv:qualificationNote", "ebwv:referenceNumber", "ebwv:register", "ebwv:registerLocation", "ebwv:registerNumber", "ebwv:registerType", "ebwv:registerTypeDescription", "ebwv:registeredAddress", "ebwv:registeredCompanyId", "ebwv:registeredCompanyIdCountry", "ebwv:regulatedId", "ebwv:regulator", "ebwv:regulatorClassification", "ebwv:regulatorName", "ebwv:relativeShare", "ebwv:relativeShareDirect", "ebwv:relativeVotingRights", "ebwv:relativeVotingRightsDirect", "ebwv:reportingMonth", "ebwv:reportingPeriod", "ebwv:researchTerminationReason", "ebwv:researchedSuccessorId", "ebwv:residency", "ebwv:revenue", "ebwv:role", "ebwv:salutation", "ebwv:scopeOfPower", "ebwv:share", "ebwv:shareInFocusAlongBranch", "ebwv:shareInFocusTotal", "ebwv:socialRepresentative", "ebwv:staffAverage", "ebwv:standard", "ebwv:startDate", "ebwv:stateOfInsurance", "ebwv:statementDate", "ebwv:statusConfirmation", "ebwv:stockExchangeListing", "ebwv:subscribedCapital", "ebwv:supplier", "ebwv:temporaryAddress", "ebwv:temporaryWorkAgency", "ebwv:terms", "ebwv:thoroughfare", "ebwv:tickerSymbol", "ebwv:totalPayroll", "ebwv:transitionalRules", "ebwv:transparencyRegister", "ebwv:transparencyRegisterExtract", "ebwv:typeOfEmployment", "ebwv:typeOfRepresentation", "ebwv:ultimateParent", "ebwv:url", "ebwv:validFromDate", "ebwv:vatRegistrationUnitType", "ebwv:verificationDate", "ebwv:version", "ebwv:votingRightsBeneficialOwner", "ebwv:website"]
     }, {
         "@id": "https://www.w3.org/ns/credentials/v2",
         "@type": "jsonld:Context",

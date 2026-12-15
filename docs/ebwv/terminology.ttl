@@ -100,25 +100,6 @@ webuild:stateofinsurance
         skos-xl:literalForm           "state of insurance"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:3f0fd494-e98a-4d29-b99d-9399f3eb017b>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "end date"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:startdate  rdf:type           skos:Concept;
-        dcterms:created               "2026-08-17T14:24:14.884Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-17T14:24:14.884Z"^^xsd:dateTime;
-        skos:definition               "the calendar date on which an activity, period, relationship, status, right, obligation, or other temporally bounded circumstance begins"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "The meaning of the start date is determined by its context. It should be distinguished from an issue date, registration date, submission date, or validity date unless the relevant process explicitly treats them as equivalent."@en;
-        skos:prefLabel                <urn:uuid:23b65578-687d-4f46-9456-e627d5136fde>;
-        skos:related                  webuild:enddate;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNote              ( "The meaning of the start date is determined by its context. It should be distinguished from an issue date, registration date, submission date, or validity date unless the relevant process explicitly treats them as equivalent."@en );
-        term:orderedRelated           ( webuild:enddate ) .
-
 <urn:uuid:23b65578-687d-4f46-9456-e627d5136fde>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "start date"@en;
@@ -203,16 +184,6 @@ webuild:reportingmonth
         skos-xl:literalForm           "reporting month"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:b8a430a1-8ace-46ec-9c47-483967e840c8>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "registered address"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:16c46f66-6bb9-4be9-b352-171d64eb6bdc>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal address"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 webuild:portrait  rdf:type            skos:Concept;
         dcterms:created               "2026-08-17T14:13:04.778Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-17T14:13:04.778Z"^^xsd:dateTime;
@@ -241,11 +212,6 @@ webuild:platformid  rdf:type          skos:Concept;
 <urn:uuid:e6efaaca-d01f-4903-939d-0512ffcda443>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "platform ID"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:78420860-61d1-48b2-8fc0-e0aa224d03f7>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "place of death"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:personaladministrativenumber
@@ -441,9 +407,24 @@ webuild:member  rdf:type              skos:Concept;
         skos-xl:literalForm           "membership holder"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:adb38aa1-86f7-4a8d-ba23-e04aa4730f53>
+<urn:uuid:feda81ef-6712-4d10-9e35-f683384d7e49>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "license key"@en;
+        skos-xl:literalForm           "GS1 Company Prefix"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:3f136bb2-a5e4-4ee3-8f27-3da1423d81e2>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "GS1 licence key"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:92925ff6-d2b2-4f7a-9e92-1dd3562fd20c>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "GS1 license key"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:a18bdd51-7645-4cb7-a841-04c9b4a9d7c8>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "GCP"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:gs1companyprefix
@@ -463,24 +444,9 @@ webuild:gs1companyprefix
         term:orderedRelated           ( webuild:licensekey );
         term:orderedSynonym           ( <urn:uuid:3f136bb2-a5e4-4ee3-8f27-3da1423d81e2> <urn:uuid:92925ff6-d2b2-4f7a-9e92-1dd3562fd20c> <urn:uuid:a18bdd51-7645-4cb7-a841-04c9b4a9d7c8> ) .
 
-<urn:uuid:feda81ef-6712-4d10-9e35-f683384d7e49>
+<urn:uuid:adb38aa1-86f7-4a8d-ba23-e04aa4730f53>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "GS1 Company Prefix"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:3f136bb2-a5e4-4ee3-8f27-3da1423d81e2>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "GS1 licence key"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:92925ff6-d2b2-4f7a-9e92-1dd3562fd20c>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "GS1 license key"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:a18bdd51-7645-4cb7-a841-04c9b4a9d7c8>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "GCP"@en;
+        skos-xl:literalForm           "license key"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:licensekey  rdf:type          skos:Concept;
@@ -683,36 +649,6 @@ webuild:leilastupdate
         skos-xl:literalForm           "LEI last update date"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:51e14407-4bda-4017-9b6c-16bb5c229bc5>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "jurisdiction"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:5bbb6c28-e049-4db9-8737-8856ae889934>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal jurisdiction"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:5c30f025-89ac-4fd8-96e4-ff61dab1db9e>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "identifier"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:9cb5a28e-f401-4731-a792-89803cbf93b3>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "telephone"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:7c026a1b-c532-485b-9c8c-04902719321b>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "telephone number"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:802b9b11-4a97-4f27-ad17-f31d4120870c>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "phone number"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 webuild:hash  rdf:type                skos:Concept;
         dcterms:created               "2026-08-10T15:05:02.997Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-10T15:05:02.997Z"^^xsd:dateTime;
@@ -742,48 +678,6 @@ webuild:hash  rdf:type                skos:Concept;
         skos-xl:literalForm           "SHA-256 digest"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:e7c941ab-8d68-4b8e-ba72-344ff0db43ba>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "email"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:679ff440-0af1-4ac0-acff-dd64e01ebaca>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "email address"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:4dd0eea6-1e19-4944-b159-597dd41d6e27>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "location"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:a6565663-5d7b-4ac0-b18b-1ca150f5f832>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "geographic location"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:9491f690-6932-4d62-a68b-b92ea85264fb>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "geographic identifier"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:geographicname
-        rdf:type                      skos:Concept;
-        dcterms:created               "2026-08-10T14:58:31.092Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T14:58:31.092Z"^^xsd:dateTime;
-        skos:altLabel                 <urn:uuid:22541cd3-d5c4-42a2-995e-68cd044286f2>;
-        skos:definition               "a proper noun applied to a location or spatial object"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "A geographic name may designate an area, region, locality, settlement or geographic or topographic feature. A location may have several geographic names reflecting different languages, scripts, spelling conventions, endonyms, exonyms, historical names or official statuses. In the EU Core Location Vocabulary, standardized geographic codes, such as country codes, may also be represented as geographic names. A geographic name is distinct from a geographic identifier expressed as a URI and from an address, geometry or geographic coordinates."@en;
-        skos:prefLabel                <urn:uuid:a9d84db8-f4d8-43b3-b770-f30898931433>;
-        skos:related                  webuild:geographicidentifier , webuild:concept-86;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNote              ( "A geographic name may designate an area, region, locality, settlement or geographic or topographic feature. A location may have several geographic names reflecting different languages, scripts, spelling conventions, endonyms, exonyms, historical names or official statuses. In the EU Core Location Vocabulary, standardized geographic codes, such as country codes, may also be represented as geographic names. A geographic name is distinct from a geographic identifier expressed as a URI and from an address, geometry or geographic coordinates."@en );
-        term:orderedRelated           ( webuild:geographicidentifier webuild:concept-86 );
-        term:orderedSynonym           ( <urn:uuid:22541cd3-d5c4-42a2-995e-68cd044286f2> ) .
-
 <urn:uuid:a9d84db8-f4d8-43b3-b770-f30898931433>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "geographic name"@en;
@@ -794,48 +688,24 @@ webuild:geographicname
         skos-xl:literalForm           "place name"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:geographicidentifier
-        rdf:type                      skos:Concept;
-        dcterms:created               "2026-08-10T14:54:33.54Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T15:00:36.821Z"^^xsd:dateTime;
-        skos:definition               "a reference in the form of a Uniform Resource Identifier that uniquely identifies a location"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "A geographic identifier identifies the location itself and is distinct from its geographic name, address, coordinates or geometry. Consistent with INSPIRE identifier management, the identifier should be globally unique and remain stable throughout the lifecycle of the identified location. An INSPIRE identifier may combine a namespace and a locally unique identifier, with an optional version identifier. In the EU Core Location Vocabulary, the geographic identifier is represented as a URI, preferably originating from an authoritative and maintained geographic identification system."@en;
-        skos:prefLabel                <urn:uuid:9491f690-6932-4d62-a68b-b92ea85264fb>;
-        skos:related                  webuild:geographicname , webuild:concept-86;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNote              ( "A geographic identifier identifies the location itself and is distinct from its geographic name, address, coordinates or geometry. Consistent with INSPIRE identifier management, the identifier should be globally unique and remain stable throughout the lifecycle of the identified location. An INSPIRE identifier may combine a namespace and a locally unique identifier, with an optional version identifier. In the EU Core Location Vocabulary, the geographic identifier is represented as a URI, preferably originating from an authoritative and maintained geographic identification system."@en );
-        term:orderedRelated           ( webuild:concept-86 webuild:geographicname ) .
-
-<urn:uuid:823ee193-d4ca-4ae9-bb02-58f5a6e543da>
+<urn:uuid:9491f690-6932-4d62-a68b-b92ea85264fb>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "name"@en;
+        skos-xl:literalForm           "geographic identifier"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:fullname  rdf:type            skos:Concept;
-        dcterms:created               "2026-08-10T14:39:20.779Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T14:39:20.779Z"^^xsd:dateTime;
-        skos:broader                  webuild:name;
-        skos:definition               "the name of a person expressed as a single textual value rather than as separately represented name components"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "A full name may comprise given names, family names and other name components, arranged according to the relevant linguistic, cultural or administrative convention. It should not be assumed to be a mechanical concatenation of structured name fields. The concept does not necessarily mean a person’s legal or officially registered name unless this is required by the applicable context or application profile."@en;
-        skos:prefLabel                <urn:uuid:10736405-a046-4be9-b565-1182fae02cfe>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:name );
-        term:orderedNote              ( "A full name may comprise given names, family names and other name components, arranged according to the relevant linguistic, cultural or administrative convention. It should not be assumed to be a mechanical concatenation of structured name fields. The concept does not necessarily mean a person’s legal or officially registered name unless this is required by the applicable context or application profile."@en ) .
 
 <urn:uuid:10736405-a046-4be9-b565-1182fae02cfe>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "full name"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:ae0011ac-ae17-499a-b6d9-58e96649345a>
+<urn:uuid:b48c907e-8e00-49a7-b03c-6addd121647b>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "flag state"@en;
+        skos-xl:literalForm           "vessel"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:487252f7-64f0-4ea9-9ea9-14b6561a16b6>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "watercraft"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:241421a3-d980-417e-be2e-480892645055>
@@ -864,14 +734,9 @@ webuild:vessel  rdf:type              skos:Concept;
         term:orderedRelated           ( webuild:flagstate );
         term:orderedSynonym           ( <urn:uuid:487252f7-64f0-4ea9-9ea9-14b6561a16b6> ) .
 
-<urn:uuid:b48c907e-8e00-49a7-b03c-6addd121647b>
+<urn:uuid:ae0011ac-ae17-499a-b6d9-58e96649345a>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "vessel"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:487252f7-64f0-4ea9-9ea9-14b6561a16b6>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "watercraft"@en;
+        skos-xl:literalForm           "flag state"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:flagstate  rdf:type           skos:Concept;
@@ -890,6 +755,25 @@ webuild:flagstate  rdf:type           skos:Concept;
         term:orderedRelated           ( webuild:vessel );
         term:orderedSynonym           ( <urn:uuid:241421a3-d980-417e-be2e-480892645055> <urn:uuid:13c961ea-0795-4ee8-87de-7660e96b094b> ) .
 
+webuild:startdate  rdf:type           skos:Concept;
+        dcterms:created               "2026-08-17T14:24:14.884Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-17T14:24:14.884Z"^^xsd:dateTime;
+        skos:definition               "the calendar date on which an activity, period, relationship, status, right, obligation, or other temporally bounded circumstance begins"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "The meaning of the start date is determined by its context. It should be distinguished from an issue date, registration date, submission date, or validity date unless the relevant process explicitly treats them as equivalent."@en;
+        skos:prefLabel                <urn:uuid:23b65578-687d-4f46-9456-e627d5136fde>;
+        skos:related                  webuild:enddate;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNote              ( "The meaning of the start date is determined by its context. It should be distinguished from an issue date, registration date, submission date, or validity date unless the relevant process explicitly treats them as equivalent."@en );
+        term:orderedRelated           ( webuild:enddate ) .
+
+<urn:uuid:3f0fd494-e98a-4d29-b99d-9399f3eb017b>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "end date"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:enddate  rdf:type             skos:Concept;
         dcterms:created               "2026-08-10T14:31:39.363Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-17T14:24:33.763Z"^^xsd:dateTime;
@@ -904,27 +788,6 @@ webuild:enddate  rdf:type             skos:Concept;
         term:orderedNote              ( "Whether the end date is inclusive or exclusive, and whether a specific time or time zone applies, depends on the relevant context or application profile."@en );
         term:orderedRelated           ( webuild:startdate ) .
 
-<urn:uuid:df903aaf-4125-4bc0-932d-282529638f0d>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "employer"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:employee  rdf:type            skos:Concept;
-        dcterms:created               "2026-08-10T14:29:05.324Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T14:29:05.324Z"^^xsd:dateTime;
-        skos:altLabel                 <urn:uuid:fa63b1d4-a7df-45e4-85d8-41d87494eca5>;
-        skos:definition               "a role of a person who is engaged by an employer to perform work under an employment relationship, with the associated rights and obligations"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "Employee is a role held in relation to a particular employer and is distinct from an independent contractor or self-employed person. In a posting context, a posted worker is an employee temporarily assigned to work in a state other than the state in which the employee normally works."@en;
-        skos:prefLabel                <urn:uuid:d1246ebe-90b0-4b36-94fe-29a2135e0cce>;
-        skos:related                  webuild:employer;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNote              ( "Employee is a role held in relation to a particular employer and is distinct from an independent contractor or self-employed person. In a posting context, a posted worker is an employee temporarily assigned to work in a state other than the state in which the employee normally works."@en );
-        term:orderedRelated           ( webuild:employer );
-        term:orderedSynonym           ( <urn:uuid:fa63b1d4-a7df-45e4-85d8-41d87494eca5> ) .
-
 <urn:uuid:d1246ebe-90b0-4b36-94fe-29a2135e0cce>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "employee"@en;
@@ -933,11 +796,6 @@ webuild:employee  rdf:type            skos:Concept;
 <urn:uuid:fa63b1d4-a7df-45e4-85d8-41d87494eca5>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "employed person"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:7c56e78d-ff9b-4048-be67-dd1ee657ed18>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "delivery location"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:f45f3dab-5771-46ab-8251-c7fefb1f43b5>
@@ -950,31 +808,9 @@ webuild:employee  rdf:type            skos:Concept;
         skos-xl:literalForm           "place of delivery"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:deliverylocation
-        rdf:type                      skos:Concept;
-        dcterms:created               "2026-08-10T09:43:56.855Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T09:44:45.705Z"^^xsd:dateTime;
-        skos:altLabel                 <urn:uuid:f45f3dab-5771-46ab-8251-c7fefb1f43b5> , <urn:uuid:b0c87238-f023-44f8-bc86-60b5e4698a22>;
-        skos:broader                  webuild:concept-86;
-        skos:definition               "a place specified in a transaction or agreement at which goods are to be delivered or a service is to be performed"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "A delivery location may be identified by a postal address, geographic identifier, geographic name, site, facility, terminal or another designated delivery point. It does not necessarily identify the consignee or the goods’ final destination. Under applicable trade terms, it may indicate the place at which the supplier’s delivery obligation is fulfilled."@en;
-        skos:prefLabel                <urn:uuid:7c56e78d-ff9b-4048-be67-dd1ee657ed18>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-86 );
-        term:orderedNote              ( "A delivery location may be identified by a postal address, geographic identifier, geographic name, site, facility, terminal or another designated delivery point. It does not necessarily identify the consignee or the goods’ final destination. Under applicable trade terms, it may indicate the place at which the supplier’s delivery obligation is fulfilled."@en );
-        term:orderedSynonym           ( <urn:uuid:b0c87238-f023-44f8-bc86-60b5e4698a22> <urn:uuid:f45f3dab-5771-46ab-8251-c7fefb1f43b5> ) .
-
-<urn:uuid:89a93934-b3a9-49bc-bacb-13b3bf3f8bf3>
+<urn:uuid:7c56e78d-ff9b-4048-be67-dd1ee657ed18>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "correspondence address"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:7a8e8b92-283b-4504-9917-80bc419d8339>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "mailing address"@en;
+        skos-xl:literalForm           "delivery location"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:contributor  rdf:type         skos:Concept;
@@ -1006,16 +842,6 @@ webuild:contributor  rdf:type         skos:Concept;
         skos-xl:literalForm           "liable contributor"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:62edeaaa-6c33-4869-8c2e-f4c0703f22ee>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "construction sector"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:bd831ea7-bc8f-4ac6-b47e-ef434d1876d8>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "construction industry"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 webuild:buyer  rdf:type               skos:Concept;
         dcterms:created               "2026-08-10T09:30:12.222Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-10T09:30:12.222Z"^^xsd:dateTime;
@@ -1031,21 +857,6 @@ webuild:buyer  rdf:type               skos:Concept;
 <urn:uuid:1e64db4d-db40-43e1-a8c3-a4cbe7b155c9>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "buyer"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:af92d068-17df-48a6-9348-1f715c7e20d1>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "amount"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:915590c2-1907-4d4e-9883-e24bd195dcc2>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "social representative"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:0903ea8e-594d-4f96-b9b1-192be807e77e>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "administrative representative"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:accounttype  rdf:type         skos:Concept;
@@ -1177,11 +988,6 @@ webuild:transitionalrules
         skos-xl:literalForm           "temporary transition regime"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:05fc770b-9bb1-45fd-b293-53e06b634867>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "provisional determination"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:afc609ea-9b38-4094-b31d-15073b4dbed7>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "determination is provisional"@en;
@@ -1195,6 +1001,11 @@ webuild:transitionalrules
 <urn:uuid:3a94e9e4-0e22-4291-b053-d54f11633144>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "non-final determination"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:05fc770b-9bb1-45fd-b293-53e06b634867>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "provisional determination"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:provisionaldetermination
@@ -1330,24 +1141,9 @@ webuild:temporaryaddress
         skos-xl:literalForm           "address during stay"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:socialrepresentative
-        rdf:type                      skos:Concept;
-        dcterms:created               "2026-04-28T14:58:11.984Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T09:22:49.032Z"^^xsd:dateTime;
-        skos:definition               "a person or entity designated to represent or assist an employer or posted worker in relation to social security, labour, employment or posting-related obligations during a posting period"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "In the Posted Worker Notification context, social representative should denote the representative identified for social, employment or posting-related matters in the host country. The representative may act as a contact point for authorities, provide or receive information, support compliance with posting obligations, or assist with documentation relating to the posted worker’s social security or labour-law status. The concept should be distinguished from the employer, the host entity, the legal representative of the company, the posted worker, and a purely technical or administrative contact person."@en;
-        skos:prefLabel                <urn:uuid:915590c2-1907-4d4e-9883-e24bd195dcc2>;
-        skos:related                  webuild:administrativerepresentative;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNote              ( "In the Posted Worker Notification context, social representative should denote the representative identified for social, employment or posting-related matters in the host country. The representative may act as a contact point for authorities, provide or receive information, support compliance with posting obligations, or assist with documentation relating to the posted worker’s social security or labour-law status. The concept should be distinguished from the employer, the host entity, the legal representative of the company, the posted worker, and a purely technical or administrative contact person."@en );
-        term:orderedRelated           ( webuild:administrativerepresentative ) .
-
-<urn:uuid:7b893c19-8b10-498a-a402-3d1bce8c3be2>
+<urn:uuid:915590c2-1907-4d4e-9883-e24bd195dcc2>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "scope of authorization"@en;
+        skos-xl:literalForm           "social representative"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:81e79908-5f43-4514-86e6-a57c87cba339>
@@ -1373,6 +1169,11 @@ webuild:socialrepresentative
 <urn:uuid:6c756406-dc7f-4227-b9b8-d61c223b744e>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "representation scope"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:7b893c19-8b10-498a-a402-3d1bce8c3be2>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "scope of authorization"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:scopeofauthorization
@@ -1412,14 +1213,14 @@ webuild:scopeofauthorization
         skos-xl:literalForm           "country of residence"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:7c8172e4-c222-473b-b4c4-1318dd6386e8>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "residency"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:8d5ed253-0eee-4e45-a7b5-699433c26e74>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "residence jurisdiction"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:7c8172e4-c222-473b-b4c4-1318dd6386e8>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "residency"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:residency  rdf:type           skos:Concept;
@@ -1551,6 +1352,11 @@ webuild:placeofwork  rdf:type         skos:Concept;
         skos-xl:literalForm           "posting location"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+<urn:uuid:78420860-61d1-48b2-8fc0-e0aa224d03f7>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "place of death"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:placeofdeath  rdf:type        skos:Concept;
         dcterms:created               "2026-04-28T14:42:33.923Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-17T14:11:12.328Z"^^xsd:dateTime;
@@ -1566,11 +1372,6 @@ webuild:placeofdeath  rdf:type        skos:Concept;
         term:orderedBroader           ( webuild:concept-86 );
         term:orderedNote              ( "The place of death may be expressed as an address, geographic location, administrative area, healthcare facility, or other identifiable place. It should be distinguished from the place where the death was registered and from the deceased person’s residence or domicile at the time of death."@en );
         term:orderedRelated           ( webuild:placeofbirth ) .
-
-<urn:uuid:94efcb37-30a1-45df-9c85-c30cb900adfd>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "place of birth"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:85bd8c78-7c60-4ec8-b460-f2677767225e>
         rdf:type                      skos-xl:Label;
@@ -1590,6 +1391,11 @@ webuild:placeofdeath  rdf:type        skos:Concept;
 <urn:uuid:53cfd7af-d6ad-4e90-97ef-bcec9052e0b3>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "birthplace"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:94efcb37-30a1-45df-9c85-c30cb900adfd>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "place of birth"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:placeofbirth  rdf:type        skos:Concept;
@@ -1700,6 +1506,25 @@ webuild:owner  rdf:type               skos:Concept;
         skos-xl:literalForm           "asset owner"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+webuild:fullname  rdf:type            skos:Concept;
+        dcterms:created               "2026-08-10T14:39:20.779Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T14:39:20.779Z"^^xsd:dateTime;
+        skos:broader                  webuild:name;
+        skos:definition               "the name of a person expressed as a single textual value rather than as separately represented name components"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "A full name may comprise given names, family names and other name components, arranged according to the relevant linguistic, cultural or administrative convention. It should not be assumed to be a mechanical concatenation of structured name fields. The concept does not necessarily mean a person’s legal or officially registered name unless this is required by the applicable context or application profile."@en;
+        skos:prefLabel                <urn:uuid:10736405-a046-4be9-b565-1182fae02cfe>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:name );
+        term:orderedNote              ( "A full name may comprise given names, family names and other name components, arranged according to the relevant linguistic, cultural or administrative convention. It should not be assumed to be a mechanical concatenation of structured name fields. The concept does not necessarily mean a person’s legal or officially registered name unless this is required by the applicable context or application profile."@en ) .
+
+<urn:uuid:823ee193-d4ca-4ae9-bb02-58f5a6e543da>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "name"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:name  rdf:type                skos:Concept;
         dcterms:created               "2026-04-28T14:30:47.195Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-10T14:50:49.726Z"^^xsd:dateTime;
@@ -1715,11 +1540,6 @@ webuild:name  rdf:type                skos:Concept;
         term:orderedExample           ( "A business identity attestation includes the registered legal name of the company, while a person identification attestation includes the person’s given name and family name."@en );
         term:orderedNarrower          ( webuild:familyname webuild:givenname webuild:postname webuild:locatorname webuild:alternativename webuild:matronymicname webuild:concept-24 webuild:legalname webuild:concept-51 webuild:concept-26 webuild:birthname webuild:fullname );
         term:orderedNote              ( "In the EBWV context, name is a generic concept that may apply to a person, legal entity, organisation, product, place, service, document, credential or other identifiable thing. Where more precise concepts are available, they should be used instead, such as given name, family name, legal name, trade name, business name, registered name or preferred name. A name may be official, registered, commonly used, localised, multilingual, historical or context-specific."@en ) .
-
-<urn:uuid:0c303e32-3721-4988-b081-5cea2f7e1dd2>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "name (not in use)"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:e254905d-b7aa-47d3-85c8-1545b363c478>
         rdf:type                      skos-xl:Label;
@@ -1767,11 +1587,6 @@ webuild:lei  rdf:type                 skos:Concept;
         skos-xl:literalForm           "legal entity identifier"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:dc4faf1a-15d4-4b3d-bf71-a3a43492bdb1>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal status"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:7ad3a28c-d17d-488d-bbc9-3f1b99fa32f2>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "registration status"@en;
@@ -1792,6 +1607,11 @@ webuild:lei  rdf:type                 skos:Concept;
         skos-xl:literalForm           "register status"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+<urn:uuid:dc4faf1a-15d4-4b3d-bf71-a3a43492bdb1>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal status"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:legalstatus  rdf:type         skos:Concept;
         dcterms:created               "2026-04-28T14:22:33.566Z"^^xsd:dateTime;
         dcterms:modified              "2026-04-28T14:23:26.264Z"^^xsd:dateTime;
@@ -1807,11 +1627,6 @@ webuild:legalstatus  rdf:type         skos:Concept;
         term:orderedExample           ( "An EU Company Certificate states that the company’s legal status is “active” according to the national business register."@en );
         term:orderedNote              ( "In the EBWV and EU Company Certificate context, legal status indicates the current or historical status of a business entity in an official register, such as whether it is active, registered, dissolved, liquidated, bankrupt, suspended, merged, struck off or otherwise subject to a register authority’s status classification. It should be distinguished from the entity’s legal form, which describes the type of entity, such as limited liability company, cooperative or branch, and from its legal capacity, which concerns the entity’s ability to hold rights and obligations or perform legal acts."@en );
         term:orderedSynonym           ( <urn:uuid:7ad3a28c-d17d-488d-bbc9-3f1b99fa32f2> <urn:uuid:f2b3d796-28fe-40fb-a728-a3dbfee9fd9c> <urn:uuid:96225b01-1181-4590-8e86-9079f6b14d47> <urn:uuid:33721b31-9d27-4906-afba-3ebf4b42d9f2> ) .
-
-<urn:uuid:bdb35d97-37bb-40b9-983a-df1b2f8e3d0c>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal representative"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:a2129fd5-3ca2-4a28-9380-09864b95a2a6>
         rdf:type                      skos-xl:Label;
@@ -1831,6 +1646,11 @@ webuild:legalstatus  rdf:type         skos:Concept;
 <urn:uuid:d5069316-92ca-4ae0-a479-6ad48ae2db1c>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "registered representative"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:bdb35d97-37bb-40b9-983a-df1b2f8e3d0c>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal representative"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:legalrepresentative
@@ -1875,11 +1695,6 @@ webuild:legalentity  rdf:type         skos:Concept;
         skos-xl:literalForm           "LEI registrant"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:8b109a99-b3f6-4607-a286-1c2beb7aa694>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "job title"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:e96906e3-1857-49b3-817f-067f095d0d32>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "occupational title"@en;
@@ -1893,6 +1708,11 @@ webuild:legalentity  rdf:type         skos:Concept;
 <urn:uuid:c36438bd-4c91-4d74-b50c-d19bfb75d787>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "position title"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:8b109a99-b3f6-4607-a286-1c2beb7aa694>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "job title"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:jobtitle  rdf:type            skos:Concept;
@@ -1958,6 +1778,16 @@ webuild:iban  rdf:type                skos:Concept;
         skos-xl:literalForm           "international bank account number"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+<urn:uuid:5bbb6c28-e049-4db9-8737-8856ae889934>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal jurisdiction"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:51e14407-4bda-4017-9b6c-16bb5c229bc5>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "jurisdiction"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:jurisdiction  rdf:type        skos:Concept;
         dcterms:created               "2026-04-28T14:03:12.656Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-10T15:10:14.878Z"^^xsd:dateTime;
@@ -1971,6 +1801,21 @@ webuild:jurisdiction  rdf:type        skos:Concept;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedNote              ( "A jurisdiction may be supranational, national, regional, local or defined by subject matter rather than territory. In the EBWV context, it may identify the legal or administrative framework relevant to matters such as business registration, establishment, taxation, employment, social security or regulatory supervision. Although a jurisdiction may be associated with a geographic area or public authority, it denotes legal competence rather than merely a location. Where jurisdictions overlap, identifying one jurisdiction does not necessarily determine the applicable law."@en );
         term:orderedSynonym           ( <urn:uuid:5bbb6c28-e049-4db9-8737-8856ae889934> ) .
+
+<urn:uuid:7c026a1b-c532-485b-9c8c-04902719321b>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "telephone number"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:802b9b11-4a97-4f27-ad17-f31d4120870c>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "phone number"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:9cb5a28e-f401-4731-a792-89803cbf93b3>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "telephone"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:telephone  rdf:type           skos:Concept;
         dcterms:created               "2026-04-28T14:02:26.749Z"^^xsd:dateTime;
@@ -1987,6 +1832,16 @@ webuild:telephone  rdf:type           skos:Concept;
         term:orderedNote              ( "A telephone is associated with a contact point and may be a fixed-line, mobile, organizational, functional or service-specific number. The value should include the international country calling code when used in cross-border contexts. Its presence does not imply that the number supports text messaging or that it is verified, preferred or continuously monitored. Formatting and cardinality requirements should be defined in the applicable SHACL application profile."@en );
         term:orderedRelated           ( webuild:contactpoint );
         term:orderedSynonym           ( <urn:uuid:7c026a1b-c532-485b-9c8c-04902719321b> <urn:uuid:802b9b11-4a97-4f27-ad17-f31d4120870c> ) .
+
+<urn:uuid:679ff440-0af1-4ac0-acff-dd64e01ebaca>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "email address"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:e7c941ab-8d68-4b8e-ba72-344ff0db43ba>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "email"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:email  rdf:type               skos:Concept;
         dcterms:created               "2026-04-28T14:01:48.529Z"^^xsd:dateTime;
@@ -2015,6 +1870,27 @@ webuild:gender  rdf:type              skos:Concept;
 <urn:uuid:cf0df04c-c7ae-441a-ad90-5a2781044bf0>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "gender"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+webuild:employee  rdf:type            skos:Concept;
+        dcterms:created               "2026-08-10T14:29:05.324Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T14:29:05.324Z"^^xsd:dateTime;
+        skos:altLabel                 <urn:uuid:fa63b1d4-a7df-45e4-85d8-41d87494eca5>;
+        skos:definition               "a role of a person who is engaged by an employer to perform work under an employment relationship, with the associated rights and obligations"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "Employee is a role held in relation to a particular employer and is distinct from an independent contractor or self-employed person. In a posting context, a posted worker is an employee temporarily assigned to work in a state other than the state in which the employee normally works."@en;
+        skos:prefLabel                <urn:uuid:d1246ebe-90b0-4b36-94fe-29a2135e0cce>;
+        skos:related                  webuild:employer;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNote              ( "Employee is a role held in relation to a particular employer and is distinct from an independent contractor or self-employed person. In a posting context, a posted worker is an employee temporarily assigned to work in a state other than the state in which the employee normally works."@en );
+        term:orderedRelated           ( webuild:employer );
+        term:orderedSynonym           ( <urn:uuid:fa63b1d4-a7df-45e4-85d8-41d87494eca5> ) .
+
+<urn:uuid:df903aaf-4125-4bc0-932d-282529638f0d>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "employer"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:employer  rdf:type            skos:Concept;
@@ -2096,17 +1972,15 @@ webuild:currency  rdf:type            skos:Concept;
         skos-xl:literalForm           "address"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:address  rdf:type             skos:Concept;
-        dcterms:created               "2026-04-28T11:46:17.556Z"^^xsd:dateTime;
-        dcterms:modified              "2026-04-28T11:46:44.073Z"^^xsd:dateTime;
-        skos:definition               "TBD"@en;
-        skos:inScheme                 webuild:;
-        skos:narrower                 webuild:correspondenceaddress , webuild:fulladdress , webuild:registeredaddress , webuild:concept-43;
-        skos:prefLabel                <urn:uuid:2b7e2a60-66a4-44f1-a558-7df5159de3f0>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNarrower          ( webuild:registeredaddress webuild:correspondenceaddress webuild:concept-43 webuild:fulladdress ) .
+<urn:uuid:7a8e8b92-283b-4504-9917-80bc419d8339>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "mailing address"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:89a93934-b3a9-49bc-bacb-13b3bf3f8bf3>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "correspondence address"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:correspondenceaddress
         rdf:type                      skos:Concept;
@@ -2125,6 +1999,16 @@ webuild:correspondenceaddress
         term:orderedNote              ( "A correspondence address may differ from a registered address, residential address, domicile or principal place of business. Its designation does not necessarily indicate legal registration, residence or physical presence at that address."@en );
         term:orderedSynonym           ( <urn:uuid:7a8e8b92-283b-4504-9917-80bc419d8339> ) .
 
+<urn:uuid:bd831ea7-bc8f-4ac6-b47e-ef434d1876d8>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "construction industry"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:62edeaaa-6c33-4869-8c2e-f4c0703f22ee>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "construction sector"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:constructionsector
         rdf:type                      skos:Concept;
         dcterms:created               "2026-04-28T11:41:46.836Z"^^xsd:dateTime;
@@ -2141,21 +2025,6 @@ webuild:constructionsector
         term:orderedNote              ( "In the context of Posted Worker Notifications, the concept is used to indicate whether an employer or another economic operator using the services of a posted worker is active in the construction sector. Sector membership may be determined using an applicable economic activity classification or national rules."@en );
         term:orderedRelated           ( webuild:activity );
         term:orderedSynonym           ( <urn:uuid:bd831ea7-bc8f-4ac6-b47e-ef434d1876d8> ) .
-
-<urn:uuid:760b4be2-8c0d-46e2-be0e-30d77cb2a146>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "activity"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:8425ef72-a782-4413-86e7-19c41413e5c1>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "action domain"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:64abbb6a-818b-48d7-a70d-d9acc42aa6c2>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "operation"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:assignment  rdf:type          skos:Concept;
         dcterms:created               "2026-04-28T11:37:35.483Z"^^xsd:dateTime;
@@ -2188,6 +2057,11 @@ webuild:applicablejurisdiction
         skos-xl:literalForm           "applicable jurisdiction"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+<urn:uuid:af92d068-17df-48a6-9348-1f715c7e20d1>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "amount"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:amount  rdf:type              skos:Concept;
         dcterms:created               "2026-04-28T11:34:30.579Z"^^xsd:dateTime;
         dcterms:modified              "2026-08-10T09:25:10.691Z"^^xsd:dateTime;
@@ -2201,6 +2075,26 @@ webuild:amount  rdf:type              skos:Concept;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedNarrower          ( webuild:concept-85 );
         term:orderedNote              ( "The applicable unit, currency, datatype and other constraints depend on the context in which the amount is used."@en ) .
+
+webuild:socialrepresentative
+        rdf:type                      skos:Concept;
+        dcterms:created               "2026-04-28T14:58:11.984Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T09:22:49.032Z"^^xsd:dateTime;
+        skos:definition               "a person or entity designated to represent or assist an employer or posted worker in relation to social security, labour, employment or posting-related obligations during a posting period"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "In the Posted Worker Notification context, social representative should denote the representative identified for social, employment or posting-related matters in the host country. The representative may act as a contact point for authorities, provide or receive information, support compliance with posting obligations, or assist with documentation relating to the posted worker’s social security or labour-law status. The concept should be distinguished from the employer, the host entity, the legal representative of the company, the posted worker, and a purely technical or administrative contact person."@en;
+        skos:prefLabel                <urn:uuid:915590c2-1907-4d4e-9883-e24bd195dcc2>;
+        skos:related                  webuild:administrativerepresentative;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNote              ( "In the Posted Worker Notification context, social representative should denote the representative identified for social, employment or posting-related matters in the host country. The representative may act as a contact point for authorities, provide or receive information, support compliance with posting obligations, or assist with documentation relating to the posted worker’s social security or labour-law status. The concept should be distinguished from the employer, the host entity, the legal representative of the company, the posted worker, and a purely technical or administrative contact person."@en );
+        term:orderedRelated           ( webuild:administrativerepresentative ) .
+
+<urn:uuid:0903ea8e-594d-4f96-b9b1-192be807e77e>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "administrative representative"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:administrativerepresentative
         rdf:type                      skos:Concept;
@@ -2241,28 +2135,6 @@ webuild:bankaccount  rdf:type         skos:Concept;
         skos-xl:literalForm           "payment account"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:2dd17e11-c2fb-46bd-8346-7e9314b606f7>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "birth date"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:48c5da8c-5e36-467f-8f9f-2152e5eb00a4>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "date of birth"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:person  rdf:type              skos:Concept;
-        dcterms:created               "2026-04-14T07:15:09.261Z"^^xsd:dateTime;
-        dcterms:modified              "2026-04-14T07:15:09.261Z"^^xsd:dateTime;
-        skos:altLabel                 <urn:uuid:e5230ea7-a580-4239-b0b0-7de43cd2b182>;
-        skos:definition               "TBD"@en;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:0a56c3ab-b114-492f-b5fe-a41219e7aae3>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedSynonym           ( <urn:uuid:e5230ea7-a580-4239-b0b0-7de43cd2b182> ) .
-
 <urn:uuid:0a56c3ab-b114-492f-b5fe-a41219e7aae3>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "person"@en;
@@ -2273,73 +2145,14 @@ webuild:person  rdf:type              skos:Concept;
         skos-xl:literalForm           "natural person"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:6fb558b9-ac6f-44e5-938f-c2c6989b7cbe>
+<urn:uuid:5c30f025-89ac-4fd8-96e4-ff61dab1db9e>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal identifier"@en;
+        skos-xl:literalForm           "identifier"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:ba8b6757-41f0-4bfb-a3db-947fca50b8ae>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "statutory name"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:75da39c3-ad77-443b-b21e-634e2c61aa34>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "registered legal name"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:602507ce-5a2f-42c5-ac2b-294a26b18096>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "corporate name"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:366211ea-ba2d-4b7d-b633-d7a6097c9c2d>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal name (not in use)"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:ef3c5907-744c-4daa-a74d-0b881ee267d3>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal identifier (not in use)"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:34fda745-a8e5-4a35-bb3a-ab297cc30a1f>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "tunnus"@fi;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:4b4b9460-6371-40b3-b360-ed7f5bc67773>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "identifikator"@nb-NO;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:8b376364-58c7-4435-ba1e-bafdcbc4d0fd>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "identifier (not in use)"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:identifier  rdf:type          skos:Concept;
-        dcterms:created               "2026-04-14T05:48:44.149Z"^^xsd:dateTime;
-        dcterms:modified              "2026-08-10T15:08:31.398Z"^^xsd:dateTime;
-        skos:definition               "a reference assigned to an entity to distinguish it from other entities within a specified identification scheme or context"@en;
-        skos:inScheme                 webuild:;
-        skos:narrower                 webuild:legalidentifier;
-        skos:note                     "An identifier may identify a person, organization, location, object, document, attestation or other entity. It may be represented by a string, number, code or URI, or as a structured resource containing the identifier value, identification scheme, issuing authority and validity information. An identifier is not necessarily globally unique; its uniqueness depends on the identification scheme and relevant context. Specific types of identifiers should be represented as narrower concepts or classified using an identifier type."@en;
-        skos:prefLabel                <urn:uuid:5c30f025-89ac-4fd8-96e4-ff61dab1db9e>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNarrower          ( webuild:legalidentifier );
-        term:orderedNote              ( "An identifier may identify a person, organization, location, object, document, attestation or other entity. It may be represented by a string, number, code or URI, or as a structured resource containing the identifier value, identification scheme, issuing authority and validity information. An identifier is not necessarily globally unique; its uniqueness depends on the identification scheme and relevant context. Specific types of identifiers should be represented as narrower concepts or classified using an identifier type."@en ) .
 
 <urn:uuid:9dd6aa36-d9d6-41c2-81d8-3f268dbf5789>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "economic operator"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:8860fb3a-4231-47a8-8031-6ac8ea25d3db>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "economic activity"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:9c8ac212-67a2-4fad-b6f2-df083426d020>
@@ -2365,6 +2178,11 @@ webuild:economicoperator
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedRelated           ( webuild:economicactivity ) .
 
+<urn:uuid:8860fb3a-4231-47a8-8031-6ac8ea25d3db>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "economic activity"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:economicactivity
         rdf:type                      skos:Concept;
         dcterms:created               "2026-04-14T05:43:55.26Z"^^xsd:dateTime;
@@ -2384,9 +2202,19 @@ webuild:economicactivity
         term:orderedRelated           ( webuild:economicoperator );
         term:orderedSynonym           ( <urn:uuid:538de649-c8ff-49d0-8ad6-7c80f0c76ad3> <urn:uuid:9c8ac212-67a2-4fad-b6f2-df083426d020> ) .
 
-<urn:uuid:bc1436c2-d988-47a4-a14d-594086ea71c9>
+<urn:uuid:8425ef72-a782-4413-86e7-19c41413e5c1>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "economic activity (not in use)"@en;
+        skos-xl:literalForm           "action domain"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:64abbb6a-818b-48d7-a70d-d9acc42aa6c2>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "operation"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:760b4be2-8c0d-46e2-be0e-30d77cb2a146>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "activity"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:activity  rdf:type            skos:Concept;
@@ -2405,11 +2233,6 @@ webuild:activity  rdf:type            skos:Concept;
         term:orderedNote              ( "Broad neutral concept. Use when the activity does not specifically need to be classified as economic, regulatory, administrative or other specialised activity.\n\nOR \n\nA more narrower concept that is anchored clearly in business, economic operators, and contextual purpose, rather than generic human action."@en );
         term:orderedSynonym           ( <urn:uuid:8425ef72-a782-4413-86e7-19c41413e5c1> <urn:uuid:64abbb6a-818b-48d7-a70d-d9acc42aa6c2> ) .
 
-<urn:uuid:31764b48-c0eb-43d0-9be0-0132a7f971f0>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "site"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:7052e039-5382-49dd-a2c1-5447f8765b3c>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "location of operation"@en;
@@ -2425,6 +2248,11 @@ webuild:activity  rdf:type            skos:Concept;
         skos-xl:literalForm           "physical site"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+<urn:uuid:31764b48-c0eb-43d0-9be0-0132a7f971f0>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "site"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 <urn:uuid:2c2e6807-7dc1-4f71-8c41-75f65180e8b2>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "LKAU"@en;
@@ -2435,51 +2263,15 @@ webuild:activity  rdf:type            skos:Concept;
         skos-xl:literalForm           "local KAU"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:56d0149c-0df4-4f8d-97e2-2a6a14e0d089>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "establishment"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:2d417a04-4f47-48ba-87bd-5f8ec691cb2a>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "local kind-of-activity unit"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:f2f78481-7cc2-4237-ace4-eb47cedace0a>
+<urn:uuid:56d0149c-0df4-4f8d-97e2-2a6a14e0d089>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "activity (not in use)"@en;
+        skos-xl:literalForm           "establishment"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:f24baf81-de6c-4b42-b8be-39899b601321>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "local business unit"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:61c6c603-f0d3-465c-b98b-7de9f47ea6e4>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "enterprise local unit"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:f1412668-6642-4b34-9a8f-dc7e358522a0>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "local unit"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:site  rdf:type                skos:Concept;
-        dcterms:created               "2026-04-13T09:03:04.359Z"^^xsd:dateTime;
-        dcterms:modified              "2026-04-14T05:35:41.952Z"^^xsd:dateTime;
-        skos:altLabel                 <urn:uuid:45cbcb6a-1d8a-4bc3-a819-94e242819a38> , <urn:uuid:9a70f8e9-d8ad-4730-a551-51ef1af4b318> , <urn:uuid:7052e039-5382-49dd-a2c1-5447f8765b3c>;
-        skos:definition               "a place, premises or location at which an organisation is present or located\n\nOR\n\na physical place, premises or location whose boundaries help determine the spatial extent of a local unit"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "Use only for the location or premises layer. Do not use for the enterprise (economic operator) sub-unit itself when the intended meaning is a local operating or statistical unit."@en , "Alternatively:\nUse only for the physical-location layer. Do not use as the main concept for the statistical unit of an enterprise."@en;
-        skos:prefLabel                <urn:uuid:31764b48-c0eb-43d0-9be0-0132a7f971f0>;
-        skos:related                  webuild:localunit , webuild:establishment;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNote              ( "Use only for the location or premises layer. Do not use for the enterprise (economic operator) sub-unit itself when the intended meaning is a local operating or statistical unit."@en "Alternatively:\nUse only for the physical-location layer. Do not use as the main concept for the statistical unit of an enterprise."@en );
-        term:orderedRelated           ( webuild:establishment webuild:localunit );
-        term:orderedSynonym           ( <urn:uuid:7052e039-5382-49dd-a2c1-5447f8765b3c> <urn:uuid:9a70f8e9-d8ad-4730-a551-51ef1af4b318> <urn:uuid:45cbcb6a-1d8a-4bc3-a819-94e242819a38> ) .
 
 webuild:establishment
         rdf:type                      skos:Concept;
@@ -2499,6 +2291,37 @@ webuild:establishment
         term:orderedNote              ( "Use when the concept is not merely a local operating presence but a production-oriented local unit characterised by a principal activity. In Eurostat and related statistical contexts this corresponds to the local kind-of-activity unit."@en "Alternatively:\nUse when the intended concept is the more specific production-oriented unit used for industry and national accounts purposes, rather than the broader local unit."@en );
         term:orderedRelated           ( webuild:site );
         term:orderedSynonym           ( <urn:uuid:c4ecbb22-137e-47e3-a563-41e376461896> <urn:uuid:2c2e6807-7dc1-4f71-8c41-75f65180e8b2> <urn:uuid:2d417a04-4f47-48ba-87bd-5f8ec691cb2a> ) .
+
+<urn:uuid:f24baf81-de6c-4b42-b8be-39899b601321>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "local business unit"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:61c6c603-f0d3-465c-b98b-7de9f47ea6e4>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "enterprise local unit"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+webuild:site  rdf:type                skos:Concept;
+        dcterms:created               "2026-04-13T09:03:04.359Z"^^xsd:dateTime;
+        dcterms:modified              "2026-04-14T05:35:41.952Z"^^xsd:dateTime;
+        skos:altLabel                 <urn:uuid:45cbcb6a-1d8a-4bc3-a819-94e242819a38> , <urn:uuid:9a70f8e9-d8ad-4730-a551-51ef1af4b318> , <urn:uuid:7052e039-5382-49dd-a2c1-5447f8765b3c>;
+        skos:definition               "a place, premises or location at which an organisation is present or located\n\nOR\n\na physical place, premises or location whose boundaries help determine the spatial extent of a local unit"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "Use only for the location or premises layer. Do not use for the enterprise (economic operator) sub-unit itself when the intended meaning is a local operating or statistical unit."@en , "Alternatively:\nUse only for the physical-location layer. Do not use as the main concept for the statistical unit of an enterprise."@en;
+        skos:prefLabel                <urn:uuid:31764b48-c0eb-43d0-9be0-0132a7f971f0>;
+        skos:related                  webuild:localunit , webuild:establishment;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNote              ( "Use only for the location or premises layer. Do not use for the enterprise (economic operator) sub-unit itself when the intended meaning is a local operating or statistical unit."@en "Alternatively:\nUse only for the physical-location layer. Do not use as the main concept for the statistical unit of an enterprise."@en );
+        term:orderedRelated           ( webuild:establishment webuild:localunit );
+        term:orderedSynonym           ( <urn:uuid:7052e039-5382-49dd-a2c1-5447f8765b3c> <urn:uuid:9a70f8e9-d8ad-4730-a551-51ef1af4b318> <urn:uuid:45cbcb6a-1d8a-4bc3-a819-94e242819a38> ) .
+
+<urn:uuid:f1412668-6642-4b34-9a8f-dc7e358522a0>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "local unit"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:localunit  rdf:type           skos:Concept;
         dcterms:created               "2026-04-13T08:57:42.11Z"^^xsd:dateTime;
@@ -2915,11 +2738,6 @@ webuild:mandate  rdf:type             skos:Concept;
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:846f3541-0f10-4020-b2c3-3a1decc4bbc2>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "authorisation"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:96cbd269-b0bb-45f0-8e68-fb3db51bf229>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "scope"@en;
@@ -2948,6 +2766,11 @@ webuild:mandatee  rdf:type            skos:Concept;
         skos:prefLabel                <urn:uuid:10f9266e-1ea9-402c-b8d1-5160132cfd99>;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:846f3541-0f10-4020-b2c3-3a1decc4bbc2>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "authorisation"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:authorisation
@@ -3063,6 +2886,28 @@ webuild:dateofregistration
         term:orderedSource            ( "https://semiceu.github.io/Core-Business-Vocabulary/releases/2.2.0/#LegalEntity.registrationdate" );
         term:orderedSynonym           ( <urn:uuid:563f235a-d44a-4fa4-a40e-f5b4c47d8204> ) .
 
+<urn:uuid:16c46f66-6bb9-4be9-b352-171d64eb6bdc>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal address"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+webuild:address  rdf:type             skos:Concept;
+        dcterms:created               "2026-04-28T11:46:17.556Z"^^xsd:dateTime;
+        dcterms:modified              "2026-04-28T11:46:44.073Z"^^xsd:dateTime;
+        skos:definition               "TBD"@en;
+        skos:inScheme                 webuild:;
+        skos:narrower                 webuild:correspondenceaddress , webuild:fulladdress , webuild:registeredaddress , webuild:concept-43;
+        skos:prefLabel                <urn:uuid:2b7e2a60-66a4-44f1-a558-7df5159de3f0>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNarrower          ( webuild:registeredaddress webuild:correspondenceaddress webuild:concept-43 webuild:fulladdress ) .
+
+<urn:uuid:b8a430a1-8ace-46ec-9c47-483967e840c8>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "registered address"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
 webuild:registeredaddress
         rdf:type                      skos:Concept;
         dcterms:created               "2026-02-03T15:18:48.614Z"^^xsd:dateTime;
@@ -3099,6 +2944,25 @@ webuild:attestationlegalcategory
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedExample           ( "QEAA, PubEAA, EAA"@en ) .
+
+webuild:identifier  rdf:type          skos:Concept;
+        dcterms:created               "2026-04-14T05:48:44.149Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T15:08:31.398Z"^^xsd:dateTime;
+        skos:definition               "a reference assigned to an entity to distinguish it from other entities within a specified identification scheme or context"@en;
+        skos:inScheme                 webuild:;
+        skos:narrower                 webuild:legalidentifier;
+        skos:note                     "An identifier may identify a person, organization, location, object, document, attestation or other entity. It may be represented by a string, number, code or URI, or as a structured resource containing the identifier value, identification scheme, issuing authority and validity information. An identifier is not necessarily globally unique; its uniqueness depends on the identification scheme and relevant context. Specific types of identifiers should be represented as narrower concepts or classified using an identifier type."@en;
+        skos:prefLabel                <urn:uuid:5c30f025-89ac-4fd8-96e4-ff61dab1db9e>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNarrower          ( webuild:legalidentifier );
+        term:orderedNote              ( "An identifier may identify a person, organization, location, object, document, attestation or other entity. It may be represented by a string, number, code or URI, or as a structured resource containing the identifier value, identification scheme, issuing authority and validity information. An identifier is not necessarily globally unique; its uniqueness depends on the identification scheme and relevant context. Specific types of identifiers should be represented as narrower concepts or classified using an identifier type."@en ) .
+
+<urn:uuid:6fb558b9-ac6f-44e5-938f-c2c6989b7cbe>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal identifier"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:legalidentifier
         rdf:type                      skos:Concept;
@@ -3146,6 +3010,28 @@ webuild:legalname  rdf:type           skos:Concept;
 <urn:uuid:b09248cf-2495-426b-9423-4a72dab92ddf>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "company name"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:2dd17e11-c2fb-46bd-8346-7e9314b606f7>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "birth date"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+webuild:person  rdf:type              skos:Concept;
+        dcterms:created               "2026-04-14T07:15:09.261Z"^^xsd:dateTime;
+        dcterms:modified              "2026-04-14T07:15:09.261Z"^^xsd:dateTime;
+        skos:altLabel                 <urn:uuid:e5230ea7-a580-4239-b0b0-7de43cd2b182>;
+        skos:definition               "TBD"@en;
+        skos:inScheme                 webuild:;
+        skos:prefLabel                <urn:uuid:0a56c3ab-b114-492f-b5fe-a41219e7aae3>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedSynonym           ( <urn:uuid:e5230ea7-a580-4239-b0b0-7de43cd2b182> ) .
+
+<urn:uuid:48c5da8c-5e36-467f-8f9f-2152e5eb00a4>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "date of birth"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:dateofbirth  rdf:type         skos:Concept;
@@ -3276,16 +3162,11 @@ webuild:collection-260114
         dcterms:created      "2026-01-07T12:59:45.18Z"^^xsd:dateTime;
         dcterms:modified     "2026-01-23T13:26:51.898Z"^^xsd:dateTime;
         skos:inScheme        webuild:;
-        skos:member          webuild:concept-98 , webuild:concept-41 , webuild:concept-6006 , webuild:concept-94 , webuild:concept-100 , webuild:concept-1 , webuild:concept-6005 , webuild:concept-105 , webuild:concept-109 , webuild:concept-14;
+        skos:member          webuild:concept-41 , webuild:concept-98 , webuild:concept-100 , webuild:concept-6006 , webuild:concept-94 , webuild:concept-1 , webuild:concept-6005 , webuild:concept-105 , webuild:concept-109 , webuild:concept-14;
         skos:prefLabel       "Concept Batch 260123"@en;
         suomi-meta:creator   "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier  "5dc030a4-740f-4dde-9548-4e6e797899d8";
         term:orderedMember   ( webuild:concept-6005 webuild:concept-1 webuild:concept-105 webuild:concept-6006 webuild:concept-94 webuild:concept-109 webuild:concept-14 webuild:concept-98 webuild:concept-100 webuild:concept-41 ) .
-
-<urn:uuid:c94fbb43-9e60-49fb-8fea-452995505450>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal person"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-88  rdf:type          skos:Concept;
         dcterms:created               "2025-10-06T08:40:08.377Z"^^xsd:dateTime;
@@ -3470,23 +3351,10 @@ webuild:concept-6043  rdf:type        skos:Concept;
         suomi-meta:modifier           "4c00fd3e-ad5d-4ad6-8782-de29597a5d57";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:concept-2000  rdf:type        skos:Concept;
-        dcterms:created               "2022-10-24T09:29:07Z";
-        dcterms:modified              "2026-04-14T05:41:55.934Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "d0c8878f-1c7f-4573-a913-aa1a9d32c0e1";
-        skos:broader                  webuild:concept-2001;
-        skos:definition               "an activity where resources are combined to produce specific goods or services"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "An economic activity is characterised by an input of resources (such as capital goods, labour, manufacturing techniques or intermediary products), a production process and an output of products (goods or services).  <br />Economic activity does not have to be carried out for profit or even regularly. When economic activities are carried out by agents in order to generate profit, the economic activity can be described as business activity. <br />Economic activity values should be expressed as values from a common codelist. In the NSG&amp;B context the values should be taken from NACE."@en;
-        skos:prefLabel                <urn:uuid:bc1436c2-d988-47a4-a14d-594086ea71c9>;
-        skos:related                  webuild:concept-94;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-2001 );
-        term:orderedNote              ( "An economic activity is characterised by an input of resources (such as capital goods, labour, manufacturing techniques or intermediary products), a production process and an output of products (goods or services).  <br />Economic activity does not have to be carried out for profit or even regularly. When economic activities are carried out by agents in order to generate profit, the economic activity can be described as business activity. <br />Economic activity values should be expressed as values from a common codelist. In the NSG&amp;B context the values should be taken from NACE."@en );
-        term:orderedRelated           ( webuild:concept-94 ) .
+<urn:uuid:bc1436c2-d988-47a4-a14d-594086ea71c9>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "economic activity (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-26  rdf:type          skos:Concept;
         dcterms:created               "2022-02-07T08:06:53Z";
@@ -3580,21 +3448,10 @@ webuild:concept-51  rdf:type          skos:Concept;
         term:orderedNote              ( "Need to decide whether to devite from EU core for translated versions of legal name or to create a seperate category"@en );
         term:orderedRelated           ( webuild:concept-6006 ) .
 
-webuild:concept-18  rdf:type          skos:Concept;
-        dcterms:created               "2022-02-02T10:51:49Z";
-        dcterms:modified              "2026-04-28T14:29:28.963Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "5ca689cc-9e85-4c74-99d0-d276a4040ad8";
-        skos:definition               "a word or a combination of characters by which an agent is designated, called, or known"@en;
-        skos:inScheme                 webuild:;
-        skos:narrower                 webuild:concept-105 , webuild:concept-6012 , webuild:concept-51 , webuild:concept-24;
-        skos:note                     "EU Core Business Vocabulary definition for \"legal name\" = The name under which the Legal Entity is legally registered."@en;
-        skos:prefLabel                <urn:uuid:0c303e32-3721-4988-b081-5cea2f7e1dd2>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedNarrower          ( webuild:concept-105 webuild:concept-6012 webuild:concept-51 webuild:concept-24 );
-        term:orderedNote              ( "EU Core Business Vocabulary definition for \"legal name\" = The name under which the Legal Entity is legally registered."@en ) .
+<urn:uuid:0c303e32-3721-4988-b081-5cea2f7e1dd2>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "name (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:5c93d0fb-b22c-4f83-9b18-f333ba767d18>
         rdf:type                      skos-xl:Label;
@@ -3675,33 +3532,9 @@ webuild:concept-92  rdf:type          skos:Concept;
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:38d50945-6756-45eb-966b-e8668571d25d>
+<urn:uuid:ef3c5907-744c-4daa-a74d-0b881ee267d3>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "EBWOID"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:concept-14  rdf:type          skos:Concept;
-        dcterms:created               "2022-01-28T08:36:09Z";
-        dcterms:modified              "2026-04-14T05:49:17.855Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "ede07a51-68db-42a3-9713-ab618f5fbe66";
-        skos:broader                  webuild:concept-7;
-        skos:changeNote               "alternative definition:\n\"an identifier that is given to a legal entity at registration\"";
-        skos:definition               "an unambiguous structured identifier assigned to a legal entity by the competent authority that registered or recognised it"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "EU Core Business Vocabulary definition for \"legal identifier\" = The unambiguous structured reference assigned to the Legal Entity by the legal authority that registered it."@en;
-        skos:prefLabel                <urn:uuid:ef3c5907-744c-4daa-a74d-0b881ee267d3>;
-        skos:related                  webuild:concept-6006 , webuild:concept-100 , webuild:concept-105;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-7 );
-        term:orderedNote              ( "EU Core Business Vocabulary definition for \"legal identifier\" = The unambiguous structured reference assigned to the Legal Entity by the legal authority that registered it."@en );
-        term:orderedRelated           ( webuild:concept-100 webuild:concept-105 webuild:concept-6006 ) .
-
-<urn:uuid:346cac64-695d-436e-a8b4-daba8723e44d>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "European Business Wallet owner identification data"@en;
+        skos-xl:literalForm           "legal identifier (not in use)"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-6044  rdf:type        skos:Concept;
@@ -3730,20 +3563,6 @@ webuild:concept-6012  rdf:type        skos:Concept;
         suomi-meta:modifier           "4c00fd3e-ad5d-4ad6-8782-de29597a5d57";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:concept-102  rdf:type         skos:Concept;
-        dcterms:created               "2025-12-04T13:11:51.827Z"^^xsd:dateTime;
-        dcterms:modified              "2025-12-04T13:11:51.827Z"^^xsd:dateTime;
-        skos:broader                  webuild:concept-101;
-        skos:definition               "an attestation of attributes that meets the requirements for qualified attestations of attributes, as defined in Article 3(45) of Regulation (EU) No 910/2014"@en;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:4a0aa033-70bc-4228-ba8d-c2840a501b9a>;
-        skos:related                  webuild:concept-100;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-101 );
-        term:orderedRelated           ( webuild:concept-100 ) .
-
 webuild:concept-3009  rdf:type        skos:Concept;
         dcterms:created               "2022-11-08T10:54:25Z";
         dcterms:modified              "2025-12-31T09:33:19.5Z"^^xsd:dateTime;
@@ -3758,39 +3577,63 @@ webuild:concept-3009  rdf:type        skos:Concept;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedRelated           ( webuild:concept-41 ) .
 
-<urn:uuid:3a9a7dda-073a-4520-b699-8bdf5534bc23>
+webuild:deliverylocation
+        rdf:type                      skos:Concept;
+        dcterms:created               "2026-08-10T09:43:56.855Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T09:44:45.705Z"^^xsd:dateTime;
+        skos:altLabel                 <urn:uuid:f45f3dab-5771-46ab-8251-c7fefb1f43b5> , <urn:uuid:b0c87238-f023-44f8-bc86-60b5e4698a22>;
+        skos:broader                  webuild:concept-86;
+        skos:definition               "a place specified in a transaction or agreement at which goods are to be delivered or a service is to be performed"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "A delivery location may be identified by a postal address, geographic identifier, geographic name, site, facility, terminal or another designated delivery point. It does not necessarily identify the consignee or the goods’ final destination. Under applicable trade terms, it may indicate the place at which the supplier’s delivery obligation is fulfilled."@en;
+        skos:prefLabel                <urn:uuid:7c56e78d-ff9b-4048-be67-dd1ee657ed18>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-86 );
+        term:orderedNote              ( "A delivery location may be identified by a postal address, geographic identifier, geographic name, site, facility, terminal or another designated delivery point. It does not necessarily identify the consignee or the goods’ final destination. Under applicable trade terms, it may indicate the place at which the supplier’s delivery obligation is fulfilled."@en );
+        term:orderedSynonym           ( <urn:uuid:b0c87238-f023-44f8-bc86-60b5e4698a22> <urn:uuid:f45f3dab-5771-46ab-8251-c7fefb1f43b5> ) .
+
+<urn:uuid:a6565663-5d7b-4ac0-b18b-1ca150f5f832>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "individual"@en;
+        skos-xl:literalForm           "geographic location"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:1745f367-be49-46e2-912d-52ceb818d72b>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "person"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+webuild:geographicname
+        rdf:type                      skos:Concept;
+        dcterms:created               "2026-08-10T14:58:31.092Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T14:58:31.092Z"^^xsd:dateTime;
+        skos:altLabel                 <urn:uuid:22541cd3-d5c4-42a2-995e-68cd044286f2>;
+        skos:definition               "a proper noun applied to a location or spatial object"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "A geographic name may designate an area, region, locality, settlement or geographic or topographic feature. A location may have several geographic names reflecting different languages, scripts, spelling conventions, endonyms, exonyms, historical names or official statuses. In the EU Core Location Vocabulary, standardized geographic codes, such as country codes, may also be represented as geographic names. A geographic name is distinct from a geographic identifier expressed as a URI and from an address, geometry or geographic coordinates."@en;
+        skos:prefLabel                <urn:uuid:a9d84db8-f4d8-43b3-b770-f30898931433>;
+        skos:related                  webuild:geographicidentifier , webuild:concept-86;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNote              ( "A geographic name may designate an area, region, locality, settlement or geographic or topographic feature. A location may have several geographic names reflecting different languages, scripts, spelling conventions, endonyms, exonyms, historical names or official statuses. In the EU Core Location Vocabulary, standardized geographic codes, such as country codes, may also be represented as geographic names. A geographic name is distinct from a geographic identifier expressed as a URI and from an address, geometry or geographic coordinates."@en );
+        term:orderedRelated           ( webuild:geographicidentifier webuild:concept-86 );
+        term:orderedSynonym           ( <urn:uuid:22541cd3-d5c4-42a2-995e-68cd044286f2> ) .
 
-<urn:uuid:d415b619-215c-44cc-b893-cab5df27b067>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "natural person"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+webuild:geographicidentifier
+        rdf:type                      skos:Concept;
+        dcterms:created               "2026-08-10T14:54:33.54Z"^^xsd:dateTime;
+        dcterms:modified              "2026-08-10T15:00:36.821Z"^^xsd:dateTime;
+        skos:definition               "a reference in the form of a Uniform Resource Identifier that uniquely identifies a location"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "A geographic identifier identifies the location itself and is distinct from its geographic name, address, coordinates or geometry. Consistent with INSPIRE identifier management, the identifier should be globally unique and remain stable throughout the lifecycle of the identified location. An INSPIRE identifier may combine a namespace and a locally unique identifier, with an optional version identifier. In the EU Core Location Vocabulary, the geographic identifier is represented as a URI, preferably originating from an authoritative and maintained geographic identification system."@en;
+        skos:prefLabel                <urn:uuid:9491f690-6932-4d62-a68b-b92ea85264fb>;
+        skos:related                  webuild:geographicname , webuild:concept-86;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNote              ( "A geographic identifier identifies the location itself and is distinct from its geographic name, address, coordinates or geometry. Consistent with INSPIRE identifier management, the identifier should be globally unique and remain stable throughout the lifecycle of the identified location. An INSPIRE identifier may combine a namespace and a locally unique identifier, with an optional version identifier. In the EU Core Location Vocabulary, the geographic identifier is represented as a URI, preferably originating from an authoritative and maintained geographic identification system."@en );
+        term:orderedRelated           ( webuild:concept-86 webuild:geographicname ) .
 
-<urn:uuid:1ac1d898-b700-4b96-9ce7-ca5046703b90>
+<urn:uuid:4dd0eea6-1e19-4944-b159-597dd41d6e27>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "organization"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:409042a0-9a8c-4f6b-b314-53b686faedef>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "organisaatio"@fi;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE> .
-
-<urn:uuid:4e8fa96a-a06b-403a-9d40-8a9a6895841c>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "organisation"@sv-SE;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE> .
-
-<urn:uuid:098a4f27-8a45-4d15-bf71-11a1b39ebf8e>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "organisation (not in use)"@en;
+        skos-xl:literalForm           "location"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-86  rdf:type          skos:Concept;
@@ -3859,80 +3702,6 @@ webuild:concept-3000  rdf:type        skos:Concept;
         term:orderedNote              ( "Legal entity is useb by ISA2 but we haven&#039;t defined it, should we do that?"@en );
         term:orderedRelated           ( webuild:concept-41 webuild:concept-3021 ) .
 
-webuild:concept-3007  rdf:type        skos:Concept;
-        dcterms:created               "2022-11-08T10:51:15Z";
-        dcterms:modified              "2025-12-04T13:37:53.324Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "44ce4664-ae4d-438b-a704-7b0970aa813a";
-        skos:altLabel                 <urn:uuid:bed0473e-a392-4584-b922-047feb28dc90>;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:65298419-671f-4023-a663-21e65afbfc2c>;
-        skos:related                  webuild:concept-3003;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE>;
-        term:orderedRelated           ( webuild:concept-3003 );
-        term:orderedSynonym           ( <urn:uuid:bed0473e-a392-4584-b922-047feb28dc90> ) .
-
-webuild:concept-78  rdf:type          skos:Concept;
-        dcterms:created               "2025-03-03T13:03:49.075Z"^^xsd:dateTime;
-        dcterms:modified              "2025-12-04T13:37:18.732Z"^^xsd:dateTime;
-        skos:definition               "a structured way to represent an agent's participation in an other agent (usually an organization)"@en;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:f9c94c18-ce67-4576-904b-11a2b3f22e14>;
-        skos:related                  webuild:concept-3003 , webuild:concept-41 , webuild:concept-84 , webuild:concept-6004;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedRelated           ( webuild:concept-6004 webuild:concept-41 webuild:concept-84 webuild:concept-3003 ) .
-
-webuild:concept-0  rdf:type           skos:Concept;
-        dcterms:created               "2021-12-13T13:46:08Z";
-        dcterms:modified              "2025-12-04T13:36:39.627Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "594e5787-0176-45cd-a585-b5ec4cb4e4d9";
-        skos:altLabel                 <urn:uuid:117e652e-2259-406d-9fc3-ce969f416231> , <urn:uuid:ed692585-9256-43f0-83b1-9b21e67b9c6e>;
-        skos:definition               "See legal entity"@en;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:e4ad2621-78e6-4cc3-9a37-a104a9c0e4ef> , <urn:uuid:2efd0548-0833-4052-9674-11e95ecd27c8> , <urn:uuid:4adf514f-560a-467e-b849-15737bab163d> , <urn:uuid:ec1c204f-b632-4efb-910d-44484e53a05e> , <urn:uuid:a2cf6369-bdb4-4057-8aee-69a19399eb51>;
-        skos:related                  webuild:concept-6006 , webuild:concept-94 , webuild:concept-3003;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedRelated           ( webuild:concept-6006 webuild:concept-94 webuild:concept-3003 );
-        term:orderedSynonym           ( <urn:uuid:ed692585-9256-43f0-83b1-9b21e67b9c6e> <urn:uuid:117e652e-2259-406d-9fc3-ce969f416231> ) .
-
-webuild:concept-3010  rdf:type        skos:Concept;
-        dcterms:created               "2022-11-08T10:58:21Z";
-        dcterms:modified              "2025-12-04T13:41:55.575Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "68e65f12-9469-4cdd-8dcc-037e38908919";
-        skos:broader                  webuild:concept-6004;
-        skos:definition               "an independent person or organisation responsible for examining the accounts and governance of a legal entity and issuing an audit opinion"@en;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:05f90662-dbff-41bb-8542-7cfb991ef240>;
-        skos:related                  webuild:concept-90 , webuild:concept-6006;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE>;
-        term:orderedBroader           ( webuild:concept-6004 );
-        term:orderedRelated           ( webuild:concept-90 webuild:concept-6006 ) .
-
-<urn:uuid:0fd08ec7-8001-446d-a3a3-aab584f573bf>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "taloudellinen toimija"@fi;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:b369f9d8-b167-44bd-a5a5-8c72b4b3363b>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "ekonomisk aktör"@sv;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:a53404ff-d71b-40bc-999e-01588fddb37f>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "economic operator (not in use)"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 webuild:concept-27  rdf:type          skos:Concept;
         dcterms:created               "2022-02-07T08:07:49Z";
         dcterms:modified              "2025-01-13T14:55:24.017Z"^^xsd:dateTime;
@@ -3967,23 +3736,36 @@ webuild:concept-48  rdf:type          skos:Concept;
         term:orderedExample           ( "corporation, charity, government, church"@en );
         term:orderedNarrower          ( webuild:concept-6006 webuild:concept-27 ) .
 
-webuild:concept-3003  rdf:type        skos:Concept;
-        dcterms:created               "2022-11-08T10:47:10Z";
-        dcterms:modified              "2025-12-04T13:39:28.548Z"^^xsd:dateTime;
+webuild:concept-3007  rdf:type        skos:Concept;
+        dcterms:created               "2022-11-08T10:51:15Z";
+        dcterms:modified              "2025-12-04T13:37:53.324Z"^^xsd:dateTime;
         <http://purl.org/termed/properties/id>
-                "2d6f4221-1d48-4aad-a37d-b9226fa7e5d3";
-        skos:broader                  webuild:concept-6004;
-        skos:definition               "a person who is a member of the governing board of a legal entity and participates in its decision-making"@en;
+                "44ce4664-ae4d-438b-a704-7b0970aa813a";
+        skos:altLabel                 <urn:uuid:bed0473e-a392-4584-b922-047feb28dc90>;
         skos:inScheme                 webuild:;
-        skos:narrower                 webuild:concept-3008;
-        skos:prefLabel                <urn:uuid:887ef6c8-73f2-4296-b42f-fd79f76fe9a1>;
-        skos:related                  webuild:concept-6006 , webuild:concept-6003 , webuild:concept-0 , webuild:concept-78 , webuild:concept-3007;
+        skos:prefLabel                <urn:uuid:65298419-671f-4023-a663-21e65afbfc2c>;
+        skos:related                  webuild:concept-3003;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE>;
-        term:orderedBroader           ( webuild:concept-6004 );
-        term:orderedNarrower          ( webuild:concept-3008 );
-        term:orderedRelated           ( webuild:concept-6006 webuild:concept-0 webuild:concept-6003 webuild:concept-78 webuild:concept-3007 ) .
+        term:orderedRelated           ( webuild:concept-3003 );
+        term:orderedSynonym           ( <urn:uuid:bed0473e-a392-4584-b922-047feb28dc90> ) .
+
+webuild:concept-0  rdf:type           skos:Concept;
+        dcterms:created               "2021-12-13T13:46:08Z";
+        dcterms:modified              "2025-12-04T13:36:39.627Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "594e5787-0176-45cd-a585-b5ec4cb4e4d9";
+        skos:altLabel                 <urn:uuid:117e652e-2259-406d-9fc3-ce969f416231> , <urn:uuid:ed692585-9256-43f0-83b1-9b21e67b9c6e>;
+        skos:definition               "See legal entity"@en;
+        skos:inScheme                 webuild:;
+        skos:prefLabel                <urn:uuid:e4ad2621-78e6-4cc3-9a37-a104a9c0e4ef> , <urn:uuid:2efd0548-0833-4052-9674-11e95ecd27c8> , <urn:uuid:4adf514f-560a-467e-b849-15737bab163d> , <urn:uuid:ec1c204f-b632-4efb-910d-44484e53a05e> , <urn:uuid:a2cf6369-bdb4-4057-8aee-69a19399eb51>;
+        skos:related                  webuild:concept-3003 , webuild:concept-6006 , webuild:concept-94;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedRelated           ( webuild:concept-6006 webuild:concept-94 webuild:concept-3003 );
+        term:orderedSynonym           ( <urn:uuid:ed692585-9256-43f0-83b1-9b21e67b9c6e> <urn:uuid:117e652e-2259-406d-9fc3-ce969f416231> ) .
 
 webuild:concept-6003  rdf:type        skos:Concept;
         dcterms:created               "2023-11-09T13:19:01Z";
@@ -3994,7 +3776,7 @@ webuild:concept-6003  rdf:type        skos:Concept;
         skos:inScheme                 webuild:;
         skos:note                     "Other versions:\ncriterion for the mandate that gives power to an agent to represent a legal entity\ncriterion for power to one or several agents to represent a legal entity\nThe capacity to act on behalf.. is from here https://everis-rpam.github.io/Glossary.html#C"@en;
         skos:prefLabel                <urn:uuid:65a3b406-77f7-481e-abea-de0ed0bda1d9>;
-        skos:related                  webuild:concept-3003 , webuild:concept-3008 , webuild:concept-98;
+        skos:related                  webuild:concept-3008 , webuild:concept-98 , webuild:concept-3003;
         suomi-meta:creator            "4c00fd3e-ad5d-4ad6-8782-de29597a5d57";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
@@ -4016,6 +3798,29 @@ webuild:concept-3008  rdf:type        skos:Concept;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE>;
         term:orderedBroader           ( webuild:concept-3003 );
         term:orderedRelated           ( webuild:concept-75 webuild:concept-6003 webuild:concept-6006 ) .
+
+webuild:concept-2000  rdf:type        skos:Concept;
+        dcterms:created               "2022-10-24T09:29:07Z";
+        dcterms:modified              "2026-04-14T05:41:55.934Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "d0c8878f-1c7f-4573-a913-aa1a9d32c0e1";
+        skos:broader                  webuild:concept-2001;
+        skos:definition               "an activity where resources are combined to produce specific goods or services"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "An economic activity is characterised by an input of resources (such as capital goods, labour, manufacturing techniques or intermediary products), a production process and an output of products (goods or services).  <br />Economic activity does not have to be carried out for profit or even regularly. When economic activities are carried out by agents in order to generate profit, the economic activity can be described as business activity. <br />Economic activity values should be expressed as values from a common codelist. In the NSG&amp;B context the values should be taken from NACE."@en;
+        skos:prefLabel                <urn:uuid:bc1436c2-d988-47a4-a14d-594086ea71c9>;
+        skos:related                  webuild:concept-94;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-2001 );
+        term:orderedNote              ( "An economic activity is characterised by an input of resources (such as capital goods, labour, manufacturing techniques or intermediary products), a production process and an output of products (goods or services).  <br />Economic activity does not have to be carried out for profit or even regularly. When economic activities are carried out by agents in order to generate profit, the economic activity can be described as business activity. <br />Economic activity values should be expressed as values from a common codelist. In the NSG&amp;B context the values should be taken from NACE."@en );
+        term:orderedRelated           ( webuild:concept-94 ) .
+
+<urn:uuid:f2f78481-7cc2-4237-ace4-eb47cedace0a>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "activity (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-2001  rdf:type        skos:Concept;
         dcterms:created               "2022-10-24T09:42:20Z";
@@ -4053,11 +3858,66 @@ webuild:concept-90  rdf:type          skos:Concept;
         skos:definition               "TBD"@en;
         skos:inScheme                 webuild:;
         skos:prefLabel                <urn:uuid:bb491756-8888-49f3-9e94-6c3991d1b6ed>;
-        skos:related                  webuild:concept-3010 , webuild:concept-30;
+        skos:related                  webuild:concept-30 , webuild:concept-3010;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedRelated           ( webuild:concept-3010 webuild:concept-30 ) .
+
+webuild:concept-1000  rdf:type        skos:Concept;
+        dcterms:created               "2022-05-31T11:46:00Z";
+        dcterms:modified              "2024-05-02T14:47:28Z";
+        <http://purl.org/termed/properties/id>
+                "f049698f-d328-41a0-b856-7aeeb86a4b8c";
+        skos:definition               "the limits or territory within which authority may be exercised"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "Definition taken from Core Person Vocabulary 2.1.1"@en;
+        skos:prefLabel                <urn:uuid:64cc969e-51ba-47a1-a677-eb9dcf80c4ab>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/SUGGESTED>;
+        term:orderedNote              ( "Definition taken from Core Person Vocabulary 2.1.1"@en ) .
+
+<urn:uuid:c94fbb43-9e60-49fb-8fea-452995505450>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal person"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:ba8b6757-41f0-4bfb-a3db-947fca50b8ae>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "statutory name"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:75da39c3-ad77-443b-b21e-634e2c61aa34>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "registered legal name"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:602507ce-5a2f-42c5-ac2b-294a26b18096>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "corporate name"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+webuild:concept-18  rdf:type          skos:Concept;
+        dcterms:created               "2022-02-02T10:51:49Z";
+        dcterms:modified              "2026-04-28T14:29:28.963Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "5ca689cc-9e85-4c74-99d0-d276a4040ad8";
+        skos:definition               "a word or a combination of characters by which an agent is designated, called, or known"@en;
+        skos:inScheme                 webuild:;
+        skos:narrower                 webuild:concept-105 , webuild:concept-6012 , webuild:concept-51 , webuild:concept-24;
+        skos:note                     "EU Core Business Vocabulary definition for \"legal name\" = The name under which the Legal Entity is legally registered."@en;
+        skos:prefLabel                <urn:uuid:0c303e32-3721-4988-b081-5cea2f7e1dd2>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedNarrower          ( webuild:concept-105 webuild:concept-6012 webuild:concept-51 webuild:concept-24 );
+        term:orderedNote              ( "EU Core Business Vocabulary definition for \"legal name\" = The name under which the Legal Entity is legally registered."@en ) .
+
+<urn:uuid:366211ea-ba2d-4b7d-b633-d7a6097c9c2d>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal name (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-30  rdf:type          skos:Concept;
         dcterms:created               "2022-02-07T08:09:57Z";
@@ -4075,19 +3935,99 @@ webuild:concept-30  rdf:type          skos:Concept;
         term:orderedBroader           ( webuild:concept-2001 );
         term:orderedRelated           ( webuild:concept-7 webuild:concept-6006 webuild:concept-91 webuild:concept-90 ) .
 
-webuild:concept-1000  rdf:type        skos:Concept;
-        dcterms:created               "2022-05-31T11:46:00Z";
-        dcterms:modified              "2024-05-02T14:47:28Z";
+<urn:uuid:34fda745-a8e5-4a35-bb3a-ab297cc30a1f>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "tunnus"@fi;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:4b4b9460-6371-40b3-b360-ed7f5bc67773>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "identifikator"@nb-NO;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:8b376364-58c7-4435-ba1e-bafdcbc4d0fd>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "identifier (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:3a9a7dda-073a-4520-b699-8bdf5534bc23>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "individual"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:1745f367-be49-46e2-912d-52ceb818d72b>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "person"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:d415b619-215c-44cc-b893-cab5df27b067>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "natural person"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:1ac1d898-b700-4b96-9ce7-ca5046703b90>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "organization"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:409042a0-9a8c-4f6b-b314-53b686faedef>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "organisaatio"@fi;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE> .
+
+<urn:uuid:4e8fa96a-a06b-403a-9d40-8a9a6895841c>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "organisation"@sv-SE;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE> .
+
+<urn:uuid:098a4f27-8a45-4d15-bf71-11a1b39ebf8e>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "organisation (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:38d50945-6756-45eb-966b-e8668571d25d>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "EBWOID"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+webuild:concept-14  rdf:type          skos:Concept;
+        dcterms:created               "2022-01-28T08:36:09Z";
+        dcterms:modified              "2026-04-14T05:49:17.855Z"^^xsd:dateTime;
         <http://purl.org/termed/properties/id>
-                "f049698f-d328-41a0-b856-7aeeb86a4b8c";
-        skos:definition               "the limits or territory within which authority may be exercised"@en;
+                "ede07a51-68db-42a3-9713-ab618f5fbe66";
+        skos:broader                  webuild:concept-7;
+        skos:changeNote               "alternative definition:\n\"an identifier that is given to a legal entity at registration\"";
+        skos:definition               "an unambiguous structured identifier assigned to a legal entity by the competent authority that registered or recognised it"@en;
         skos:inScheme                 webuild:;
-        skos:note                     "Definition taken from Core Person Vocabulary 2.1.1"@en;
-        skos:prefLabel                <urn:uuid:64cc969e-51ba-47a1-a677-eb9dcf80c4ab>;
+        skos:note                     "EU Core Business Vocabulary definition for \"legal identifier\" = The unambiguous structured reference assigned to the Legal Entity by the legal authority that registered it."@en;
+        skos:prefLabel                <urn:uuid:ef3c5907-744c-4daa-a74d-0b881ee267d3>;
+        skos:related                  webuild:concept-100 , webuild:concept-6006 , webuild:concept-105;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/SUGGESTED>;
-        term:orderedNote              ( "Definition taken from Core Person Vocabulary 2.1.1"@en ) .
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-7 );
+        term:orderedNote              ( "EU Core Business Vocabulary definition for \"legal identifier\" = The unambiguous structured reference assigned to the Legal Entity by the legal authority that registered it."@en );
+        term:orderedRelated           ( webuild:concept-100 webuild:concept-105 webuild:concept-6006 ) .
+
+<urn:uuid:346cac64-695d-436e-a8b4-daba8723e44d>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "European Business Wallet owner identification data"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:0fd08ec7-8001-446d-a3a3-aab584f573bf>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "taloudellinen toimija"@fi;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:b369f9d8-b167-44bd-a5a5-8c72b4b3363b>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "ekonomisk aktör"@sv;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:a53404ff-d71b-40bc-999e-01588fddb37f>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "economic operator (not in use)"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 webuild:concept-97  rdf:type          skos:Concept;
         dcterms:created               "2025-12-04T12:54:56.945Z"^^xsd:dateTime;
@@ -4217,24 +4157,6 @@ webuild:concept-95  rdf:type          skos:Concept;
         skos-xl:literalForm           "agent"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:concept-100  rdf:type         skos:Concept;
-        dcterms:created               "2025-12-04T13:05:46.444Z"^^xsd:dateTime;
-        dcterms:modified              "2026-01-23T14:58:21.848Z"^^xsd:dateTime;
-        skos:altLabel                 <urn:uuid:38d50945-6756-45eb-966b-e8668571d25d>;
-        skos:broader                  webuild:concept-93;
-        skos:definition               "a set of data that enables the establishment of the identity of a European Business Wallet owner and that is issued by a provider of European Business Wallet owner identification data"@en;
-        skos:inScheme                 webuild:;
-        skos:note                     "At minimum, the \"EBWOID\" includes legal name + one or more legal identifiers (e.g., EUID or national identifier), and may include additional matching attributes under policy."@en;
-        skos:prefLabel                <urn:uuid:346cac64-695d-436e-a8b4-daba8723e44d>;
-        skos:related                  webuild:concept-98 , webuild:concept-7 , webuild:concept-14;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-93 );
-        term:orderedNote              ( "At minimum, the \"EBWOID\" includes legal name + one or more legal identifiers (e.g., EUID or national identifier), and may include additional matching attributes under policy."@en );
-        term:orderedRelated           ( webuild:concept-7 webuild:concept-14 webuild:concept-98 );
-        term:orderedSynonym           ( <urn:uuid:38d50945-6756-45eb-966b-e8668571d25d> ) .
-
 webuild:concept-94  rdf:type          skos:Concept;
         dcterms:created               "2025-12-04T12:47:24.424Z"^^xsd:dateTime;
         dcterms:modified              "2026-03-03T06:05:42.321Z"^^xsd:dateTime;
@@ -4295,25 +4217,6 @@ webuild:concept-6006  rdf:type        skos:Concept;
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "European Business Wallet owner"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-webuild:concept-41  rdf:type          skos:Concept;
-        dcterms:created               "2022-02-07T08:20:41Z";
-        dcterms:modified              "2026-01-23T14:30:39.71Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "6364b7df-d2c8-4f56-ac4d-f53141e3d0df";
-        skos:broader                  webuild:concept-95;
-        skos:changeNote               "alternative definitions:\n\"an entity that can perform actions and participate in interactions (including legal, organisational, or business processes)\"\n\"an entity that is able to carry out actions\"";
-        skos:definition               "an entity that can perform actions or be treated as acting within a process"@en;
-        skos:inScheme                 webuild:;
-        skos:narrower                 webuild:concept-6006 , webuild:concept-94 , webuild:concept-1 , webuild:concept-6005;
-        skos:note                     "The term agent represents an upper class / broader concept that would encompass both natural persons, sole traders, organizations, registered organizations, legal entities and others that are capable of actions like \"doing business."@en , "Umbrella concept for actors that can act/decide/commit in processes.\nIncludes natural persons and organisations (and therefore legal persons).\nIf you later want “software agent,” introduce it explicitly; do not imply it here unless your use cases require it."@en , "“Agent” is the broad umbrella concept covering actors that can participate in business/legal processes (e.g., natural persons, organisations, legal persons, legal entities). If you intend “agent” to include software agents, state that explicitly; otherwise keep it socio-legal and process-oriented."@en;
-        skos:prefLabel                <urn:uuid:14b229de-4ba0-48eb-9f7e-ff15a33d4ef4>;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-95 );
-        term:orderedNarrower          ( webuild:concept-1 webuild:concept-6005 webuild:concept-94 webuild:concept-6006 );
-        term:orderedNote              ( "The term agent represents an upper class / broader concept that would encompass both natural persons, sole traders, organizations, registered organizations, legal entities and others that are capable of actions like \"doing business."@en "Umbrella concept for actors that can act/decide/commit in processes.\nIncludes natural persons and organisations (and therefore legal persons).\nIf you later want “software agent,” introduce it explicitly; do not imply it here unless your use cases require it."@en "“Agent” is the broad umbrella concept covering actors that can participate in business/legal processes (e.g., natural persons, organisations, legal persons, legal entities). If you intend “agent” to include software agents, state that explicitly; otherwise keep it socio-legal and process-oriented."@en ) .
 
 <urn:uuid:e7478fac-443d-4cd2-8bd6-5674f1308dcb>
         rdf:type                      skos-xl:Label;
@@ -4379,6 +4282,68 @@ webuild:concept-77  rdf:type          skos:Concept;
         skos-xl:literalForm           "mandate"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
+webuild:concept-103  rdf:type         skos:Concept;
+        dcterms:created               "2025-12-04T13:13:38.453Z"^^xsd:dateTime;
+        dcterms:modified              "2025-12-04T13:21:03.45Z"^^xsd:dateTime;
+        skos:broader                  webuild:concept-93;
+        skos:definition               "a data object that describes the components of a European Business Wallet unit or enables authentication and validation of those components"@en;
+        skos:inScheme                 webuild:;
+        skos:prefLabel                <urn:uuid:a8ae18db-b153-4096-9c2b-262598477e4b>;
+        skos:related                  webuild:concept-106 , webuild:concept-107;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-93 );
+        term:orderedRelated           ( webuild:concept-106 webuild:concept-107 ) .
+
+webuild:concept-102  rdf:type         skos:Concept;
+        dcterms:created               "2025-12-04T13:11:51.827Z"^^xsd:dateTime;
+        dcterms:modified              "2025-12-04T13:11:51.827Z"^^xsd:dateTime;
+        skos:broader                  webuild:concept-101;
+        skos:definition               "an attestation of attributes that meets the requirements for qualified attestations of attributes, as defined in Article 3(45) of Regulation (EU) No 910/2014"@en;
+        skos:inScheme                 webuild:;
+        skos:prefLabel                <urn:uuid:4a0aa033-70bc-4228-ba8d-c2840a501b9a>;
+        skos:related                  webuild:concept-100;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-101 );
+        term:orderedRelated           ( webuild:concept-100 ) .
+
+webuild:concept-100  rdf:type         skos:Concept;
+        dcterms:created               "2025-12-04T13:05:46.444Z"^^xsd:dateTime;
+        dcterms:modified              "2026-01-23T14:58:21.848Z"^^xsd:dateTime;
+        skos:altLabel                 <urn:uuid:38d50945-6756-45eb-966b-e8668571d25d>;
+        skos:broader                  webuild:concept-93;
+        skos:definition               "a set of data that enables the establishment of the identity of a European Business Wallet owner and that is issued by a provider of European Business Wallet owner identification data"@en;
+        skos:inScheme                 webuild:;
+        skos:note                     "At minimum, the \"EBWOID\" includes legal name + one or more legal identifiers (e.g., EUID or national identifier), and may include additional matching attributes under policy."@en;
+        skos:prefLabel                <urn:uuid:346cac64-695d-436e-a8b4-daba8723e44d>;
+        skos:related                  webuild:concept-98 , webuild:concept-7 , webuild:concept-14;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-93 );
+        term:orderedNote              ( "At minimum, the \"EBWOID\" includes legal name + one or more legal identifiers (e.g., EUID or national identifier), and may include additional matching attributes under policy."@en );
+        term:orderedRelated           ( webuild:concept-7 webuild:concept-14 webuild:concept-98 );
+        term:orderedSynonym           ( <urn:uuid:38d50945-6756-45eb-966b-e8668571d25d> ) .
+
+webuild:concept-106  rdf:type         skos:Concept;
+        dcterms:created               "2025-12-04T13:18:21.337Z"^^xsd:dateTime;
+        dcterms:modified              "2025-12-04T13:20:30.931Z"^^xsd:dateTime;
+        skos:broader                  webuild:concept-104;
+        skos:definition               "a combination of software, hardware, services, settings and configurations that together implement a European Business Wallet, including front-end and back-end components and one or more wallet secure cryptographic applications and devices"@en;
+        skos:inScheme                 webuild:;
+        skos:narrower                 webuild:concept-107;
+        skos:prefLabel                <urn:uuid:6f4fa4c6-acac-48de-a75d-9b22a14d5e16>;
+        skos:related                  webuild:concept-103;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-104 );
+        term:orderedNarrower          ( webuild:concept-107 );
+        term:orderedRelated           ( webuild:concept-103 ) .
+
 webuild:concept-93  rdf:type          skos:Concept;
         dcterms:created               "2025-10-06T08:45:10.607Z"^^xsd:dateTime;
         dcterms:modified              "2025-12-04T13:16:28.902Z"^^xsd:dateTime;
@@ -4401,7 +4366,7 @@ webuild:concept-98  rdf:type          skos:Concept;
         skos:inScheme                 webuild:;
         skos:note                     "It is important to notice that this concept does not refer to the ultimate beneficial owner of the economic operator but only to the economic operator entity that controls the instance of the wallet."@en;
         skos:prefLabel                <urn:uuid:e734dc6d-3e88-41e8-8b77-620971460acc>;
-        skos:related                  webuild:concept-6006 , webuild:concept-96 , webuild:concept-94 , webuild:concept-100;
+        skos:related                  webuild:concept-100 , webuild:concept-6006 , webuild:concept-96 , webuild:concept-94;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
@@ -4422,36 +4387,6 @@ webuild:concept-75  rdf:type          skos:Concept;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
         term:orderedRelated           ( webuild:concept-76 webuild:concept-77 );
         term:orderedSynonym           ( <urn:uuid:844ee5cb-d693-40d7-a4db-ecef6f1502f3> <urn:uuid:e7478fac-443d-4cd2-8bd6-5674f1308dcb> <urn:uuid:b72cb510-c556-4dbc-9af8-17e47defc04b> <urn:uuid:1f6a0439-2aaf-401c-acce-82d80cd4a869> <urn:uuid:3c6fdbcc-2a60-47e4-a155-ed62be2df256> ) .
-
-webuild:concept-106  rdf:type         skos:Concept;
-        dcterms:created               "2025-12-04T13:18:21.337Z"^^xsd:dateTime;
-        dcterms:modified              "2025-12-04T13:20:30.931Z"^^xsd:dateTime;
-        skos:broader                  webuild:concept-104;
-        skos:definition               "a combination of software, hardware, services, settings and configurations that together implement a European Business Wallet, including front-end and back-end components and one or more wallet secure cryptographic applications and devices"@en;
-        skos:inScheme                 webuild:;
-        skos:narrower                 webuild:concept-107;
-        skos:prefLabel                <urn:uuid:6f4fa4c6-acac-48de-a75d-9b22a14d5e16>;
-        skos:related                  webuild:concept-103;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-104 );
-        term:orderedNarrower          ( webuild:concept-107 );
-        term:orderedRelated           ( webuild:concept-103 ) .
-
-webuild:concept-103  rdf:type         skos:Concept;
-        dcterms:created               "2025-12-04T13:13:38.453Z"^^xsd:dateTime;
-        dcterms:modified              "2025-12-04T13:21:03.45Z"^^xsd:dateTime;
-        skos:broader                  webuild:concept-93;
-        skos:definition               "a data object that describes the components of a European Business Wallet unit or enables authentication and validation of those components"@en;
-        skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:a8ae18db-b153-4096-9c2b-262598477e4b>;
-        skos:related                  webuild:concept-106 , webuild:concept-107;
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
-        term:orderedBroader           ( webuild:concept-93 );
-        term:orderedRelated           ( webuild:concept-106 webuild:concept-107 ) .
 
 webuild:concept-107  rdf:type         skos:Concept;
         dcterms:created               "2025-12-04T13:20:14.862Z"^^xsd:dateTime;
@@ -4474,6 +4409,18 @@ webuild:concept-80  rdf:type          skos:Concept;
         skos:definition               "a representation rule that consists of two or more representation rules"@en;
         skos:inScheme                 webuild:;
         skos:prefLabel                <urn:uuid:4ff25744-c7a6-4786-97fc-0f15a1a78585>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED>;
+        term:orderedBroader           ( webuild:concept-6011 ) .
+
+webuild:concept-81  rdf:type          skos:Concept;
+        dcterms:created               "2025-05-13T11:13:26.963Z"^^xsd:dateTime;
+        dcterms:modified              "2025-10-06T07:21:37.883Z"^^xsd:dateTime;
+        skos:broader                  webuild:concept-6011;
+        skos:definition               "a representation rule that can not be broken down further"@en;
+        skos:inScheme                 webuild:;
+        skos:prefLabel                <urn:uuid:76c4bf9a-e0c9-4118-b706-b3e515e5a4fa>;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED>;
@@ -4523,17 +4470,70 @@ webuild:concept-104  rdf:type         skos:Concept;
         term:orderedNarrower          ( webuild:concept-106 );
         term:orderedRelated           ( webuild:concept-98 webuild:concept-99 webuild:concept-93 webuild:concept-75 webuild:concept-6011 webuild:concept-107 ) .
 
-webuild:concept-81  rdf:type          skos:Concept;
-        dcterms:created               "2025-05-13T11:13:26.963Z"^^xsd:dateTime;
-        dcterms:modified              "2025-10-06T07:21:37.883Z"^^xsd:dateTime;
-        skos:broader                  webuild:concept-6011;
-        skos:definition               "a representation rule that can not be broken down further"@en;
+webuild:concept-3010  rdf:type        skos:Concept;
+        dcterms:created               "2022-11-08T10:58:21Z";
+        dcterms:modified              "2025-12-04T13:41:55.575Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "68e65f12-9469-4cdd-8dcc-037e38908919";
+        skos:broader                  webuild:concept-6004;
+        skos:definition               "an independent person or organisation responsible for examining the accounts and governance of a legal entity and issuing an audit opinion"@en;
         skos:inScheme                 webuild:;
-        skos:prefLabel                <urn:uuid:76c4bf9a-e0c9-4118-b706-b3e515e5a4fa>;
+        skos:prefLabel                <urn:uuid:05f90662-dbff-41bb-8542-7cfb991ef240>;
+        skos:related                  webuild:concept-90 , webuild:concept-6006;
         suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
         suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED>;
-        term:orderedBroader           ( webuild:concept-6011 ) .
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE>;
+        term:orderedBroader           ( webuild:concept-6004 );
+        term:orderedRelated           ( webuild:concept-90 webuild:concept-6006 ) .
+
+webuild:concept-3003  rdf:type        skos:Concept;
+        dcterms:created               "2022-11-08T10:47:10Z";
+        dcterms:modified              "2025-12-04T13:39:28.548Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "2d6f4221-1d48-4aad-a37d-b9226fa7e5d3";
+        skos:broader                  webuild:concept-6004;
+        skos:definition               "a person who is a member of the governing board of a legal entity and participates in its decision-making"@en;
+        skos:inScheme                 webuild:;
+        skos:narrower                 webuild:concept-3008;
+        skos:prefLabel                <urn:uuid:887ef6c8-73f2-4296-b42f-fd79f76fe9a1>;
+        skos:related                  webuild:concept-78 , webuild:concept-6006 , webuild:concept-6003 , webuild:concept-0 , webuild:concept-3007;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/INCOMPLETE>;
+        term:orderedBroader           ( webuild:concept-6004 );
+        term:orderedNarrower          ( webuild:concept-3008 );
+        term:orderedRelated           ( webuild:concept-6006 webuild:concept-0 webuild:concept-6003 webuild:concept-78 webuild:concept-3007 ) .
+
+webuild:concept-78  rdf:type          skos:Concept;
+        dcterms:created               "2025-03-03T13:03:49.075Z"^^xsd:dateTime;
+        dcterms:modified              "2025-12-04T13:37:18.732Z"^^xsd:dateTime;
+        skos:definition               "a structured way to represent an agent's participation in an other agent (usually an organization)"@en;
+        skos:inScheme                 webuild:;
+        skos:prefLabel                <urn:uuid:f9c94c18-ce67-4576-904b-11a2b3f22e14>;
+        skos:related                  webuild:concept-3003 , webuild:concept-41 , webuild:concept-84 , webuild:concept-6004;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedRelated           ( webuild:concept-6004 webuild:concept-41 webuild:concept-84 webuild:concept-3003 ) .
+
+webuild:concept-41  rdf:type          skos:Concept;
+        dcterms:created               "2022-02-07T08:20:41Z";
+        dcterms:modified              "2026-01-23T14:30:39.71Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "6364b7df-d2c8-4f56-ac4d-f53141e3d0df";
+        skos:broader                  webuild:concept-95;
+        skos:changeNote               "alternative definitions:\n\"an entity that can perform actions and participate in interactions (including legal, organisational, or business processes)\"\n\"an entity that is able to carry out actions\"";
+        skos:definition               "an entity that can perform actions or be treated as acting within a process"@en;
+        skos:inScheme                 webuild:;
+        skos:narrower                 webuild:concept-6006 , webuild:concept-94 , webuild:concept-1 , webuild:concept-6005;
+        skos:note                     "The term agent represents an upper class / broader concept that would encompass both natural persons, sole traders, organizations, registered organizations, legal entities and others that are capable of actions like \"doing business."@en , "Umbrella concept for actors that can act/decide/commit in processes.\nIncludes natural persons and organisations (and therefore legal persons).\nIf you later want “software agent,” introduce it explicitly; do not imply it here unless your use cases require it."@en , "“Agent” is the broad umbrella concept covering actors that can participate in business/legal processes (e.g., natural persons, organisations, legal persons, legal entities). If you intend “agent” to include software agents, state that explicitly; otherwise keep it socio-legal and process-oriented."@en;
+        skos:prefLabel                <urn:uuid:14b229de-4ba0-48eb-9f7e-ff15a33d4ef4>;
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT>;
+        term:orderedBroader           ( webuild:concept-95 );
+        term:orderedNarrower          ( webuild:concept-1 webuild:concept-6005 webuild:concept-94 webuild:concept-6006 );
+        term:orderedNote              ( "The term agent represents an upper class / broader concept that would encompass both natural persons, sole traders, organizations, registered organizations, legal entities and others that are capable of actions like \"doing business."@en "Umbrella concept for actors that can act/decide/commit in processes.\nIncludes natural persons and organisations (and therefore legal persons).\nIf you later want “software agent,” introduce it explicitly; do not imply it here unless your use cases require it."@en "“Agent” is the broad umbrella concept covering actors that can participate in business/legal processes (e.g., natural persons, organisations, legal persons, legal entities). If you intend “agent” to include software agents, state that explicitly; otherwise keep it socio-legal and process-oriented."@en ) .
 
 webuild:concept-6011  rdf:type        skos:Concept;
         dcterms:created               "2023-11-10T12:41:02Z";
@@ -4623,11 +4623,6 @@ webuild:concept-83  rdf:type          skos:Concept;
         skos-xl:literalForm           "European Business Wallet solution"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:c6017b8f-3d51-42b3-8b9e-c4b813527eb7>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "European Business Wallet"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:a8ae18db-b153-4096-9c2b-262598477e4b>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "wallet unit attestation"@en;
@@ -4638,29 +4633,9 @@ webuild:concept-83  rdf:type          skos:Concept;
         skos-xl:literalForm           "qualified attestation of attributes"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:20a5a8a8-2454-432b-8d08-c04ec383d2d0>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "electronic attestation of attributes"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:601195a0-5fc1-454b-b159-f302b74642ae>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "European Business Wallet relying party"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:59c83e76-e247-476c-beb2-f86044bbb0c5>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "Union entity"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:f3583d2c-35bd-4821-add3-350e1bbc4121>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "public sector body"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:a074260a-bf59-44b6-9564-3387d9926e3c>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "entity"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:efacb2e2-41fb-4813-b84b-728b6e74cbe8>
@@ -4671,21 +4646,6 @@ webuild:concept-83  rdf:type          skos:Concept;
 <urn:uuid:e8ef7d0f-fe10-4ac2-8e17-7e7e66ebdf69>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "scope"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:7ec97934-4c2d-405d-af7b-f579b17b8e01>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "source"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:bb491756-8888-49f3-9e94-6c3991d1b6ed>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "legal resource"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:faf3417b-bb2a-45bf-b448-8b4b0c19b12f>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "mandate transfer"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:0737c692-6aee-470b-ae94-d23871ae746c>
@@ -4703,39 +4663,14 @@ webuild:concept-83  rdf:type          skos:Concept;
         skos-xl:literalForm           "monetary amount"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:9f69ed0f-fb4b-4e6a-82a3-63446b0c6e7b>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "membership based representation rule"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:4c74c33e-7dd0-495a-ae70-fbc8754303b3>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "role based representation rule"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:0dcb1314-220f-458a-9e2b-f17371b0d7ba>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "composite representation rule"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:76c4bf9a-e0c9-4118-b706-b3e515e5a4fa>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "simple representation rule"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED> .
-
-<urn:uuid:4ff25744-c7a6-4786-97fc-0f15a1a78585>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "complex representation rule"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED> .
-
 <urn:uuid:94a05e3a-97dd-432e-8e00-2716b69ef045>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "delegable"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:f9c94c18-ce67-4576-904b-11a2b3f22e14>
+<urn:uuid:faf3417b-bb2a-45bf-b448-8b4b0c19b12f>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "membership"@en;
+        skos-xl:literalForm           "mandate transfer"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:76b2de0f-6073-4f80-8821-d1d77bdc553d>
@@ -4803,57 +4738,14 @@ webuild:concept-83  rdf:type          skos:Concept;
         skos-xl:literalForm           "schema agency"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-webuild:  rdf:type                    skos:ConceptScheme;
-        dcterms:contributor           <urn:uuid:0e7e4f57-be57-4f99-bb1f-bfdcf0b6948a>;
-        dcterms:created               "2021-12-13T13:43:30Z";
-        dcterms:isPartOf              <http://urn.fi/URN:NBN:fi:au:ptvl:v1095> , <http://urn.fi/URN:NBN:fi:au:ptvl:v1126> , <http://urn.fi/URN:NBN:fi:au:ptvl:v1132> , <http://urn.fi/URN:NBN:fi:au:ptvl:v1105>;
-        dcterms:language              "fi" , "sv" , "en" , "es" , "no" , "de" , "nl";
-        dcterms:modified              "2026-01-07T10:41:32.167Z"^^xsd:dateTime;
-        <http://purl.org/termed/properties/id>
-                "1649987f-c058-46af-8f94-5adf6acac654";
-        dcap:preferredXMLNamespace    "https://iri.suomi.fi/terminology/webuild/";
-        dcap:preferredXMLNamespacePrefix
-                "webuild";
-        skos:prefLabel                "WE BUILD Terminology"@sv , "WE BUILD Terminology"@fi , "WE BUILD Terminology"@no , "WE BUILD Terminology"@nl , "WE BUILD Terminology"@es , "WE BUILD Terminology"@de , "WE BUILD Terminology"@en;
-        suomi-meta:copiedFrom         "https://iri.suomi.fi/terminology/nbvoc/";
-        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
-        suomi-meta:publicationStatus  "http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT";
-        term:terminologyType          "TERMINOLOGICAL_VOCABULARY" .
-
 <urn:uuid:64cc969e-51ba-47a1-a677-eb9dcf80c4ab>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "jurisdiction"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/SUGGESTED> .
 
-<urn:uuid:bed0473e-a392-4584-b922-047feb28dc90>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "board substitute?"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:65298419-671f-4023-a663-21e65afbfc2c>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "deputy board member"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:04844908-e92b-4910-ac70-dbcf38345fae>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "alternative name"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:05f90662-dbff-41bb-8542-7cfb991ef240>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "auditor"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:2d0c9be8-ef19-4df7-af9a-541aae17fbb4>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "business name"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:e8eb3e4f-1a4e-4ba5-bdc9-659ba8e3d029>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "company name"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:1e54491a-af6a-4093-b71b-472bbbe464c6>
@@ -4871,14 +4763,14 @@ webuild:  rdf:type                    skos:ConceptScheme;
         skos-xl:literalForm           "share capital"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:eb4436c8-01e7-42b4-9ead-c3bf62c73160>
+<urn:uuid:2d0c9be8-ef19-4df7-af9a-541aae17fbb4>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "formal organisation"@en;
+        skos-xl:literalForm           "business name"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:f946d299-8a90-480b-aed8-a5802a84b3b4>
+<urn:uuid:e8eb3e4f-1a4e-4ba5-bdc9-659ba8e3d029>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "chairman of the board"@en;
+        skos-xl:literalForm           "company name"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:3fd86de2-5ff1-418e-88ec-9dbef783f6f4>
@@ -4896,9 +4788,119 @@ webuild:  rdf:type                    skos:ConceptScheme;
         skos-xl:literalForm           "duration of the legal entity"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:887ef6c8-73f2-4296-b42f-fd79f76fe9a1>
+<urn:uuid:bed0473e-a392-4584-b922-047feb28dc90>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "board member"@en;
+        skos-xl:literalForm           "board substitute?"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:65298419-671f-4023-a663-21e65afbfc2c>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "deputy board member"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:6aa805dd-3ef0-4dea-8fab-e0111654af87>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "company status"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:a622872b-0151-4c12-b869-10ad20064a84>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "power"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:f9c94c18-ce67-4576-904b-11a2b3f22e14>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "membership"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:88121839-3919-41cd-8d05-78ec69ed1024>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "notation"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:9f69ed0f-fb4b-4e6a-82a3-63446b0c6e7b>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "membership based representation rule"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:4c74c33e-7dd0-495a-ae70-fbc8754303b3>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "role based representation rule"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:0dcb1314-220f-458a-9e2b-f17371b0d7ba>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "composite representation rule"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:76c4bf9a-e0c9-4118-b706-b3e515e5a4fa>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "simple representation rule"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED> .
+
+<urn:uuid:4ff25744-c7a6-4786-97fc-0f15a1a78585>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "complex representation rule"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/RETIRED> .
+
+<urn:uuid:c6017b8f-3d51-42b3-8b9e-c4b813527eb7>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "European Business Wallet"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:20a5a8a8-2454-432b-8d08-c04ec383d2d0>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "electronic attestation of attributes"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:601195a0-5fc1-454b-b159-f302b74642ae>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "European Business Wallet relying party"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:d58d7394-236a-486c-922a-a085f59c4bf5>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "representation rule"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:65a3b406-77f7-481e-abea-de0ed0bda1d9>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "representation right"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:959b3169-1ff1-441d-ab57-42750d2209a2>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "care of"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:b11522a4-aa7b-4f1e-a96a-390fbf010856>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "contact point"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:f7963f95-a02c-466f-874b-977c626fb134>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "full name"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:503991c6-66e9-42ad-b025-efcc7efbeaed>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "shareholder"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:402009ff-ce53-4552-a9d7-9d8673b933cb>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "share"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:7ec97934-4c2d-405d-af7b-f579b17b8e01>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "source"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:bb491756-8888-49f3-9e94-6c3991d1b6ed>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "legal resource"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:ed692585-9256-43f0-83b1-9b21e67b9c6e>
@@ -4936,9 +4938,59 @@ webuild:  rdf:type                    skos:ConceptScheme;
         skos-xl:literalForm           "yritys"@fi;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:6aa805dd-3ef0-4dea-8fab-e0111654af87>
+<urn:uuid:e586a37a-b277-4462-8939-4a809cb5f244>
         rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "company status"@en;
+        skos-xl:literalForm           "date of registration"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:4711978e-8a1c-4acb-9b6f-07f8dfb70d15>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "registration date"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:21c855a5-fc02-43d9-b3f2-4c913109e99f>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "beneficial owner"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:f3583d2c-35bd-4821-add3-350e1bbc4121>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "public sector body"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:eb4436c8-01e7-42b4-9ead-c3bf62c73160>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "formal organisation"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:05f90662-dbff-41bb-8542-7cfb991ef240>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "auditor"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:f946d299-8a90-480b-aed8-a5802a84b3b4>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "chairman of the board"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:887ef6c8-73f2-4296-b42f-fd79f76fe9a1>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "board member"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:335b6304-3299-43bc-989b-ef0752f852d1>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "registration"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:6786b5da-5abf-4c11-ac07-32de1ad27063>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "registered organisation"@en;
+        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+
+<urn:uuid:a074260a-bf59-44b6-9564-3387d9926e3c>
+        rdf:type                      skos-xl:Label;
+        skos-xl:literalForm           "entity"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:945e8d4d-f67d-4723-8dad-a18c1dd35e19>
@@ -4946,39 +4998,9 @@ webuild:  rdf:type                    skos:ConceptScheme;
         skos-xl:literalForm           "signatory"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:a622872b-0151-4c12-b869-10ad20064a84>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "power"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
 <urn:uuid:f788514d-5995-46da-8a33-99d373e18dc6>
         rdf:type                      skos-xl:Label;
         skos-xl:literalForm           "role"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:88121839-3919-41cd-8d05-78ec69ed1024>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "notation"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:d58d7394-236a-486c-922a-a085f59c4bf5>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "representation rule"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:65a3b406-77f7-481e-abea-de0ed0bda1d9>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "representation right"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:959b3169-1ff1-441d-ab57-42750d2209a2>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "care of"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:503991c6-66e9-42ad-b025-efcc7efbeaed>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "shareholder"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
 <urn:uuid:a8cf56c9-f1f4-43a9-bcbb-a6d113086ecb>
@@ -4996,45 +5018,23 @@ webuild:  rdf:type                    skos:ConceptScheme;
         skos-xl:literalForm           "registered address"@en;
         suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
 
-<urn:uuid:b11522a4-aa7b-4f1e-a96a-390fbf010856>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "contact point"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:f7963f95-a02c-466f-874b-977c626fb134>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "full name"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:402009ff-ce53-4552-a9d7-9d8673b933cb>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "share"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:335b6304-3299-43bc-989b-ef0752f852d1>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "registration"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:e586a37a-b277-4462-8939-4a809cb5f244>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "date of registration"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:4711978e-8a1c-4acb-9b6f-07f8dfb70d15>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "registration date"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:6786b5da-5abf-4c11-ac07-32de1ad27063>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "registered organisation"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
-
-<urn:uuid:21c855a5-fc02-43d9-b3f2-4c913109e99f>
-        rdf:type                      skos-xl:Label;
-        skos-xl:literalForm           "beneficial owner"@en;
-        suomi-meta:publicationStatus  <http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT> .
+webuild:  rdf:type                    skos:ConceptScheme;
+        dcterms:contributor           <urn:uuid:0e7e4f57-be57-4f99-bb1f-bfdcf0b6948a>;
+        dcterms:created               "2021-12-13T13:43:30Z";
+        dcterms:isPartOf              <http://urn.fi/URN:NBN:fi:au:ptvl:v1095> , <http://urn.fi/URN:NBN:fi:au:ptvl:v1126> , <http://urn.fi/URN:NBN:fi:au:ptvl:v1132> , <http://urn.fi/URN:NBN:fi:au:ptvl:v1105>;
+        dcterms:language              "fi" , "sv" , "en" , "es" , "no" , "de" , "nl";
+        dcterms:modified              "2026-01-07T10:41:32.167Z"^^xsd:dateTime;
+        <http://purl.org/termed/properties/id>
+                "1649987f-c058-46af-8f94-5adf6acac654";
+        dcap:preferredXMLNamespace    "https://iri.suomi.fi/terminology/webuild/";
+        dcap:preferredXMLNamespacePrefix
+                "webuild";
+        skos:prefLabel                "WE BUILD Terminology"@sv , "WE BUILD Terminology"@fi , "WE BUILD Terminology"@no , "WE BUILD Terminology"@nl , "WE BUILD Terminology"@es , "WE BUILD Terminology"@de , "WE BUILD Terminology"@en;
+        suomi-meta:copiedFrom         "https://iri.suomi.fi/terminology/nbvoc/";
+        suomi-meta:creator            "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:modifier           "5dc030a4-740f-4dde-9548-4e6e797899d8";
+        suomi-meta:publicationStatus  "http://uri.suomi.fi/codelist/interoperabilityplatform/interoperabilityplatform_status/code/DRAFT";
+        term:terminologyType          "TERMINOLOGICAL_VOCABULARY" .
 
 <urn:uuid:ea0e33ac-3be7-4f31-966b-b010d25c5214>
         rdf:type                      skos-xl:Label;

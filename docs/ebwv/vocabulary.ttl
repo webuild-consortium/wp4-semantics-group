@@ -16,7 +16,7 @@ ebwv: a owl:Ontology ;
     dc:title """European Business Wallet Vocabulary v0.1"""@en ;
     dc:description """Vocabulary used by the Verifiable Credentials of the European Business Wallet Framework"""^^rdf:HTML ;
     rdfs:seeAlso <https://webuild-consortium.github.io/wp4-semantics-group/ebwv> ;
-    dc:date "2026-12-03"^^xsd:date ;
+    dc:date "2026-12-15"^^xsd:date ;
 .
 
 # Property definitions
@@ -120,7 +120,7 @@ ebwv:adminUnitL1 a rdf:Property, owl:DatatypeProperty ;
     rdfs:range ebwv:CountryCode ;
     rdfs:label "administrative unit level 1" ;
     rdfs:comment """<div>the name of the uppermost level of the address, almost always a country</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL1>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl1>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -129,7 +129,7 @@ ebwv:adminUnitL2 a rdf:Property, owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "administrative unit level 2" ;
     rdfs:comment """<div>The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL2>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl2>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -143,7 +143,7 @@ ebwv:alternativeName a rdf:Property, owl:DatatypeProperty ;
 
 ebwv:amount a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:MonetaryAmount ;
-    rdfs:range xsd:float ;
+    rdfs:range xsd:decimal ;
     rdfs:label "amount" ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/amount>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
@@ -233,7 +233,7 @@ ebwv:businessEntity a rdf:Property, owl:ObjectProperty ;
     rdfs:domain ebwv:DUNS ;
     rdfs:range ebwv:Company ;
     rdfs:label "business entity" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/businessEntity>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/businessentity>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -328,7 +328,7 @@ ebwv:companySize a rdf:Property, owl:DatatypeProperty ;
 
 ebwv:complianceStatus a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:SocialSecurityContribution ;
-    rdfs:range xsd:string, skos:Concept ;
+    rdfs:range [ a owl:Class; owl:unionOf (xsd:string skos:Concept) ] ;
     rdfs:label "compliance status" ;
     rdfs:comment """<div>in the SSC context, the assessed status of the fulfilment of the covered obligations</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/compliancestatus>, <https://w3id.org/ebwv#> ;
@@ -364,7 +364,7 @@ ebwv:contributor a rdf:Property, owl:ObjectProperty ;
 ebwv:correspondenceAddress a rdf:Property, owl:ObjectProperty ;
     rdfs:domain [ a owl:Class; owl:unionOf (ebwv:Company ebwv:LegalPerson) ] ;
     rdfs:range ebwv:Address ;
-    rdfs:label "correspondence Address" ;
+    rdfs:label "correspondence address" ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/correspondenceaddress>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
@@ -443,7 +443,7 @@ ebwv:dateOfRegistration a rdf:Property, owl:DatatypeProperty ;
 
 ebwv:deliveryLocation a rdf:Property, owl:ObjectProperty ;
     rdfs:domain ebwv:PaymentTerms ;
-    rdfs:range ebwv:Location, ebwv:Address ;
+    rdfs:range [ a owl:Class; owl:unionOf (ebwv:Location ebwv:Address) ] ;
     rdfs:label "delivery location" ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/deliverylocation>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
@@ -513,7 +513,7 @@ ebwv:duration a rdf:Property, owl:ObjectProperty ;
 .
 
 ebwv:employee a rdf:Property, owl:ObjectProperty ;
-    rdfs:domain ebwv:EconomicOperator ;
+    rdfs:domain [ a owl:Class; owl:unionOf (ebwv:EconomicOperator ebwv:Employment) ] ;
     rdfs:range ebwv:NaturalPerson ;
     rdfs:label "employee" ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/employee>, <https://w3id.org/ebwv#> ;
@@ -529,11 +529,27 @@ ebwv:employer a rdf:Property, owl:ObjectProperty ;
     vs:term_status "stable" ;
 .
 
+ebwv:employmentCountry a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain ebwv:Employment ;
+    rdfs:range ebwv:CountryCode ;
+    rdfs:label "employment country" ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/employee>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
+ebwv:employmentType a rdf:Property, owl:DatatypeProperty ;
+    rdfs:domain ebwv:Employment ;
+    rdfs:range xsd:string ;
+    rdfs:label "employment type" ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
 ebwv:endDate a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain [ a owl:Class; owl:unionOf (ebwv:PeriodOfTime ebwv:Company) ] ;
     rdfs:range xsd:date ;
     rdfs:label "end date of period of time" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/endDate>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/enddate>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -772,6 +788,14 @@ ebwv:hasEmail a rdf:Property, owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "email" ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/email>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
+ebwv:hasEmployee a rdf:Property, owl:ObjectProperty ;
+    rdfs:domain ebwv:Employment ;
+    rdfs:range ebwv:NaturalPerson ;
+    rdfs:label "has employee" ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/hasemployee>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1024,7 +1048,7 @@ ebwv:leiLastUpdate a rdf:Property, owl:DatatypeProperty ;
 
 ebwv:leiLegalEntity a rdf:Property, owl:ObjectProperty ;
     rdfs:domain ebwv:LegalEntityIdentifier ;
-    rdfs:range ebwv:LegalPerson, ebwv:PublicSectorBody ;
+    rdfs:range [ a owl:Class; owl:unionOf (ebwv:LegalPerson ebwv:PublicSectorBody) ] ;
     rdfs:label "legal entity as registered at lei issuer" ;
     rdfs:comment """<div>an organisation, legal person, trust, fund, government body, international organisation or other legally or administratively recognised entity that is eligible to be identified by a Legal Entity Identifier under the Global LEI System</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/leilegalentity>, <https://w3id.org/ebwv#> ;
@@ -1085,7 +1109,7 @@ ebwv:licenceKey a rdf:Property, owl:DatatypeProperty ;
     rdfs:range ebwv:GS1CompanyPrefix ;
     rdfs:label "gs1 licence key" ;
     rdfs:comment """<div>the GS1 Company Prefix assigned to the organization</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/licenceKey>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/licencekey>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1200,7 +1224,7 @@ ebwv:onboardedBy a rdf:Property, owl:ObjectProperty ;
     rdfs:range ebwv:OnboardingDetails ;
     rdfs:label "onboarded by" ;
     rdfs:comment """<div>Onboarding details of member.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/nofixedplaceofwork>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/onboardedby>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1259,10 +1283,10 @@ ebwv:owner a rdf:Property, owl:ObjectProperty ;
 .
 
 ebwv:ownershipPercentage a rdf:Property, owl:DatatypeProperty ;
-    rdfs:domain ebwv:TBD ;
-    rdfs:range xsd:float ;
+    rdfs:domain ebwv:Share ;
+    rdfs:range xsd:decimal ;
     rdfs:label "ownership percentage" ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/ownershipPercentage>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/ownershippercentage>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1294,9 +1318,9 @@ ebwv:patronymicName a rdf:Property, owl:DatatypeProperty ;
 
 ebwv:paymentDue a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:PaymentTerms ;
-    rdfs:range xsd:duration, time:TemporalDuration ;
+    rdfs:range [ a owl:Class; owl:unionOf (xsd:duration time:TemporalDuration) ] ;
     rdfs:label "due period of payment" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentDue>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentdue>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1667,7 +1691,7 @@ ebwv:scopeOfPower a rdf:Property, owl:ObjectProperty ;
     rdfs:range ebwv:EuScopeOfPower ;
     rdfs:label "scope of power" ;
     rdfs:comment """<div>The scope of the power given to a mandatee.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1726,10 +1750,10 @@ ebwv:standard a rdf:Property, owl:ObjectProperty ;
 .
 
 ebwv:startDate a rdf:Property, owl:DatatypeProperty ;
-    rdfs:domain ebwv:PeriodOfTime ;
+    rdfs:domain [ a owl:Class; owl:unionOf (ebwv:Employment ebwv:PeriodOfTime) ] ;
     rdfs:range xsd:date ;
     rdfs:label "start date of period of time" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/startDate>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/startdate>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -1929,7 +1953,7 @@ ebwv:verificationDate a rdf:Property, owl:DatatypeProperty ;
 ebwv:version a rdf:Property, owl:DatatypeProperty ;
     rdfs:domain ebwv:GovernanceRulebook ;
     rdfs:range xsd:string ;
-    rdfs:label "verson" ;
+    rdfs:label "version" ;
     rdfs:comment """<div>Version of the online rulebook at the time of acceptance.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/version>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
@@ -1990,7 +2014,7 @@ ebwv:BankAccount a rdfs:Class ;
 
 ebwv:BeneficialOwner a rdfs:Class ;
     rdfs:label "beneficial owner" ;
-    rdfs:comment """<div>a beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control</div>"""^^rdf:HTML ;
+    rdfs:comment """<div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company). It is specified here as beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/beneficialowner>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
@@ -2062,6 +2086,13 @@ ebwv:EconomicOperator a rdfs:Class ;
     rdfs:label "Economic Operator" ;
     rdfs:comment """<div>any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-employed persons or a group of such persons, acting in a commercial or professional capacity</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/economicoperator>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
+ebwv:Employment a rdfs:Class ;
+    rdfs:label "Employment" ;
+    rdfs:comment """<div>comment on employment</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/employment>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2336,7 +2367,7 @@ ebwv:Shareholder a rdfs:Class ;
     rdfs:subClassOf ebwv:EquityHolder ;
     rdfs:label "shareholder" ;
     rdfs:comment """<div>The common attributes of a shareholder of a legal entity — the legal entity that's hold the share, the stake and the aggregated share in the focus entity. An equity holder who owns fractional shares of stock in a corporation (such as common or preferred stock). Shareholders have a claim on company value, and their financial liability is typically limited to the amount they invested in the stock.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/shareholder>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2417,13 +2448,6 @@ ebwv:TypeOfRepresentation a rdfs:Class ;
     vs:term_status "stable" ;
 .
 
-ebwv:UBO a rdfs:Class ;
-    rdfs:label "Ultimate Beneficiary Owner" ;
-    rdfs:comment """<div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company).</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/UBO>, <https://w3id.org/ebwv#> ;
-    vs:term_status "stable" ;
-.
-
 ebwv:VATRegistrationUnit a rdfs:Class ;
     rdfs:label "VAT Registration Unit" ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/vatregistrationunit>, <https://w3id.org/ebwv#> ;
@@ -2456,7 +2480,7 @@ ebwv:AbortedResearch a ebwv:DeliveryType ;
 ebwv:Alone a ebwv:TypeOfRepresentation ;
     rdfs:label "Alone" ;
     rdfs:comment """<div>the representative can bind the company or principal alone, with their signature only.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/Alone>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/alone>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2481,7 +2505,7 @@ ebwv:CIP a ebwv:Incoterms ;
 ebwv:ConstitutionOfCompanies a ebwv:EuScopeOfPower ;
     rdfs:label "constitution of companies" ;
     rdfs:comment """<div>Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/constitutionofcompanies>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2494,21 +2518,21 @@ ebwv:CPT a ebwv:Incoterms ;
 ebwv:CrossBoarderConversions a ebwv:EuScopeOfPower ;
     rdfs:label "cross boarder conversions" ;
     rdfs:comment """<div>All legal transactions regarding cross-border conversions involving the Company.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/crossboarderconversions>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboarderconversions>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
 ebwv:CrossBoarderMergers a ebwv:EuScopeOfPower ;
     rdfs:label "cross boarder mergers" ;
     rdfs:comment """<div>All legal transactions regarding cross border mergers involving the Company.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/crossboardermergers>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboardermergers>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
 ebwv:CrossBorderDivisions a ebwv:EuScopeOfPower ;
     rdfs:label "cross border divisions" ;
     rdfs:comment """<div>All legal transactions regarding cross border divisions involving the Company</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/crossborderdivisions>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/crossborderdivisions>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2550,7 +2574,7 @@ ebwv:DPU a ebwv:Incoterms ;
 
 ebwv:EAA a ebwv:AttestationLegalCategory ;
     rdfs:label "Electronic Attestation of Attributes" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/EAA>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/eaa>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2581,7 +2605,7 @@ ebwv:FOB a ebwv:Incoterms ;
 ebwv:FormationOfCompanies a ebwv:EuScopeOfPower ;
     rdfs:label "formation of companies" ;
     rdfs:comment """<div>The formation of companies.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/sopeofpower>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/formationofcompanies>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2594,7 +2618,7 @@ ebwv:HeadOfHR a ebwv:CorporateRole ;
 ebwv:Jointly a ebwv:TypeOfRepresentation ;
     rdfs:label "Jointly" ;
     rdfs:comment """<div>the representative can only act together with one or more other authorised representatives. A typical rule is "two managing directors jointly."</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/Jointly>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/jointly>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2620,20 +2644,20 @@ ebwv:Permanent a ebwv:TypeOfEmployment ;
 
 ebwv:PuB-EAA a ebwv:AttestationLegalCategory ;
     rdfs:label "Public Electronic Attestation of Attributes" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/PuB-EAA>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/pub-eaa>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
 ebwv:QEAA a ebwv:AttestationLegalCategory ;
     rdfs:label "Qualified Electronic Attestation of Attributes" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/QEAA>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/qeaa>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
 ebwv:RegistrationAndClosingOfBranches a ebwv:EuScopeOfPower ;
     rdfs:label "registration and closing of branches" ;
     rdfs:comment """<div>Registration and closure of branches of the Company.</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https:/w3id.org/ebwv/terminology#/concept/registrationandclosingofbranches>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/registrationandclosingofbranches>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2654,7 +2678,7 @@ ebwv:Temporary a ebwv:TypeOfEmployment ;
 ebwv:AccountType a rdfs:Datatype ;
     rdfs:subClassOf xsd:string ;
     rdfs:label "account type" ;
-    rdfs:comment """<div>list of account types TBD</div>"""^^rdf:HTML ;
+    rdfs:comment """<div>free-text account type; a closed list of account types has not yet been defined</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
@@ -2697,7 +2721,7 @@ ebwv:CompanyId a rdfs:Datatype ;
     rdfs:subClassOf xsd:string ;
     rdfs:label "Company identifier" ;
     rdfs:comment """<div>internal check number (CompanyID) assigned by Bundesanzeiger Verlag that identifies a company in the UFDB</div>"""^^rdf:HTML ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/banznumber>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/companyid>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2876,7 +2900,7 @@ ebwv:PeppolId a rdfs:Datatype ;
 ebwv:PublicSectorBodyId a rdfs:Datatype ;
     rdfs:subClassOf xsd:string ;
     rdfs:label "unique identifier of public body" ;
-    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorBodyId>, <https://w3id.org/ebwv#> ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorbodyid>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 

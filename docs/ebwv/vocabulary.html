@@ -167,7 +167,7 @@
         <dl>
             <dt>Published:</dt>
             <dd>
-                <time property="dc:date" id="time">2026-12-03</time>
+                <time property="dc:date" id="time">2026-12-15</time>
             </dd>
             <dt>Version Info:</dt>
             <dd>0.1</dd>
@@ -309,6 +309,7 @@
                         <li><a href="#EXW"><code>EXW<code></code></code></a></li>
                         <li><a href="#EconomicOperator"><code>EconomicOperator<code></code></code></a></li>
                         <li><a href="#ElectronicAttestationOfAttributes"><code>ElectronicAttestationOfAttributes<code></code></code></a></li>
+                        <li><a href="#Employment"><code>Employment<code></code></code></a></li>
                         <li><a href="#Eori"><code>Eori<code></code></code></a></li>
                         <li><a href="#EquityHolder"><code>EquityHolder<code></code></code></a></li>
                         <li><a href="#EquityPartner"><code>EquityPartner<code></code></code></a></li>
@@ -391,7 +392,6 @@
                         <li><a href="#TransparencyRegisterExtract"><code>TransparencyRegisterExtract<code></code></code></a></li>
                         <li><a href="#TypeOfEmployment"><code>TypeOfEmployment<code></code></code></a></li>
                         <li><a href="#TypeOfRepresentation"><code>TypeOfRepresentation<code></code></code></a></li>
-                        <li><a href="#UBO"><code>UBO<code></code></code></a></li>
                         <li><a href="#VATRegistrationUnit"><code>VATRegistrationUnit<code></code></code></a></li>
                         <li><a href="#VatId"><code>VatId<code></code></code></a></li>
                         <li><a href="#Vessel"><code>Vessel<code></code></code></a></li>
@@ -454,6 +454,8 @@
                         <li><a href="#duration"><code>duration<code></code></code></a></li>
                         <li><a href="#employee"><code>employee<code></code></code></a></li>
                         <li><a href="#employer"><code>employer<code></code></code></a></li>
+                        <li><a href="#employmentCountry"><code>employmentCountry<code></code></code></a></li>
+                        <li><a href="#employmentType"><code>employmentType<code></code></code></a></li>
                         <li><a href="#endDate"><code>endDate<code></code></code></a></li>
                         <li><a href="#entryDate"><code>entryDate<code></code></code></a></li>
                         <li><a href="#equityHolder"><code>equityHolder<code></code></code></a></li>
@@ -482,6 +484,7 @@
                         <li><a href="#hasAddress"><code>hasAddress<code></code></code></a></li>
                         <li><a href="#hasDiscrepancyNote"><code>hasDiscrepancyNote<code></code></code></a></li>
                         <li><a href="#hasEmail"><code>hasEmail<code></code></code></a></li>
+                        <li><a href="#hasEmployee"><code>hasEmployee<code></code></code></a></li>
                         <li><a href="#hasFax"><code>hasFax<code></code></code></a></li>
                         <li><a href="#hasSite"><code>hasSite<code></code></code></a></li>
                         <li><a href="#hasTelephone"><code>hasTelephone<code></code></code></a></li>
@@ -752,7 +755,7 @@
                 <h4><code>BeneficialOwner</code></h4>
                 <p><em>beneficial owner</em></p>
                 <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/beneficialowner">formal definition of the term</a>.</p>
-                <div>a beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control</div>
+                <div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company). It is specified here as beneficial owner of the focus legal entity, with their direct and total capital and voting shares, high-risk indicator and, where applicable, the reason for other control.</div>
                 <dl class="terms">
                     <dt>Range of:</dt>
                     <dd><a href="#capitalBeneficialOwner"><code>capitalBeneficialOwner</code></a>, <a href="#fictitiousBeneficialOwner"><code>fictitiousBeneficialOwner</code></a>, <a href="#otherControlBeneficialOwner"><code>otherControlBeneficialOwner</code></a>, <a href="#votingRightsBeneficialOwner"><code>votingRightsBeneficialOwner</code></a></dd>
@@ -1141,9 +1144,25 @@
                     <dt>Includes the range of:</dt>
                     <dd><a href="#79a6029425e48d25277bb0f069aa517894431c11815f186f1522399373c7ea3e"><code>issuer</code></a>, <a href="#owner"><code>owner</code></a>, <a href="#placeOfWork"><code>placeOfWork</code></a>, <a href="#provider"><code>provider</code></a></dd>
                     <dt>Domain of:</dt>
-                    <dd><a href="#administrativeRepresentative"><code>administrativeRepresentative</code></a>, <a href="#constructionSector"><code>constructionSector</code></a>, <a href="#employee"><code>employee</code></a>, <a href="#socialRepresentative"><code>socialRepresentative</code></a>, <a href="#temporaryWorkAgency"><code>temporaryWorkAgency</code></a></dd>
+                    <dd><a href="#administrativeRepresentative"><code>administrativeRepresentative</code></a>, <a href="#constructionSector"><code>constructionSector</code></a>, <a href="#socialRepresentative"><code>socialRepresentative</code></a>, <a href="#temporaryWorkAgency"><code>temporaryWorkAgency</code></a></dd>
                     <dt>In the domain of:</dt>
-                    <dd><a href="#contactPoint"><code>contactPoint</code></a>, <a href="#hasSite"><code>hasSite</code></a>, <a href="#identifier"><code>identifier</code></a>, <a href="#jurisdiction"><code>jurisdiction</code></a>, <a href="#legalIdentifier"><code>legalIdentifier</code></a>, <a href="#legalName"><code>legalName</code></a>, <a href="#registeredAddress"><code>registeredAddress</code></a></dd>
+                    <dd><a href="#contactPoint"><code>contactPoint</code></a>, <a href="#employee"><code>employee</code></a>, <a href="#hasSite"><code>hasSite</code></a>, <a href="#identifier"><code>identifier</code></a>, <a href="#jurisdiction"><code>jurisdiction</code></a>, <a href="#legalIdentifier"><code>legalIdentifier</code></a>, <a href="#legalName"><code>legalName</code></a>, <a href="#registeredAddress"><code>registeredAddress</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
+                </dl>
+            </section>
+            <section id="Employment">
+                <h4><code>Employment</code></h4>
+                <p><em>Employment</em></p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/employment">formal definition of the term</a>.</p>
+                <div>comment on employment</div>
+                <dl class="terms">
+                    <dt>Domain of:</dt>
+                    <dd><a href="#employmentCountry"><code>employmentCountry</code></a>, <a href="#employmentType"><code>employmentType</code></a>, <a href="#hasEmployee"><code>hasEmployee</code></a></dd>
+                    <dt>In the domain of:</dt>
+                    <dd><a href="#employee"><code>employee</code></a>, <a href="#startDate"><code>startDate</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -2165,7 +2184,7 @@
                 </dl>
                 <dl class="terms">
                     <dt>Range of:</dt>
-                    <dd><a href="#administrativeRepresentative"><code>administrativeRepresentative</code></a>, <a href="#employee"><code>employee</code></a>, <a href="#mandatee"><code>mandatee</code></a>, <a href="#person"><code>person</code></a>, <a href="#postedWorker"><code>postedWorker</code></a>, <a href="#principal"><code>principal</code></a>, <a href="#socialRepresentative"><code>socialRepresentative</code></a></dd>
+                    <dd><a href="#administrativeRepresentative"><code>administrativeRepresentative</code></a>, <a href="#employee"><code>employee</code></a>, <a href="#hasEmployee"><code>hasEmployee</code></a>, <a href="#mandatee"><code>mandatee</code></a>, <a href="#person"><code>person</code></a>, <a href="#postedWorker"><code>postedWorker</code></a>, <a href="#principal"><code>principal</code></a>, <a href="#socialRepresentative"><code>socialRepresentative</code></a></dd>
                     <dt>Includes the range of:</dt>
                     <dd><a href="#owner"><code>owner</code></a></dd>
                     <dt>Domain of:</dt>
@@ -2386,10 +2405,8 @@
                 <dl class="terms">
                     <dt>Range of:</dt>
                     <dd><a href="#duration"><code>duration</code></a>, <a href="#reportingPeriod"><code>reportingPeriod</code></a></dd>
-                    <dt>Domain of:</dt>
-                    <dd><a href="#startDate"><code>startDate</code></a></dd>
                     <dt>In the domain of:</dt>
-                    <dd><a href="#endDate"><code>endDate</code></a></dd>
+                    <dd><a href="#endDate"><code>endDate</code></a>, <a href="#startDate"><code>startDate</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -3291,7 +3308,7 @@
                     <dt>Range of:</dt>
                     <dd><a href="#share"><code>share</code></a></dd>
                     <dt>Domain of:</dt>
-                    <dd><a href="#absoluteShare"><code>absoluteShare</code></a>, <a href="#isDirectParticipation"><code>isDirectParticipation</code></a></dd>
+                    <dd><a href="#absoluteShare"><code>absoluteShare</code></a>, <a href="#isDirectParticipation"><code>isDirectParticipation</code></a>, <a href="#ownershipPercentage"><code>ownershipPercentage</code></a></dd>
                     <dt>In the domain of:</dt>
                     <dd><a href="#relativeShare"><code>relativeShare</code></a>, <a href="#relativeVotingRights"><code>relativeVotingRights</code></a></dd>
                 </dl>
@@ -3303,6 +3320,7 @@
             <section id="Shareholder">
                 <h4><code>Shareholder</code></h4>
                 <p><em>shareholder</em></p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/shareholder">formal definition of the term</a>.</p>
                 <div>The common attributes of a shareholder of a legal entity — the legal entity that's hold the share, the stake and the aggregated share in the focus entity. An equity holder who owns fractional shares of stock in a corporation (such as common or preferred stock). Shareholders have a claim on company value, and their financial liability is typically limited to the amount they invested in the stock.</div>
                 <dl class="terms">
                     <dt>Subclass of:</dt>
@@ -3507,16 +3525,6 @@
                     <dt>Individuals:</dt>
                     <dd><a href="#Alone"><code>Alone</code></a>, <a href="#Jointly"><code>Jointly</code></a></dd>
                 </dl>
-                <dl class="terms">
-                    <dt>Relevant <code>@context</code>:</dt>
-                    <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
-                </dl>
-            </section>
-            <section id="UBO">
-                <h4><code>UBO</code></h4>
-                <p><em>Ultimate Beneficiary Owner</em></p>
-                <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/UBO">formal definition of the term</a>.</p>
-                <div>An Ultimate Beneficial Owner (UBO) is the natural person (real human) who ultimately owns, controls, or profits from a legal person (company).</div>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
                     <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
@@ -3753,7 +3761,7 @@
             <section id="adminUnitL1">
                 <h4><code>adminUnitL1</code></h4>
                 <p><em>administrative unit level 1</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL1">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl1">formal definition of the term</a>.</p>
                 <div>the name of the uppermost level of the address, almost always a country</div>
                 <dl class="terms">
                     <dt>Domain:</dt>
@@ -3769,7 +3777,7 @@
             <section id="adminUnitL2">
                 <h4><code>adminUnitL2</code></h4>
                 <p><em>administrative unit level 2</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/adminUnitL2">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/adminunitl2">formal definition of the term</a>.</p>
                 <div>The name of a secondary level/region of the address, usually a county, state or other such area that typically encompasses several localities.</div>
                 <dl class="terms">
                     <dt>Domain:</dt>
@@ -3805,7 +3813,7 @@
                     <dt>Domain:</dt>
                     <dd><a href="#MonetaryAmount"><code>MonetaryAmount</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><code>xsd:float</code></dd>
+                    <dd><code>xsd:decimal</code></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -3962,7 +3970,7 @@
             <section id="businessEntity">
                 <h4><code>businessEntity</code></h4>
                 <p><em>business entity</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/businessEntity">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/businessentity">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#DUNS"><code>DUNS</code></a></dd>
@@ -4142,7 +4150,7 @@
                     <dt>Domain:</dt>
                     <dd><a href="#SocialSecurityContribution"><code>SocialSecurityContribution</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a> ⊓&nbsp;<a href="http://www.w3.org/2004/02/skos/core#Concept"><code>skos:Concept</code></a></dd>
+                    <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a> ⊔&nbsp;<a href="http://www.w3.org/2004/02/skos/core#Concept"><code>skos:Concept</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -4198,7 +4206,7 @@
             </section>
             <section id="correspondenceAddress">
                 <h4><code>correspondenceAddress</code></h4>
-                <p><em>correspondence Address</em></p>
+                <p><em>correspondence address</em></p>
                 <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/correspondenceaddress">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
@@ -4347,7 +4355,7 @@
                     <dt>Domain:</dt>
                     <dd><a href="#PaymentTerms"><code>PaymentTerms</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><a href="#Location"><code>Location</code></a> ⊓&nbsp;<a href="#Address"><code>Address</code></a></dd>
+                    <dd><a href="#Location"><code>Location</code></a> ⊔&nbsp;<a href="#Address"><code>Address</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -4476,7 +4484,7 @@
                 <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/employee">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
-                    <dd><a href="#EconomicOperator"><code>EconomicOperator</code></a></dd>
+                    <dd><a href="#EconomicOperator"><code>EconomicOperator</code></a> ⊔&nbsp;<a href="#Employment"><code>Employment</code></a></dd>
                     <dt>Range:</dt>
                     <dd><a href="#NaturalPerson"><code>NaturalPerson</code></a></dd>
                 </dl>
@@ -4501,10 +4509,40 @@
                     <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
                 </dl>
             </section>
+            <section id="employmentCountry">
+                <h4><code>employmentCountry</code></h4>
+                <p><em>employment country</em></p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/employee">formal definition of the term</a>.</p>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#Employment"><code>Employment</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><a href="#CountryCode"><code>CountryCode</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
+                </dl>
+            </section>
+            <section id="employmentType">
+                <h4><code>employmentType</code></h4>
+                <p><em>employment type</em></p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype">formal definition of the term</a>.</p>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#Employment"><code>Employment</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
+                </dl>
+            </section>
             <section id="endDate">
                 <h4><code>endDate</code></h4>
                 <p><em>end date of period of time</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/endDate">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/enddate">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#PeriodOfTime"><code>PeriodOfTime</code></a> ⊔&nbsp;<a href="#Company"><code>Company</code></a></dd>
@@ -4937,6 +4975,21 @@
                     <dd><a href="#ContactPoint"><code>ContactPoint</code></a></dd>
                     <dt>Range:</dt>
                     <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></dd>
+                </dl>
+                <dl class="terms">
+                    <dt>Relevant <code>@context</code>:</dt>
+                    <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
+                </dl>
+            </section>
+            <section id="hasEmployee">
+                <h4><code>hasEmployee</code></h4>
+                <p><em>has employee</em></p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/hasemployee">formal definition of the term</a>.</p>
+                <dl class="terms">
+                    <dt>Domain:</dt>
+                    <dd><a href="#Employment"><code>Employment</code></a></dd>
+                    <dt>Range:</dt>
+                    <dd><a href="#NaturalPerson"><code>NaturalPerson</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -5409,7 +5462,7 @@
                     <dt>Domain:</dt>
                     <dd><a href="#LegalEntityIdentifier"><code>LegalEntityIdentifier</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><a href="#LegalPerson"><code>LegalPerson</code></a> ⊓&nbsp;<a href="#PublicSectorBody"><code>PublicSectorBody</code></a></dd>
+                    <dd><a href="#LegalPerson"><code>LegalPerson</code></a> ⊔&nbsp;<a href="#PublicSectorBody"><code>PublicSectorBody</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -5510,7 +5563,7 @@
             <section id="licenceKey">
                 <h4><code>licenceKey</code></h4>
                 <p><em>gs1 licence key</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/licenceKey">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/licencekey">formal definition of the term</a>.</p>
                 <div>the GS1 Company Prefix assigned to the organization</div>
                 <dl class="terms">
                     <dt>Domain:</dt>
@@ -5715,7 +5768,7 @@
             <section id="onboardedBy">
                 <h4><code>onboardedBy</code></h4>
                 <p><em>onboarded by</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/nofixedplaceofwork">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/onboardedby">formal definition of the term</a>.</p>
                 <div>Onboarding details of member.</div>
                 <dl class="terms">
                     <dt>Domain:</dt>
@@ -5827,12 +5880,12 @@
             <section id="ownershipPercentage">
                 <h4><code>ownershipPercentage</code></h4>
                 <p><em>ownership percentage</em></p>
-                <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/ownershipPercentage">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/ownershippercentage">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
-                    <dd><a href="#TBD"><code>TBD</code></a></dd>
+                    <dd><a href="#Share"><code>Share</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><code>xsd:float</code></dd>
+                    <dd><code>xsd:decimal</code></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -5889,12 +5942,12 @@
             <section id="paymentDue">
                 <h4><code>paymentDue</code></h4>
                 <p><em>due period of payment</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentDue">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/paymentdue">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
                     <dd><a href="#PaymentTerms"><code>PaymentTerms</code></a></dd>
                     <dt>Range:</dt>
-                    <dd><code>xsd:duration</code> ⊓&nbsp;<a href="http://www.w3.org/2006/time#TemporalDuration"><code>time:TemporalDuration</code></a></dd>
+                    <dd><code>xsd:duration</code> ⊔&nbsp;<a href="http://www.w3.org/2006/time#TemporalDuration"><code>time:TemporalDuration</code></a></dd>
                 </dl>
                 <dl class="terms">
                     <dt>Relevant <code>@context</code>:</dt>
@@ -6558,7 +6611,7 @@
             <section id="scopeOfPower">
                 <h4><code>scopeOfPower</code></h4>
                 <p><em>scope of power</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeOfPower">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower">formal definition of the term</a>.</p>
                 <div>The scope of the power given to a mandatee.</div>
                 <dl class="terms">
                     <dt>Domain:</dt>
@@ -6670,10 +6723,10 @@
             <section id="startDate">
                 <h4><code>startDate</code></h4>
                 <p><em>start date of period of time</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/startDate">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/startdate">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Domain:</dt>
-                    <dd><a href="#PeriodOfTime"><code>PeriodOfTime</code></a></dd>
+                    <dd><a href="#Employment"><code>Employment</code></a> ⊔&nbsp;<a href="#PeriodOfTime"><code>PeriodOfTime</code></a></dd>
                     <dt>Range:</dt>
                     <dd><code>xsd:date</code></dd>
                 </dl>
@@ -7057,7 +7110,7 @@
             </section>
             <section id="version">
                 <h4><code>version</code></h4>
-                <p><em>verson</em></p>
+                <p><em>version</em></p>
                 <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/version">formal definition of the term</a>.</p>
                 <div>Version of the online rulebook at the time of acceptance.</div>
                 <dl class="terms">
@@ -7111,7 +7164,7 @@
             <section id="AccountType">
                 <h4><code>AccountType</code></h4>
                 <p><em>account type</em></p>
-                <div>list of account types TBD</div>
+                <div>free-text account type; a closed list of account types has not yet been defined</div>
                 <dl class="terms">
                     <dt>Derived from:</dt>
                     <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></dd>
@@ -7203,7 +7256,7 @@
             <section id="CompanyId">
                 <h4><code>CompanyId</code></h4>
                 <p><em>Company identifier</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/banznumber">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/companyid">formal definition of the term</a>.</p>
                 <div>internal check number (CompanyID) assigned by Bundesanzeiger Verlag that identifies a company in the UFDB</div>
                 <dl class="terms">
                     <dt>Derived from:</dt>
@@ -7233,7 +7286,7 @@
                 </dl>
                 <dl class="terms">
                     <dt>Range of:</dt>
-                    <dd><a href="#adminUnitL1"><code>adminUnitL1</code></a>, <a href="#citizenship"><code>citizenship</code></a>, <a href="#registeredCompanyIdCountry"><code>registeredCompanyIdCountry</code></a>, <a href="#exchangeCountry"><code>exchangeCountry</code></a>, <a href="#flagState"><code>flagState</code></a>, <a href="#jurisdiction"><code>jurisdiction</code></a>, <a href="#residency"><code>residency</code></a>, <a href="#stateOfInsurance"><code>stateOfInsurance</code></a></dd>
+                    <dd><a href="#adminUnitL1"><code>adminUnitL1</code></a>, <a href="#citizenship"><code>citizenship</code></a>, <a href="#registeredCompanyIdCountry"><code>registeredCompanyIdCountry</code></a>, <a href="#employmentCountry"><code>employmentCountry</code></a>, <a href="#exchangeCountry"><code>exchangeCountry</code></a>, <a href="#flagState"><code>flagState</code></a>, <a href="#jurisdiction"><code>jurisdiction</code></a>, <a href="#residency"><code>residency</code></a>, <a href="#stateOfInsurance"><code>stateOfInsurance</code></a></dd>
                     <dt>Includes the range of:</dt>
                     <dd><a href="#placeOfWork"><code>placeOfWork</code></a></dd>
                 </dl>
@@ -7605,7 +7658,7 @@
             <section id="PublicSectorBodyId">
                 <h4><code>PublicSectorBodyId</code></h4>
                 <p><em>unique identifier of public body</em></p>
-                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorBodyId">formal definition of the term</a>.</p>
+                <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/publicsectorbodyid">formal definition of the term</a>.</p>
                 <dl class="terms">
                     <dt>Derived from:</dt>
                     <dd><a href="http://www.w3.org/2001/XMLSchema#string"><code>xsd:string</code></a></dd>
@@ -7742,7 +7795,7 @@
                 <section id="Alone">
                     <h4><code>Alone</code></h4>
                     <p><em>Alone</em></p>
-                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/Alone">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/alone">formal definition of the term</a>.</p>
                     <div>the representative can bind the company or principal alone, with their signature only.</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7752,7 +7805,7 @@
                 <section id="Jointly">
                     <h4><code>Jointly</code></h4>
                     <p><em>Jointly</em></p>
-                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/Jointly">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/jointly">formal definition of the term</a>.</p>
                     <div>the representative can only act together with one or more other authorised representatives. A typical rule is "two managing directors jointly."</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7882,7 +7935,7 @@
                 <section id="ConstitutionOfCompanies">
                     <h4><code>ConstitutionOfCompanies</code></h4>
                     <p><em>constitution of companies</em></p>
-                    <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/constitutionofcompanies">formal definition of the term</a>.</p>
                     <div>Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7892,7 +7945,7 @@
                 <section id="CrossBoarderConversions">
                     <h4><code>CrossBoarderConversions</code></h4>
                     <p><em>cross boarder conversions</em></p>
-                    <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/crossboarderconversions">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboarderconversions">formal definition of the term</a>.</p>
                     <div>All legal transactions regarding cross-border conversions involving the Company.</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7902,7 +7955,7 @@
                 <section id="CrossBoarderMergers">
                     <h4><code>CrossBoarderMergers</code></h4>
                     <p><em>cross boarder mergers</em></p>
-                    <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/crossboardermergers">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/crossboardermergers">formal definition of the term</a>.</p>
                     <div>All legal transactions regarding cross border mergers involving the Company.</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7912,7 +7965,7 @@
                 <section id="CrossBorderDivisions">
                     <h4><code>CrossBorderDivisions</code></h4>
                     <p><em>cross border divisions</em></p>
-                    <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/crossborderdivisions">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/crossborderdivisions">formal definition of the term</a>.</p>
                     <div>All legal transactions regarding cross border divisions involving the Company</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7922,7 +7975,7 @@
                 <section id="FormationOfCompanies">
                     <h4><code>FormationOfCompanies</code></h4>
                     <p><em>formation of companies</em></p>
-                    <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/sopeofpower">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/formationofcompanies">formal definition of the term</a>.</p>
                     <div>The formation of companies.</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7932,7 +7985,7 @@
                 <section id="RegistrationAndClosingOfBranches">
                     <h4><code>RegistrationAndClosingOfBranches</code></h4>
                     <p><em>registration and closing of branches</em></p>
-                    <p>See the <a href="https:/w3id.org/ebwv/terminology#/concept/registrationandclosingofbranches">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/registrationandclosingofbranches">formal definition of the term</a>.</p>
                     <div>Registration and closure of branches of the Company.</div>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
@@ -7997,7 +8050,7 @@
                 <section id="EAA">
                     <h4><code>EAA</code></h4>
                     <p><em>Electronic Attestation of Attributes</em></p>
-                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/EAA">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/eaa">formal definition of the term</a>.</p>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
                         <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
@@ -8006,7 +8059,7 @@
                 <section id="PuB-EAA">
                     <h4><code>PuB-EAA</code></h4>
                     <p><em>Public Electronic Attestation of Attributes</em></p>
-                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/PuB-EAA">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/pub-eaa">formal definition of the term</a>.</p>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
                         <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
@@ -8015,7 +8068,7 @@
                 <section id="QEAA">
                     <h4><code>QEAA</code></h4>
                     <p><em>Qualified Electronic Attestation of Attributes</em></p>
-                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/QEAA">formal definition of the term</a>.</p>
+                    <p>See the <a href="https://sanastot.suomi.fi/en/terminology/webuild/concept/qeaa">formal definition of the term</a>.</p>
                     <dl class="terms">
                         <dt>Relevant <code>@context</code>:</dt>
                         <dd><a href="https://w3id.org/ebwv/v0.1"><code>https://w3id.org/ebwv/v0.1</code></a></dd>
