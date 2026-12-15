@@ -43,6 +43,10 @@ class:
     label: Agent
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/agent
 
+  - id: AppliedLegislation
+    label: Applied Legislation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/appliedlegislation
+
   - id: AttestationLegalCategory
     label: Attestation Legal Category
     comment: a categorization of electronic attestations of attributes into three primary types, each associated with a distinct level of assurance and legal effect
@@ -303,13 +307,18 @@ class:
 
   - id: EconomicOperator
     label: Economic Operator
-    comment: any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-employed persons or a group of such persons, acting in a commercial or professional capacity
+    comment: any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-ed persons or a group of such persons, acting in a commercial or professional capacity
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/economicoperator
 
   - id: Employment
-    label: Employment
+    label: Employement
     comment: comment on employment
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employment
+
+  - id: EmploymentType
+    label: Employment Type
+    comment: the form of the employee role in an employment relationship
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employmenttype
 
   - id: ElectronicAttestationOfAttributes
     label: Electronic Attestation Of Attributes
@@ -2055,6 +2064,12 @@ individual:   # code lists
     comment: the representative can bind the company or principal alone, with their signature only.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/Alone
 
+  - id: CabinCrew
+    label: Cabin Crew
+    type: StatusConfirmation
+    comment: Flight or cabin crew member
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/cabincrew
+
   - id: CEO
     label: Chief Executive Officer
     type: CorporateRole
@@ -2070,11 +2085,29 @@ individual:   # code lists
     type: Incoterms
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/cip
 
+  - id: CivilServant
+    label: Civil Servant
+    type: StatusConfirmation
+    comment: Civil servant
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/civilservant
+
+  - id: CivilServantAndEmployed
+    label: Civil Servant and Employed
+    type: StatusConfirmation
+    comment: Working as a civil servant in one State and as an employed/self-employed person in one or more other States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/civilservantandemployed
+
   - id: ConstitutionOfCompanies
     label: constitution of companies
     type: EuScopeOfPower
     comment: Changes to the instrument of constitution of companies and the statutes if contained in a separate instrument.
     defined_by: https:/w3id.org/ebwv/terminology#/concept/constitutionofcompanies
+
+  - id: ContractStaff
+    label: Contract Staff
+    type: StatusConfirmation
+    comment: Contract staff
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/contractstaff
 
   - id: CPT
     label: Carriage Paid To
@@ -2134,6 +2167,29 @@ individual:   # code lists
     type: AttestationLegalCategory
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/EAA
 
+  - id: Employee
+    label: Employee
+    type: EmploymentType
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
+
+  - id: EmployedAndSelfEmployed
+    label: Employed and Self-employed
+    type: StatusConfirmation
+    comment: Working as an employed person and as a self-employed person in different States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employedandselfemployed
+
+  - id: EmployedManyStates
+    label: Employed Many States
+    type: StatusConfirmation
+    comment: Employed, working in two or more States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedemployed
+
+  - id: EmployedSelfEmployedLegislation
+    label: Employed Self-employed Legislation
+    type: StatusConfirmation
+    comment: Working as an employed / self-employed person in the State which legislation applies
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employedselfemployedlegislation
+
   - id: EXW
     label: Ex Works
     type: Incoterms
@@ -2171,6 +2227,12 @@ individual:   # code lists
     comment: the representative can only act together with one or more other authorised representatives. A typical rule is "two managing directors jointly."
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/Jointly
 
+  - id: Mariner
+    label: Mariner
+    type: StatusConfirmation
+    comment: Mariner
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/mariner
+
   - id: OnboardingServiceProvider
     label: Onboarding Service Provider
     type: DataSpaceRole
@@ -2187,6 +2249,17 @@ individual:   # code lists
     label: Permanent
     type: TypeOfEmployment
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/permanent
+
+  - id: PostedEmployed
+    label: Posted Employed
+    type: StatusConfirmation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedemployed
+
+  - id: PostedSelfEmployed
+    label: Posted Self-Employed
+    type: StatusConfirmation
+    comment: Posted self-employed person
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/postedselfemployed
 
   - id: PuB-EAA
     label: Public Electronic Attestation of Attributes
@@ -2209,6 +2282,17 @@ individual:   # code lists
     type: DeliveryType
     comment: delivery type indicating that the KYC investigation was completed and the researched product is delivered
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/researchedproduct
+
+  - id: Self-employed
+    label: Self-employed
+    type: EmploymentType
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/selfemployed
+
+  - id: SelfEmployedManyStates
+    label: Self-employed Many States
+    type: StatusConfirmation
+    comment: Self-employed, working in two or more States
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/selfemployedmanystates
 
   - id: Temporary
     label: Temporary
@@ -2340,6 +2424,12 @@ property:
     range: xsd:string
     comment: the transaction number assigned by the transparency register for the extract
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/applicationnumber
+
+  - id: appliedLegislation
+    label: applied legislation
+    domain: A1Certificate
+    range: AppliedLegislation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/appliedlegislation
 
   - id: arrivalDate
     label: arrival date
@@ -2644,7 +2734,9 @@ property:
 
   - id: duration
     label: duration
-    domain: WorkAssignment
+    domain: 
+      - AppliedLegislation
+      - WorkAssignment
     range: PeriodOfTime
     comment: a temporal length representing how long an activity, status, validity period, assignment, mandate, process, event, or other time-bound condition lasts
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/duration
@@ -2674,7 +2766,15 @@ property:
     range: CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/employee
 
-- id: employmentType
+  - id: employmentType
+    label: employment type
+    domain: A1Certificate
+    range: EmploymentType
+    one_of: [Employee, Self-employed]
+    comment: the form of the employee role in an employment relationship
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/typeofemployment
+
+  - id: employmentType
     label: employment type
     domain:
       - Employment
@@ -2806,7 +2906,7 @@ property:
 
   - id: fullPeriodCovered
     label: full period covered
-    domain: A1Certificate
+    domain: AppliedLegislation
     range: xsd:boolean
     comment: indicates that the PD A1 certificate applies for the entire duration of the cross-border work activity or posting for which the certificate is issued
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/fullperiodcovered
@@ -3055,10 +3155,10 @@ property:
   - id: jurisdiction
     label: jurisdiction
     domain:
+      - AppliedLegislation
       - EconomicOperator
-      - A1Certificate
-      - WorkAssignment
       - PublicSectorBody
+      - WorkAssignment
     range:
       - CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/jurisdiction
@@ -3519,9 +3619,9 @@ property:
 
   - id: provisionalDetermination
     label: provisional determination
-    domain: A1Certificate
+    domain: AppliedLegislation
     range: xsd:boolean
-    comment: A determination that has legal or administrative effect on a provisional basis and remains subject to confirmation, amendment, or withdrawal under the applicable procedure.
+    comment: a determination that has legal or administrative effect on a provisional basis and remains subject to confirmation, amendment, or withdrawal under the applicable procedure
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/provisionaldetermination
 
   - id: qualificationNote
@@ -3798,9 +3898,10 @@ property:
   - id: statusConfirmation
     label: status confirmation
     domain: A1Certificate
-    range: xsd:boolean
+    range: StatusConfirmation
+    one_of:  [PostedEmployed, EmployedManyStates, PostedSelfEmployed, SelfEmployedManyStates, CivilServant, ContractStaff, Mariner, EmployedAndSelfEmployed, CivilServantAndEmployed, CabinCrew, EmployedSelfEmployedLegislation ]
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/statusconfirmation
-
+  
   - id: stockExchangeListing
     label: stock exchange listing
     domain: KycLegalEntity
@@ -3872,7 +3973,7 @@ property:
 
   - id: transitionalRules
     label: transitional rules
-    domain: A1Certificate
+    domain: AppliedLegislation
     range: xsd:boolean
     comment: a temporary legal or administrative rule set that applies to a case because the relevant situation falls within a transition from one regime, framework, or procedure to another
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/transitionalrules
@@ -3899,9 +4000,7 @@ property:
 
   - id: typeOfEmployment
     label: type of employment
-    domain:
-      - A1Certificate
-      - PostedWorkerNotification
+    domain: PostedWorkerNotification
     range: TypeOfEmployment
     one_of: [Permanent, Temporary]
     comment: the category or form of an employment relationship, indicating how a worker is employed or engaged by an employer
