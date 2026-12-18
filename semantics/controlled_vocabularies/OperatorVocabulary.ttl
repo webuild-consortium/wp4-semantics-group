@@ -1,0 +1,160 @@
+@prefix op:   <https://example.org/vocab/operator/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# ============================================================
+# Ontology
+# ============================================================
+
+op:
+    a owl:Ontology ;
+    rdfs:label "Operator Vocabulary"@en-GB ;
+    dct:description
+        "An ontology defining a controlled vocabulary of operators used to express, evaluate and combine conditions and logical expressions."@en-GB .
+
+# ============================================================
+# Concept Scheme
+# ============================================================
+
+op:OperatorScheme
+    a skos:ConceptScheme, owl:NamedIndividual ;
+    skos:prefLabel "Operator Vocabulary"@en-GB ;
+    dct:description
+        "A controlled vocabulary of operators used to express, evaluate and combine conditions and logical expressions."@en-GB .
+
+# ============================================================
+# Top Concept: Logical Operator
+# ============================================================
+
+op:LogicalOperator
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Logical operator"@en-GB ;
+    skos:definition
+        "An operator that combines or negates logical expressions according to Boolean logic."@en-GB ;
+    skos:topConceptOf op:OperatorScheme .
+
+op:AND
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "AND"@en-GB ;
+    skos:definition
+        "A logical operator that evaluates to true if and only if all its operands evaluate to true."@en-GB ;
+    skos:broader op:LogicalOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:OR
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "OR"@en-GB ;
+    skos:definition
+        "A logical operator that evaluates to true if at least one of its operands evaluates to true."@en-GB ;
+    skos:broader op:LogicalOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:NOT
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "NOT"@en-GB ;
+    skos:definition
+        "A logical operator that negates the truth value of its operand."@en-GB ;
+    skos:broader op:LogicalOperator ;
+    skos:inScheme op:OperatorScheme .
+
+# ============================================================
+# Top Concept: Comparison Operator
+# ============================================================
+
+op:ComparisonOperator
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Comparison operator"@en-GB ;
+    skos:definition
+        "An operator that compares two values according to a specified relation and produces a Boolean result."@en-GB ;
+    skos:topConceptOf op:OperatorScheme .
+
+op:EqualTo
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Equal to"@en-GB ;
+    skos:notation "=" ;
+    skos:definition
+        "A comparison operator that evaluates to true if the compared values are equal."@en-GB ;
+    skos:broader op:ComparisonOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:NotEqualTo
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Not equal to"@en-GB ;
+    skos:notation "!=" ;
+    skos:definition
+        "A comparison operator that evaluates to true if the compared values are not equal."@en-GB ;
+    skos:broader op:ComparisonOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:GreaterThan
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Greater than"@en-GB ;
+    skos:notation ">" ;
+    skos:definition
+        "A comparison operator that evaluates to true if the first value is greater than the second value."@en-GB ;
+    skos:broader op:ComparisonOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:GreaterThanOrEqualTo
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Greater than or equal to"@en-GB ;
+    skos:notation ">=" ;
+    skos:definition
+        "A comparison operator that evaluates to true if the first value is greater than or equal to the second value."@en-GB ;
+    skos:broader op:ComparisonOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:LessThan
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Less than"@en-GB ;
+    skos:notation "<" ;
+    skos:definition
+        "A comparison operator that evaluates to true if the first value is less than the second value."@en-GB ;
+    skos:broader op:ComparisonOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:LessThanOrEqualTo
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Less than or equal to"@en-GB ;
+    skos:notation "<=" ;
+    skos:definition
+        "A comparison operator that evaluates to true if the first value is less than or equal to the second value."@en-GB ;
+    skos:broader op:ComparisonOperator ;
+    skos:inScheme op:OperatorScheme .
+
+# ============================================================
+# Top Concept: Membership Operator
+# ============================================================
+
+op:MembershipOperator
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Membership operator"@en-GB ;
+    skos:definition
+        "An operator that evaluates whether a value belongs to, or is contained within, a specified collection or structure."@en-GB ;
+    skos:topConceptOf op:OperatorScheme .
+
+op:In
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "In"@en-GB ;
+    skos:definition
+        "A membership operator that evaluates to true if a specified value is a member of a given collection."@en-GB ;
+    skos:broader op:MembershipOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:NotIn
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Not in"@en-GB ;
+    skos:definition
+        "A membership operator that evaluates to true if a specified value is not a member of a given collection."@en-GB ;
+    skos:broader op:MembershipOperator ;
+    skos:inScheme op:OperatorScheme .
+
+op:Contains
+    a skos:Concept, owl:NamedIndividual ;
+    skos:prefLabel "Contains"@en-GB ;
+    skos:definition
+        "A membership operator that evaluates to true if a specified collection contains a given value as a member."@en-GB ;
+    skos:broader op:MembershipOperator ;
+    skos:inScheme op:OperatorScheme .
