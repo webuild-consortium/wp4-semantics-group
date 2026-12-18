@@ -16,7 +16,7 @@ ebwv: a owl:Ontology ;
     dc:title """European Business Wallet Vocabulary v0.1"""@en ;
     dc:description """Vocabulary used by the Verifiable Credentials of the European Business Wallet Framework"""^^rdf:HTML ;
     rdfs:seeAlso <https://webuild-consortium.github.io/wp4-semantics-group/ebwv> ;
-    dc:date "2026-12-15"^^xsd:date ;
+    dc:date "2026-12-18"^^xsd:date ;
 .
 
 # Property definitions
@@ -2082,6 +2082,14 @@ ebwv:DUNS a rdfs:Class ;
     vs:term_status "stable" ;
 .
 
+ebwv:EBWOID a rdfs:Class ;
+    rdfs:subClassOf ebwv:ElectronicAttestationOfAttributes ;
+    rdfs:label "European Business Wallet Owner Identity credential" ;
+    rdfs:comment """<div>the credential attesting the identity of the owner of a European Business Wallet. Its credential subject is a EuropeanBusinessWalletOwner.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/ebwoid>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
 ebwv:EconomicOperator a rdfs:Class ;
     rdfs:label "Economic Operator" ;
     rdfs:comment """<div>any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-employed persons or a group of such persons, acting in a commercial or professional capacity</div>"""^^rdf:HTML ;
@@ -2115,6 +2123,14 @@ ebwv:EquityPartner a rdfs:Class ;
     rdfs:label "equity partner" ;
     rdfs:comment """<div>An owner in a professional services firm (such as a law, accounting, or consulting firm) structured as a partnership or LLP. Rather than earning a fixed salary, equity partners contribute firm capital, share directly in the company's annual profits and losses, and hold voting and management rights.</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/equitypartner>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
+ebwv:EUCC a rdfs:Class ;
+    rdfs:subClassOf ebwv:ElectronicAttestationOfAttributes ;
+    rdfs:label "EU Company Certificate credential" ;
+    rdfs:comment """<div>the credential carrying the EU Company Certificate as defined in Article 16b of Directive (EU) 2025/25. Its credential subject is a Company.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/eucc>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2173,6 +2189,14 @@ ebwv:KycCheck a rdfs:Class ;
     vs:term_status "stable" ;
 .
 
+ebwv:KycCredential a rdfs:Class ;
+    rdfs:subClassOf ebwv:ElectronicAttestationOfAttributes ;
+    rdfs:label "KYC credential" ;
+    rdfs:comment """<div>the credential carrying the result of a Know-Your-Customer investigation. Its credential subject is a KycCheck.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/kyccredential>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
 ebwv:KycLegalEntity a rdfs:Class ;
     rdfs:label "KYC legal entity" ;
     rdfs:comment """<div>the collection of KYC-specific attributes of a legal entity, such as liquidation and insolvency status, foundation or trust indicators, register identification and capital-market orientation. Company is a subclass of KycLegalEntity and therefore inherits these attributes alongside the core attributes it inherits from EconomicOperator.</div>"""^^rdf:HTML ;
@@ -2206,6 +2230,14 @@ ebwv:LegalRepresentative a rdfs:Class ;
     rdfs:label "Legal representative" ;
     rdfs:comment """<div>a natural person or economic operator that has authority, under law, the company's statutes, a register entry or another recognised legal basis, to represent a company in dealings with third parties, authorities or courts</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/legalrepresentative>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
+ebwv:LeiCredential a rdfs:Class ;
+    rdfs:subClassOf ebwv:ElectronicAttestationOfAttributes ;
+    rdfs:label "LEI credential" ;
+    rdfs:comment """<div>the credential attesting the Legal Entity Identifier of an organisation. Its credential subject is a LegalEntityIdentifier.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/leicredential>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2254,6 +2286,14 @@ ebwv:NaturalPerson a rdfs:Class ;
     rdfs:label "Natural Person" ;
     rdfs:comment """<div>A natural person is a human being with legal capacity, holding rights and obligations simply by being a person. The contrast is a legal person. It always acts through natural persons, such as managing directors, "Prokuristen", or authorised agents. Legal person credentials link the two - see <a href="#LegalRepresentative">LegalRepresentative</a></div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/naturalperson>, <https://w3id.org/ebwv#> ;
+    vs:term_status "stable" ;
+.
+
+ebwv:NaturalPersonCredential a rdfs:Class ;
+    rdfs:subClassOf ebwv:ElectronicAttestationOfAttributes ;
+    rdfs:label "natural person credential" ;
+    rdfs:comment """<div>the credential attesting the identity attributes of a natural person. Its credential subject is a NaturalPerson.</div>"""^^rdf:HTML ;
+    rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/naturalpersoncredential>, <https://w3id.org/ebwv#> ;
     vs:term_status "stable" ;
 .
 
@@ -2765,7 +2805,7 @@ ebwv:Eori a rdfs:Datatype ;
 ebwv:Euid a rdfs:Datatype ;
     rdfs:subClassOf xsd:string ;
     owl:onDatatype xsd:string ;
-    owl:withRestrictions ([xsd:pattern "[A-Z]{2}[A-Z0-9]+\.[A-Z0-9]+"]) ;
+    owl:withRestrictions ([xsd:pattern "[A-Z]{2}[A-Z0-9]+\\.[A-Z0-9]+"]) ;
     rdfs:label "EUID" ;
     rdfs:comment """<div>The European Unique Identifier (EUID) for companies based on a standardized format defined by the Business Registers Interconnection System (BRIS) and ISO 6523. It consists of three parts&colon;<li>Country Code&colon; An ISO 3166-1 alpha-2 code indicating the member state (e.g., DE for Germany, or EL for Greece).</li><li>Register Code / Court Identifier&colon; A code identifying the specific national or regional trade/commercial register or court (e.g., R3306 or K1101 in Germany).</li><li>Company Register Identifier&colon; The unique national registration number assigned to the company by that register (e.g., HRB12345 or HRB123456).</li> Part 2 and 3 are separated by a dot&colon; DEK1101.HRB12345 - Germany | local court cologne | HRB12345</div>"""^^rdf:HTML ;
     rdfs:isDefinedBy <https://sanastot.suomi.fi/en/terminology/webuild/concept/euid>, <https://w3id.org/ebwv#> ;

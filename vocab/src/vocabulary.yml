@@ -301,6 +301,12 @@ class:
             "issuer": "did:key:$publicKeyOfIssuer$"
           }
 
+  - id: EBWOID
+    label: European Business Wallet Owner Identity credential
+    upper_value: ElectronicAttestationOfAttributes
+    comment: the credential attesting the identity of the owner of a European Business Wallet. Its credential subject is a EuropeanBusinessWalletOwner.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/ebwoid
+
   - id: EconomicOperator
     label: Economic Operator
     comment: any natural or legal person, including but not limited to companies, partnerships, foundations, associations as well as sole-traders and self-employed persons or a group of such persons, acting in a commercial or professional capacity
@@ -327,6 +333,12 @@ class:
     comment: An owner in a professional services firm (such as a law, accounting, or consulting firm) structured as a partnership or LLP. Rather than earning a fixed salary, equity partners contribute firm capital, share directly in the company's annual profits and losses, and hold voting and management rights.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/equitypartner
 
+  - id: EUCC
+    label: EU Company Certificate credential
+    upper_value: ElectronicAttestationOfAttributes
+    comment: the credential carrying the EU Company Certificate as defined in Article 16b of Directive (EU) 2025/25. Its credential subject is a Company.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/eucc
+
   - id: EuropeanBusinessWalletOwner
     label: European Business Wallet Owner
     upper_value: cred:CredentialSubject
@@ -342,7 +354,8 @@ class:
             "@id": "urn:uuid:f0adc5fe-3558-40f8-b1e2-97713ec44dff",
             "@type": [
               "VerifiableCredential",
-              "ElectronicAttestationOfAttributes"
+              "ElectronicAttestationOfAttributes",
+              "EBWOID"
             ],
             "attestationLegalCategory": "QEAA",
             "credentialSubject": {
@@ -515,7 +528,8 @@ class:
             "@id": "urn:uuid:3f2a9b7c-5d1e-4a2b-8c3d-9e0f1a2b3c4d",
             "@type": [
               "VerifiableCredential",
-              "ElectronicAttestationOfAttributes"
+              "ElectronicAttestationOfAttributes",
+              "KycCredential"
             ],
             "attestationLegalCategory": "EAA",
             "credentialSubject": {
@@ -783,6 +797,12 @@ class:
             "issuer": "did:key:$publicKeyOfIssuer$"
           }
 
+  - id: KycCredential
+    label: KYC credential
+    upper_value: ElectronicAttestationOfAttributes
+    comment: the credential carrying the result of a Know-Your-Customer investigation. Its credential subject is a KycCheck.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/kyccredential
+
   - id: KycLegalEntity
     label: KYC legal entity
     comment: the collection of KYC-specific attributes of a legal entity, such as liquidation and insolvency status, foundation or trust indicators, register identification and capital-market orientation. Company is a subclass of KycLegalEntity and therefore inherits these attributes alongside the core attributes it inherits from EconomicOperator.
@@ -797,6 +817,39 @@ class:
     label: Legal entity identifier
     upper_value: cred:CredentialSubject
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/legalentityidentifier
+    example:
+      - label: Credential with credential subject of type LegalEntityIdentifier
+        json: |
+          {
+            "@context": [
+              "https://www.w3.org/ns/credentials/v2",
+              "https://w3id.org/ebwv/v0.1"
+            ],
+            "@id": "urn:uuid:5b1f0a2e-9d47-4c86-b0f1-7a2e4c9d6b13",
+            "@type": [
+              "VerifiableCredential",
+              "ElectronicAttestationOfAttributes",
+              "LeiCredential"
+            ],
+            "attestationLegalCategory": "QEAA",
+            "credentialSubject": {
+              "@id": "did:key:$publicKeyOfHolder$",
+              "@type": "LegalEntityIdentifier",
+              "lei": "5493001KJTIIGC8Y1R12",
+              "leiLegalEntity": "did:key:$publicKeyOfLegalPerson$",
+              "leiRegistration": {
+                "@type": "LeiRegistration",
+                "leiRegistrationStatus": "ISSUED",
+                "leiRegistrationDate": "2012-06-06",
+                "leiLastUpdate": "2025-05-21",
+                "leiNextRenewal": "2026-06-06",
+                "managingLeiIssuer": "529900T8BM49AURSDO55"
+              }
+            },
+            "validFrom": "2025-05-21T09:00:00Z",
+            "validUntil": "2026-06-06T09:00:00Z",
+            "issuer": "did:key:$publicKeyOfIssuer$"
+          }
 
   - id: LegalPerson
     label: Legal Person
@@ -839,6 +892,12 @@ class:
     comment: a natural person or economic operator that has authority, under law, the company's statutes, a register entry or another recognised legal basis, to represent a company in dealings with third parties, authorities or courts
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/legalrepresentative
 
+  - id: LeiCredential
+    label: LEI credential
+    upper_value: ElectronicAttestationOfAttributes
+    comment: the credential attesting the Legal Entity Identifier of an organisation. Its credential subject is a LegalEntityIdentifier.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/leicredential
+
   - id: LeiRegistration
     label: LEI Registration
     comment: Registration Meta Data of LEI provided and maintained by LEI issuer
@@ -859,7 +918,8 @@ class:
             "@id": "urn:uuid:d5dfeb39-edc7-40b1-a2fc-3968dbd3eac8",
             "@type": [
               "VerifiableCredential",
-              "ElectronicAttestationOfAttributes"
+              "ElectronicAttestationOfAttributes",
+              "EUCC"
             ],
             "attestationLegalCategory": "QEAA",
             "credentialSubject": {
@@ -1043,7 +1103,8 @@ class:
             "@id": "urn:uuid:06aeb5bc-e4a1-46a5-920e-d15eaba7f35c",
             "@type": [
               "VerifiableCredential",
-              "ElectronicAttestationOfAttributes"
+              "ElectronicAttestationOfAttributes",
+              "NaturalPersonCredential"
             ],
             "attestationLegalCategory": "QEAA",
             "credentialSubject": {
@@ -1057,6 +1118,12 @@ class:
             "validFrom": "2019-12-03T12:19:52Z",
             "issuer": "did:key:$publicKeyOfIssuer$"
           }
+
+  - id: NaturalPersonCredential
+    label: natural person credential
+    upper_value: ElectronicAttestationOfAttributes
+    comment: the credential attesting the identity attributes of a natural person. Its credential subject is a NaturalPerson.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/naturalpersoncredential
 
   - id: OnboardingDetails
     label: onboarding details
@@ -1082,7 +1149,8 @@ class:
             "@id": "urn:uuid:d5dfeb39-edc7-40b1-a2fc-3968dbd3eac8",
             "@type": [
               "VerifiableCredential",
-              "ElectronicAttestationOfAttributes"
+              "ElectronicAttestationOfAttributes",
+              "EUCC"
             ],
             "attestationLegalCategory": "QEAA",
             "credentialSubject": {
@@ -4040,7 +4108,7 @@ datatype:
   - id: Euid
     label: EUID
     upper_value: xsd:string
-    pattern: '[A-Z]{2}[A-Z0-9]+\.[A-Z0-9]+'
+    pattern: '[A-Z]{2}[A-Z0-9]+\\.[A-Z0-9]+'
     comment: The European Unique Identifier (EUID) for companies based on a standardized format defined by the Business Registers Interconnection System (BRIS) and ISO 6523. It consists of three parts&colon;<li>Country Code&colon; An ISO 3166-1 alpha-2 code indicating the member state (e.g., DE for Germany, or EL for Greece).</li><li>Register Code / Court Identifier&colon; A code identifying the specific national or regional trade/commercial register or court (e.g., R3306 or K1101 in Germany).</li><li>Company Register Identifier&colon; The unique national registration number assigned to the company by that register (e.g., HRB12345 or HRB123456).</li> Part 2 and 3 are separated by a dot&colon; DEK1101.HRB12345 - Germany | local court cologne | HRB12345
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/euid
 

@@ -304,6 +304,7 @@
                 "identifier": "https://w3id.org/ebwv#identifier"
             }
         },
+        "EBWOID": "https://w3id.org/ebwv#EBWOID",
         "EconomicOperator": {
             "@id": "https://w3id.org/ebwv#EconomicOperator",
             "@context": {
@@ -432,6 +433,7 @@
                 }
             }
         },
+        "EUCC": "https://w3id.org/ebwv#EUCC",
         "EuropeanBusinessWalletOwner": {
             "@id": "https://w3id.org/ebwv#EuropeanBusinessWalletOwner",
             "@context": {
@@ -566,6 +568,7 @@
                 }
             }
         },
+        "KycCredential": "https://w3id.org/ebwv#KycCredential",
         "KycLegalEntity": {
             "@id": "https://w3id.org/ebwv#KycLegalEntity",
             "@context": {
@@ -789,6 +792,7 @@
                 }
             }
         },
+        "LeiCredential": "https://w3id.org/ebwv#LeiCredential",
         "LeiRegistration": {
             "@id": "https://w3id.org/ebwv#LeiRegistration",
             "@context": {
@@ -1007,6 +1011,7 @@
                 }
             }
         },
+        "NaturalPersonCredential": "https://w3id.org/ebwv#NaturalPersonCredential",
         "OnboardingDetails": {
             "@id": "https://w3id.org/ebwv#OnboardingDetails",
             "@context": {
