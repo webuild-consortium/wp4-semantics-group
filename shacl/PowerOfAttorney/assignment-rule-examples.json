@@ -1,0 +1,77 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/ebwv/v0.1"
+  ],
+  "comment": [
+    "Joint-representation patterns expressed with ebwv:AssignmentRule (Common Generic PoA Model, section 5.2).",
+    "A rule has members: every signatory is a member, and every subRule is a member.",
+    "A member is satisfied when that signatory signs, or when the nested rule is itself satisfied.",
+    "The rule is satisfied when at least minimumSignatories of its members are satisfied.",
+    "In a credential each rule below is one entry of the top-level termsOfUse array.",
+    "modeOfExercise on the credentialSubject is the human-readable summary of the same fact."
+  ],
+  "examples": [
+    {
+      "case": "A may act alone",
+      "modeOfExercise": "Alone",
+      "termsOfUse": {
+        "@type": "AssignmentRule",
+        "minimumSignatories": 1,
+        "signatory": ["did:key:$A$"]
+      }
+    },
+    {
+      "case": "A and B must act jointly",
+      "modeOfExercise": "Jointly",
+      "termsOfUse": {
+        "@type": "AssignmentRule",
+        "minimumSignatories": 2,
+        "signatory": ["did:key:$A$", "did:key:$B$"]
+      }
+    },
+    {
+      "case": "Any two members of a board may act jointly",
+      "modeOfExercise": "MinimumNumber",
+      "termsOfUse": {
+        "@type": "AssignmentRule",
+        "minimumSignatories": 2,
+        "signatory": [
+          "did:key:$A$",
+          "did:key:$B$",
+          "did:key:$C$",
+          "did:key:$D$",
+          "did:key:$E$"
+        ]
+      }
+    },
+    {
+      "case": "A may act together with either B or C",
+      "modeOfExercise": "Jointly",
+      "termsOfUse": {
+        "@type": "AssignmentRule",
+        "minimumSignatories": 2,
+        "signatory": ["did:key:$A$"],
+        "subRule": {
+          "@type": "AssignmentRule",
+          "minimumSignatories": 1,
+          "signatory": ["did:key:$B$", "did:key:$C$"]
+        }
+      }
+    },
+    {
+      "case": "Any two of the board, one of whom must be the CEO",
+      "modeOfExercise": "MinimumNumber",
+      "termsOfUse": {
+        "@type": "AssignmentRule",
+        "minimumSignatories": 2,
+        "signatory": ["did:key:$CEO$"],
+        "subRule": {
+          "@type": "AssignmentRule",
+          "minimumSignatories": 1,
+          "signatory": ["did:key:$B$", "did:key:$C$", "did:key:$D$"]
+        }
+      }
+    }
+  ]
+}

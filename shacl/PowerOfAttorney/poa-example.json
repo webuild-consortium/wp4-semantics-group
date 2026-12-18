@@ -1,0 +1,91 @@
+{
+  "@context": ["https://www.w3.org/ns/credentials/v2", "https://w3id.org/ebwv/v0.1"],
+  "@id": "urn:uuid:3f2a9b7c-5d1e-4a2b-8c3d-9e0f1a2b3c4d",
+  "@type": ["VerifiableCredential", "ElectronicAttestationOfAttributes"],
+  "attestationLegalCategory": "QEAA",
+  "credentialSubject": {
+    "@id": "urn:uuid:f59f2815-9ddc-4276-aa93-bb9c52516606",
+    "@type": "PowerOfAttorney",
+    "representedEntity": "did:key:$companyA$",
+    "principal": "did:key:$ceo$",
+    "mandatee": "did:key:$attorneyB$",
+    "scopeOfPower": [
+      {
+        "@type": ["ScopeOfPower", "FinancialScopeOfPower"],
+        "permittedTransaction": ["SEPA credit transfer", "direct debit"],
+        "maximumAmount": { "@type": "MonetaryAmount", "amount": 25000, "currency": "EUR" },
+        "delegationRule": {
+          "@type": "DelegationRule",
+          "maximumDelegationDepth": 1,
+          "delegableScope": {
+            "@type": ["ScopeOfPower", "FinancialScopeOfPower"],
+            "permittedTransaction": "SEPA credit transfer",
+            "maximumAmount": { "@type": "MonetaryAmount", "amount": 5000, "currency": "EUR" }
+          }
+        }
+      },
+      {
+        "@type": ["ScopeOfPower", "GenericScopeOfPower"],
+        "permittedAct": "execute payments from account X",
+        "constraint": [
+          { "@type": "BankAccount", "iban": "DE02120300000000202051" },
+          { "@type": "Address", "adminUnitL1": "DE" },
+          { "@type": "PeriodOfTime", "startDate": "2026-03-01", "endDate": "2027-12-31" }
+        ]
+      }
+    ],
+    "modeOfExercise": "Jointly",
+    "delegationAllowed": true,
+    "competentAuthority": "did:key:$notary$",
+    "revocable": true,
+    "jurisdiction": "DE",
+    "underlyingAuthorityReference": "https://register.example/deed/2026-0042"
+  },
+  "termsOfUse": [
+    {
+      "@type": "LegalBasis",
+      "legalBasisType": "notarial deed",
+      "legalBasisDate": "2026-03-01",
+      "legalBasisReference": "https://register.example/deed/2026-0042",
+      "jurisdiction": "DE"
+    },
+    {
+      "@type": "FormalRequirement",
+      "requiredForm": "notarial deed",
+      "formSatisfied": true,
+      "registrationRequired": true,
+      "registrationReference": "NOT-2026-0042"
+    },
+    {
+      "@type": "AssignmentRule",
+      "minimumSignatories": 2,
+      "signatory": ["did:key:$attorneyB$", "did:key:$attorneyC$"]
+    }
+  ],
+  "evidence": [
+    {
+      "@type": "EvidenceData",
+      "evidenceSource": "Notarial register of the competent notary",
+      "url": "https://register.example/poa/12345",
+      "provenClaim": "$.credentialSubject",
+      "verificationDate": "2026-03-01"
+    },
+    {
+      "@type": "EvidenceData",
+      "evidenceSource": "Commercial register — authority of the CEO to grant the power of attorney",
+      "url": "https://handelsregister.example/HRB14000",
+      "provenClaim": "$.credentialSubject.principal",
+      "verificationDate": "2026-03-01"
+    }
+  ],
+  "credentialStatus": {
+    "id": "https://issuer.example/status/3#94567",
+    "type": "BitstringStatusListEntry",
+    "statusPurpose": "revocation",
+    "statusListIndex": "94567",
+    "statusListCredential": "https://issuer.example/status/3"
+  },
+  "validFrom": "2026-03-01T00:00:00Z",
+  "validUntil": "2027-12-31T00:00:00Z",
+  "issuer": "did:key:$issuer$"
+}

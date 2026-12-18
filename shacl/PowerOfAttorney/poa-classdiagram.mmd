@@ -1,0 +1,128 @@
+%% Common Generic Power of Attorney Model expressed with the EBWV vocabulary.
+%% Source: Common_Generic_Power_of_Attorney_ModelV2.md (in this folder).
+%% Terms defined in vocab/src/vocabulary.yml (generated into docs/ebwv/vocabulary.ttl).
+%% Mermaid note: a colon in a relation label must be written as the entity #58;.
+classDiagram
+    direction LR
+
+    class PowerOfAttorney {
+        <<cred:CredentialSubject>>
+        +delegationAllowed : xsd:boolean
+        +revocable : xsd:boolean
+        +modeOfExercise : ModeOfExercise
+        +jurisdiction : CountryCode
+        +underlyingAuthorityReference : xsd:anyURI
+    }
+    class ScopeOfPower {
+        <<abstract>>
+    }
+    class GenericScopeOfPower {
+        +permittedAct : xsd:string
+    }
+    class BankAccount {
+        <<constraint — account>>
+    }
+    class Address {
+        <<constraint — territorial>>
+    }
+    class PeriodOfTime {
+        <<constraint — time>>
+    }
+    class AssignmentRule {
+        +minimumSignatories : xsd:integer
+        satisfied when >= minimumSignatories members hold
+    }
+    class DelegationRule {
+        +maximumDelegationDepth : xsd:integer
+        +minimumSignatories : xsd:integer
+    }
+    class LegalBasis {
+        +legalBasisType : xsd:string
+        +legalBasisDate : xsd:date
+        +legalBasisReference : xsd:anyURI
+        +jurisdiction : CountryCode
+    }
+    class FormalRequirement {
+        +requiredForm : xsd:string
+        +formSatisfied : xsd:boolean
+        +registrationRequired : xsd:boolean
+        +registrationReference : xsd:string
+    }
+    class ElectronicAttestationOfAttributes {
+        <<cred:VerifiableCredential>>
+    }
+    class EvidenceData {
+        <<cred:CredentialEvidence>>
+        +evidenceSource : xsd:string
+        +provenClaim : xsd:string
+        +url : xsd:anyURI
+        +verificationDate : xsd:date
+    }
+    class CredentialStatus {
+        <<VC Data Model>>
+        statusPurpose = revocation or suspension
+    }
+    class LegalEntity
+    class MonetaryAmount
+    class PublicSectorBody
+    class EuScopeOfPower {
+        <<code list>>
+        FormationOfCompanies
+        ConstitutionOfCompanies
+        RegistrationAndClosingOfBranches
+        CrossBoarderConversions
+        CrossBoarderMergers
+        CrossBorderDivisions
+    }
+    class FinancialScopeOfPower {
+        +permittedTransaction : xsd:string
+    }
+    class ModeOfExercise {
+        <<code list>>
+        Alone
+        Jointly
+        AnyOfGroup
+        MinimumNumber
+        Unanimous
+    }
+
+    %% who is involved
+    PowerOfAttorney --> "1" LegalEntity : ebwv#58;representedEntity
+    PowerOfAttorney --> "1..*" LegalEntity : ebwv#58;principal (authoriser)
+    PowerOfAttorney --> "1..*" LegalEntity : ebwv#58;mandatee (attorney)
+
+    %% what may be done
+    PowerOfAttorney --> "0..*" ScopeOfPower : ebwv#58;scopeOfPower
+    ScopeOfPower <|-- GenericScopeOfPower : rdfs#58;subClassOf
+    ScopeOfPower <|-- EuScopeOfPower : rdfs#58;subClassOf
+    ScopeOfPower <|-- FinancialScopeOfPower : rdfs#58;subClassOf
+    %% constraint has an open range: the class of the value states the kind of limitation
+    GenericScopeOfPower --> "0..*" BankAccount : ebwv#58;constraint
+    GenericScopeOfPower --> "0..*" Address : ebwv#58;constraint
+    GenericScopeOfPower --> "0..*" PeriodOfTime : ebwv#58;constraint
+    FinancialScopeOfPower --> "0..*" MonetaryAmount : ebwv#58;maximumAmount
+
+    %% how it may be exercised — a rule's members are its signatories and its nested rules,
+    %% which is what makes "A together with either B or C" machine-interpretable
+    AssignmentRule --> "0..*" LegalEntity : ebwv#58;signatory
+    AssignmentRule --> "0..*" AssignmentRule : ebwv#58;subRule
+    %% delegation is governed per scope: one scope may be delegable, another not
+    ScopeOfPower --> "0..1" DelegationRule : ebwv#58;delegationRule
+    DelegationRule --> "0..1" ScopeOfPower : ebwv#58;delegableScope (partial)
+
+    %% legal grounding
+    PowerOfAttorney --> "1" PublicSectorBody : ebwv#58;competentAuthority
+    %% the legal basis, the formal requirements and the joint-exercise rule are terms
+    %% under which the credential may be used, not attributes of the power of attorney.
+    %% The formalising authority is the issuer, or is named in these terms.
+    ElectronicAttestationOfAttributes --> "0..*" LegalBasis : termsOfUse
+    ElectronicAttestationOfAttributes --> "0..*" FormalRequirement : termsOfUse
+    ElectronicAttestationOfAttributes --> "0..*" AssignmentRule : termsOfUse
+
+    %% status and provenance — distinct concerns, deliberately not merged
+    %% A. the attestation: revocation/suspension of the credential (VC Data Model)
+    ElectronicAttestationOfAttributes --> "0..1" CredentialStatus : credentialStatus
+    ElectronicAttestationOfAttributes --> "1" PowerOfAttorney : credentialSubject
+    %% B. where the content was verified: the authentic source is recorded per claim
+    %%    as evidence, not as a separate attribute of the power of attorney.
+    ElectronicAttestationOfAttributes --> "0..*" EvidenceData : evidence

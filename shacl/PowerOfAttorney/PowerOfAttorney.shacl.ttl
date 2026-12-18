@@ -1,0 +1,207 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix ebwv:   <https://w3id.org/ebwv#> .
+@prefix ebwvsh: <https://w3id.org/ebwv/shapes#> .
+@prefix cred:   <https://www.w3.org/2018/credentials#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+#
+# SHACL shapes for the Power of Attorney credential.
+#
+# Source model: Common_Generic_Power_of_Attorney_ModelV2.md (in this folder),
+# terms defined in vocab/src/vocabulary.yml.
+#
+# termsOfUse is defined by the Verifiable Credential Data Model, so the ebwv
+# vocabulary deliberately does not restrict its rdfs:range — a foreign property
+# must not be restamped. The admissible classes are enforced here instead, which
+# also validates rather than merely entails.
+#
+# All shapes are open (sh:closed false): additional properties are allowed.
+#
+
+####################################################################################
+# The credential: which terms of use are admissible
+####################################################################################
+
+ebwvsh:PowerOfAttorneyCredentialShape
+    a sh:NodeShape ;
+    rdfs:label "Power of attorney credential shape" ;
+    rdfs:comment "Validates the envelope of a power of attorney credential: every termsOfUse entry must be a legal basis, a formal requirement, an assignment rule or a governance rulebook." ;
+    sh:targetClass ebwv:ElectronicAttestationOfAttributes ;
+    sh:closed false ;
+
+    sh:property [
+        sh:path cred:termsOfUse ;
+        sh:name "terms of use" ;
+        sh:description "the terms under which the credential may be used; the class of the value states which kind of term it is" ;
+        sh:or (
+            [ sh:class ebwv:LegalBasis ]
+            [ sh:class ebwv:FormalRequirement ]
+            [ sh:class ebwv:AssignmentRule ]
+            [ sh:class ebwv:GovernanceRulebook ]
+        ) ;
+    ] ;
+.
+
+####################################################################################
+# The credential subject
+####################################################################################
+
+ebwvsh:PowerOfAttorneyShape
+    a sh:NodeShape ;
+    rdfs:label "Power of attorney shape" ;
+    rdfs:comment "Validates the credentialSubject of a power of attorney credential." ;
+    sh:targetClass ebwv:PowerOfAttorney ;
+    sh:closed false ;
+
+    # who is represented, who grants, who is authorised (model sections 3.1-3.3)
+    sh:property [
+        sh:path ebwv:representedEntity ;
+        sh:name "represented entity" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:principal ;
+        sh:name "principal (authoriser)" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:mandatee ;
+        sh:name "mandatee (authorised person)" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+    ] ;
+
+    # what may be done (model section 4)
+    sh:property [
+        sh:path ebwv:scopeOfPower ;
+        sh:name "scope of power" ;
+        sh:class ebwv:ScopeOfPower ;
+        sh:minCount 1 ;
+    ] ;
+
+    # which authority stands behind it (model section 8)
+    sh:property [
+        sh:path ebwv:competentAuthority ;
+        sh:name "competent authority" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+    ] ;
+
+    # how the mandatee may exercise it (model section 5.1)
+    sh:property [
+        sh:path ebwv:modeOfExercise ;
+        sh:name "mode of exercise" ;
+        sh:in ( ebwv:Alone ebwv:Jointly ebwv:AnyOfGroup ebwv:MinimumNumber ebwv:Unanimous ) ;
+        sh:maxCount 1 ;
+    ] ;
+
+    sh:property [
+        sh:path ebwv:delegationAllowed ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:revocable ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] ;
+.
+
+####################################################################################
+# Joint representation (model section 5.2)
+#
+# A rule has members: every signatory is a member, every subRule is a member.
+# A member is satisfied when that signatory signs, or when the nested rule is
+# itself satisfied. The rule is satisfied when at least minimumSignatories of its
+# members are satisfied. The shape is recursive, mirroring subRule.
+####################################################################################
+
+ebwvsh:AssignmentRuleShape
+    a sh:NodeShape ;
+    rdfs:label "Assignment rule shape" ;
+    sh:targetClass ebwv:AssignmentRule ;
+    sh:closed false ;
+
+    sh:property [
+        sh:path ebwv:minimumSignatories ;
+        sh:name "minimum signatories" ;
+        sh:description "the minimum number of members that must be satisfied; a member is a signatory or a nested subRule" ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:signatory ;
+        sh:name "signatory" ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path ebwv:subRule ;
+        sh:name "sub rule" ;
+        sh:node ebwvsh:AssignmentRuleShape ;
+    ] ;
+
+    # a rule must have at least one member, otherwise its threshold is unsatisfiable
+    sh:or (
+        [ sh:property [ sh:path ebwv:signatory ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path ebwv:subRule   ; sh:minCount 1 ] ]
+    ) ;
+.
+
+####################################################################################
+# Legal grounding carried in the terms of use (model sections 7 and 9)
+####################################################################################
+
+ebwvsh:LegalBasisShape
+    a sh:NodeShape ;
+    rdfs:label "Legal basis shape" ;
+    sh:targetClass ebwv:LegalBasis ;
+    sh:closed false ;
+    sh:property [
+        sh:path ebwv:legalBasisType ;
+        sh:name "legal basis type" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:legalBasisDate ;
+        sh:datatype xsd:date ;
+        sh:maxCount 1 ;
+    ] ;
+    # range is xsd:anyURI in the vocabulary, so the value is a typed literal, not an IRI node
+    sh:property [
+        sh:path ebwv:legalBasisReference ;
+        sh:datatype xsd:anyURI ;
+        sh:maxCount 1 ;
+    ] ;
+.
+
+ebwvsh:FormalRequirementShape
+    a sh:NodeShape ;
+    rdfs:label "Formal requirement shape" ;
+    sh:targetClass ebwv:FormalRequirement ;
+    sh:closed false ;
+    sh:property [
+        sh:path ebwv:requiredForm ;
+        sh:name "required form" ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:formSatisfied ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ebwv:registrationRequired ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] ;
+.

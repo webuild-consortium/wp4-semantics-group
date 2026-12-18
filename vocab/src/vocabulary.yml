@@ -43,6 +43,11 @@ class:
     label: Agent
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/agent
 
+  - id: AssignmentRule
+    label: assignment rule
+    comment: the configuration describing how several authorised persons must act together, for example that A may act alone, that A and B must act jointly, that any two members of a board may act jointly, or that A must act together with either B or C. A rule has members&colon; each signatory is a member, and each nested rule given by subRule is a member. A member is satisfied when the signatory signs, or when the nested rule is itself satisfied. The rule is satisfied when at least minimumSignatories of its members are satisfied. Nesting makes combinations of joint and alternative representation machine-interpretable rather than a textual limitation.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/assignmentrule
+
   - id: AttestationLegalCategory
     label: Attestation Legal Category
     comment: a categorization of electronic attestations of attributes into three primary types, each associated with a distinct level of assurance and legal effect
@@ -216,6 +221,11 @@ class:
     label: role of dataspace member
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/dataspacerole
 
+  - id: DelegationRule
+    label: delegation rule
+    comment: the conditions under which the authorised person may subdelegate the authorisation or appoint a further authorised person, including partial delegation, delegation of certain scopes only, or a limited number of delegation steps. A person cannot delegate greater authority than the authority that person validly holds.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/delegationrule
+
   - id: DeliveryType
     label: delivery type
     comment: indicates whether a KYC delivery represents a researched product or a research that was aborted
@@ -365,14 +375,31 @@ class:
     comment: Additional supporting information about claims allowing the verifier to establish the confidence with which it relies on the claims. The EvidenceData records how information was verified, naming the source, the verified claims and the verification date.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/evidencedata
 
+  - id: FinancialScopeOfPower
+    label: financial scope of power
+    upper_value: ScopeOfPower
+    comment: a scope of power authorising the mandatee to act in financial matters on behalf of the represented entity, constrained by the types of transaction that are permitted and by a maximum monetary amount. Limitations that cannot be expressed this way are given as a separate GenericScopeOfPower.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/financialscopeofpower
+
   - id: FinancialYear
     label: financial year
     comment: an annual financial statement (Geschäftsjahr) of the focus legal entity, reporting size class, revenue, operating result, balance sheet total, headcount and the statement date
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/financialyear
 
+  - id: FormalRequirement
+    label: formal requirement
+    comment: a formal requirement imposed by applicable national law on the drawing up, amendment or revocation of a power of attorney, such as written form, a qualified electronic signature, notarial intervention, registration or certification, together with evidence that it has been fulfilled
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/formalrequirement
+
   - id: GeneralPartner
     label: General Partner
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/generalpartner
+
+  - id: GenericScopeOfPower
+    label: generic scope of power
+    upper_value: ScopeOfPower
+    comment: a scope of power described freely by the acts it permits together with the constraints that limit them, used where the authority does not fall under a specialised scope such as EuScopeOfPower or FinancialScopeOfPower
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/genericscopeofpower
 
   - id: GLN
     label: Global Location Number
@@ -788,6 +815,11 @@ class:
     comment: the collection of KYC-specific attributes of a legal entity, such as liquidation and insolvency status, foundation or trust indicators, register identification and capital-market orientation. Company is a subclass of KycLegalEntity and therefore inherits these attributes alongside the core attributes it inherits from EconomicOperator.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/kyclegalentity
 
+  - id: LegalBasis
+    label: legal basis
+    comment: the legal act or instrument establishing the authority, described in a structured way by its type, reference, date, formalising authority and jurisdiction. It distinguishes an authority with external legal effects from a purely internal or technical authorisation.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/legalbasis
+
   - id: LegalEntity
     label: legal entity recognized by law
     comment: A legal entity is any individual, company, or organization recognized by law. It possesses distinct rights and responsibilities, meaning it can own property, enter into contracts, incur debts, pay taxes, and sue or be sued in court.
@@ -1019,6 +1051,11 @@ class:
               }
             }
           }
+
+  - id: ModeOfExercise
+    label: mode of exercise
+    comment: the way in which the mandatee may exercise the authorisation, for example alone, jointly with others, by any one of a defined group, by at least a minimum number of them, or by all of them acting unanimously. It states how the power may be used&colon; the concrete configuration of who must sign together is given by the AssignmentRule in the terms of use.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/modeofexercise
 
   - id: MonetaryAmount
     label: Monetary Amount
@@ -1281,7 +1318,7 @@ class:
   - id: PowerOfAttorney
     label: Power of attorney
     upper_value: cred:CredentialSubject
-    comment: A power of attorney is a verifiable authorisation that allows a principal (a natural person) or group of principals to delegate authority to a mandatee (a natural person). The power of attorney must be signed by the principal. If the power of attorney is given by a group of principals, each principal must sign it. A power of attorney is limited in scope. It enables the mandatee to represent or act on behalf of the principals within this scope.<br> The power of attorney must prove that the principals are legitimate holders of the power they are delegating. Proof of provenance must be provided in the credential to establish this trust.
+    comment: A power of attorney is a verifiable authorisation that allows a principal (a natural person) or group of principals to delegate authority to a mandatee (a natural person). The power of attorney must be signed by the principal. If the power of attorney is given by a group of principals, each principal must sign it. A power of attorney is limited in scope. It enables the mandatee to represent or act on behalf of the principals within this scope.<br> The power of attorney must prove that the principals are legitimate holders of the power they are delegating. Proof of provenance must be provided in the credential to establish this trust.<br> Two statuses must be distinguished&colon; the status of the attestation itself, which is expressed with the credential status mechanism of the Verifiable Credential Data Model (credentialStatus) and covers revocation and suspension of the credential, and the legal status of the power of attorney, which must be verified against the competentAuthority recognised under the applicable national law or against the source recorded in the evidence of the credential (EvidenceData). A technically valid credential does not prove that the underlying power of attorney is still legally effective.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/powerofattorney
     example:
       - label: PowerOfAttorney given by a single legal representative (alone)
@@ -1953,9 +1990,15 @@ class:
           }
 
   - id: EuScopeOfPower
-    label: scope of power
-    comment: the scope of power delegated to a mandatee in the context of representing a company in the cases defined in European Union company law Directive (EU) 2017/1132 amended by DIRECTIVE (EU) 2019/2121
+    label: EU scope of power
+    upper_value: ScopeOfPower
+    comment: a scope of power defined by European Union company law, namely the cases set out in Directive (EU) 2017/1132 as amended by Directive (EU) 2019/2121. It is a specialisation of ScopeOfPower whose permitted acts are given by a fixed code list rather than described individually.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/euscopeofpower
+
+  - id: ScopeOfPower
+    label: scope of power
+    comment: the abstract description of what the authorised person is allowed to do. It carries no attributes of its own&colon; a scope is always given as one of its specialisations, namely GenericScopeOfPower for a freely described, constrained scope, EuScopeOfPower for the cases defined by European Union company law, or FinancialScopeOfPower for financial authority.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower
 
   - id: Share
     label: share
@@ -2047,9 +2090,17 @@ individual:   # code lists
 
   - id: Alone
     label: Alone
-    type: TypeOfRepresentation
-    comment: the representative can bind the company or principal alone, with their signature only.
+    type:
+      - TypeOfRepresentation
+      - ModeOfExercise
+    comment: the representative or mandatee can bind the company or principal alone, with their signature only.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/alone
+
+  - id: AnyOfGroup
+    label: any of group
+    type: ModeOfExercise
+    comment: any one person of a defined group may exercise the authorisation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/anyofgroup
 
   - id: CEO
     label: Chief Executive Officer
@@ -2163,9 +2214,17 @@ individual:   # code lists
 
   - id: Jointly
     label: Jointly
-    type: TypeOfRepresentation
+    type:
+      - TypeOfRepresentation
+      - ModeOfExercise
     comment: the representative can only act together with one or more other authorised representatives. A typical rule is "two managing directors jointly."
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/jointly
+
+  - id: MinimumNumber
+    label: minimum number
+    type: ModeOfExercise
+    comment: the authorisation must be exercised by at least a minimum number of persons, given by minimumSignatories
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/minimumnumber
 
   - id: OnboardingServiceProvider
     label: Onboarding Service Provider
@@ -2210,6 +2269,12 @@ individual:   # code lists
     label: Temporary
     type: TypeOfEmployment
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/temporary
+
+  - id: Unanimous
+    label: unanimous
+    type: ModeOfExercise
+    comment: the authorisation must be exercised by all persons concerned acting unanimously
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/unanimous
 
 property:
   - id: a1
@@ -2448,6 +2513,121 @@ property:
     range: xsd:string
     comment: company category (Gesellschaftsart) of the legal entity
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/companycategory
+
+  - id: competentAuthority
+    label: competent authority
+    domain: PowerOfAttorney
+    range:
+      - PublicSectorBody
+      - LegalEntity
+    comment: the authority recognised under applicable national law as competent to formalise, register, certify or officially verify the power of attorney. It is distinct from the authentic source and from the issuer of the attestation.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/competentauthority
+
+  - id: constraint
+    label: constraint
+    domain: GenericScopeOfPower
+    range: IRI
+    comment: a limitation that constrains the scope of power. The class of the referenced node states which kind of limitation it is&colon; a BankAccount limits the authority to an account, an Address or Location limits it territorially, a PeriodOfTime limits it in time, and a MonetaryAmount limits the value that may be committed.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/constraint
+
+  - id: delegableScope
+    label: delegable scope
+    domain: DelegationRule
+    range: ScopeOfPower
+    comment: the scope of power that may be passed on, where only part of the authority may be delegated. It is given only for partial delegation&colon; where it is absent the whole scope carrying the delegation rule may be delegated.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/delegablescope
+
+  - id: delegationAllowed
+    label: delegation allowed
+    domain: PowerOfAttorney
+    range: xsd:boolean
+    comment: whether the authorised person may subdelegate the authorisation or appoint a further authorised person
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/delegationallowed
+
+  - id: delegationRule
+    label: delegation rule
+    domain: ScopeOfPower
+    range: DelegationRule
+    comment: the conditions under which this scope of power may be delegated. Delegation is governed per scope&colon; a power of attorney may allow one of its scopes to be passed on while another may not.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/delegationrule
+
+  - id: formSatisfied
+    label: form satisfied
+    domain: FormalRequirement
+    range: xsd:boolean
+    comment: whether the required form has been fulfilled
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/formsatisfied
+
+  - id: legalBasisDate
+    label: legal basis date
+    domain: LegalBasis
+    range: xsd:date
+    comment: the date of the legal act or instrument establishing the authority
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/legalbasisdate
+
+  - id: legalBasisReference
+    label: legal basis reference
+    domain: LegalBasis
+    range: xsd:anyURI
+    comment: a link or reference to the underlying legal source, where legally and technically possible
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/legalbasisreference
+
+  - id: legalBasisType
+    label: legal basis type
+    domain: LegalBasis
+    range: xsd:string
+    comment: the type of legal act or instrument establishing the authority, for example a notarial deed, a corporate decision, a court order or a public administration decision
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/legalbasistype
+
+  - id: maximumAmount
+    label: maximum amount
+    domain: FinancialScopeOfPower
+    range: MonetaryAmount
+    comment: the maximum monetary amount that the authorised person may commit, for example the maximum value of a single transaction. It may be repeated to express the same ceiling in several currencies.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/maximumamount
+
+  - id: maximumDelegationDepth
+    label: maximum delegation depth
+    domain: DelegationRule
+    range: xsd:integer
+    comment: the maximum number of further delegation steps permitted, where delegation may only occur a limited number of times
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/maximumdelegationdepth
+
+  - id: minimumSignatories
+    label: minimum signatories
+    domain:
+      - AssignmentRule
+      - DelegationRule
+    range: xsd:integer
+    comment: the minimum number of members that must be satisfied. For an AssignmentRule a member is a signatory or a nested subRule, so the threshold counts satisfied members rather than persons alone.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/minimumsignatories
+
+  - id: modeOfExercise
+    label: mode of exercise
+    domain: PowerOfAttorney
+    range: ModeOfExercise
+    one_of:
+      - Alone
+      - Jointly
+      - AnyOfGroup
+      - MinimumNumber
+      - Unanimous
+    comment: the way in which the mandatee may exercise the authorisation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/modeofexercise
+
+  - id: permittedAct
+    label: permitted act
+    domain: GenericScopeOfPower
+    range: xsd:string
+    comment: the act or category of acts that the authorised person is allowed to perform
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/permittedact
+
+  - id: permittedTransaction
+    label: permitted transaction
+    domain: FinancialScopeOfPower
+    range: xsd:string
+    comment: a type of financial transaction that the authorised person is allowed to carry out, for example a credit transfer, a direct debit or a securities order. It may be repeated where several transaction types are permitted.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/permittedtransaction
 
   - id: registeredCompanyId
     label: registered company id
@@ -3057,6 +3237,8 @@ property:
       - A1Certificate
       - WorkAssignment
       - PublicSectorBody
+      - PowerOfAttorney
+      - LegalBasis
     range:
       - CountryCode
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/jurisdiction
@@ -3251,8 +3433,8 @@ property:
     label: mandatee
     domain: PowerOfAttorney
     range:
-      - NaturalPerson
-    comment: The person who gets power.
+      - LegalEntity
+    comment: The person or entity who receives the power and is authorised to act on behalf of the represented entity (the authorised person or attorney).
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/mandatee
 
   - id: marketIdentificationCode
@@ -3480,8 +3662,8 @@ property:
     label: principal
     domain: PowerOfAttorney
     range:
-      - NaturalPerson
-    comment: The person or the group (list) of persons who gives power.
+      - LegalEntity
+    comment: The person, entity or the group (list) of them who grants or establishes the power of attorney (the authoriser). Where the represented entity is a legal person, the principal may be one or more natural persons acting on its behalf; the principal is therefore not necessarily the representedEntity.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/principal
 
   - id: processingNote
@@ -3586,6 +3768,20 @@ property:
     comment: classification / description of the register type
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/registertypedescription
 
+  - id: registrationReference
+    label: registration reference
+    domain: FormalRequirement
+    range: xsd:string
+    comment: the reference under which the power of attorney is registered, where registration is required
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/registrationreference
+
+  - id: registrationRequired
+    label: registration required
+    domain: FormalRequirement
+    range: xsd:boolean
+    comment: whether registration is required under applicable national law
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/registrationrequired
+
   - id: regulatedId
     label: regulated id
     domain: Regulator
@@ -3659,6 +3855,20 @@ property:
     range: PeriodOfTime
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/reportingperiod
 
+  - id: representedEntity
+    label: represented entity
+    domain: PowerOfAttorney
+    range: LegalEntity
+    comment: the person or entity on whose behalf the authorised person acts. It is independent from the person who technically creates or initiates the authorisation; where a company grants a power of attorney the company is the represented entity, while the natural person acting for it is the principal.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/representedentity
+
+  - id: requiredForm
+    label: required form
+    domain: FormalRequirement
+    range: xsd:string
+    comment: the form required under applicable national law, for example written form, a qualified electronic signature or notarial intervention
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/requiredform
+
   - id: researchedSuccessorId
     label: researched successor id
     domain: KycLegalEntity
@@ -3686,6 +3896,13 @@ property:
     range: MonetaryAmount
     comment: revenue (Umsatzerlöse) of the focus legal entity in the financial year
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/revenue
+
+  - id: revocable
+    label: revocable
+    domain: PowerOfAttorney
+    range: xsd:boolean
+    comment: whether the power of attorney may be revoked under the applicable national law. Whether it has in fact been revoked is not asserted here&colon; the status of the attestation is carried by the credential status mechanism of the Verifiable Credential Data Model, while the legal status of the power of attorney itself must be verified against the competentAuthority or the source recorded in the evidence of the credential (EvidenceData).
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/revocable
 
   - id: role
     label: role of the entity (e.g. the role of a legal representative in the company or the role of a dataspace member in the dataspace)
@@ -3718,8 +3935,8 @@ property:
   - id: scopeOfPower
     label: scope of power
     domain: PowerOfAttorney
-    range: EuScopeOfPower
-    comment: The scope of the power given to a mandatee.
+    range: ScopeOfPower
+    comment: The scope of the power given to a mandatee, given either as a generic ScopeOfPower or as one of its specialisations, such as EuScopeOfPower for the cases defined in European Union company law or FinancialScopeOfPower for financial authority.
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/scopeofpower
 
   - id: share
@@ -3746,6 +3963,13 @@ property:
     range: ShareInFocus
     comment: the holder's total capital and voting share in the focus legal entity
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/shareinfocustotal
+
+  - id: signatory
+    label: signatory
+    domain: AssignmentRule
+    range: LegalEntity
+    comment: a person or entity that takes part in the joint exercise of the authorisation
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/signatory
 
   - id: socialRepresentative
     label: social representative
@@ -3808,6 +4032,13 @@ property:
     comment: a listing of the legal entity on a stock exchange
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/stockexchangelisting
 
+  - id: subRule
+    label: sub rule
+    domain: AssignmentRule
+    range: AssignmentRule
+    comment: a nested assignment rule that forms one member of the enclosing rule. It is satisfied when its own threshold is met, which allows alternatives to be combined with joint representation, for example that A must act together with either B or C.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/subrule
+
   - id: subscribedCapital
     label: subscribed capital
     domain:
@@ -3847,6 +4078,7 @@ property:
     label: terms of use
     domain: VerifiableCredential
     range: GovernanceRulebook
+    comment: the terms under which the credential may be used. For a power of attorney these are the legal basis of the authority (LegalBasis), the formal requirements imposed by national law (FormalRequirement) and the rule governing joint exercise (AssignmentRule). The class of the referenced node states which kind of term it is. termsOfUse is defined by the Verifiable Credential Data Model, so this vocabulary does not restrict its range&colon; the admissible classes are enforced by the SHACL shape of the respective credential.
     defined_by: https://www.w3.org/TR/vc-data-model-2.0/#terms-of-use
 
   - id: thoroughfare
@@ -3890,6 +4122,13 @@ property:
     range: TransparencyRegisterExtract
     comment: a transparency register extract obtained for the focus legal entity
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/transparencyregisterextract
+
+  - id: underlyingAuthorityReference
+    label: underlying authority reference
+    domain: PowerOfAttorney
+    range: xsd:anyURI
+    comment: a reference to the underlying legal act or instrument that established the authorisation. The electronic attestation may represent or evidence the authorisation but does not necessarily constitute the underlying legal act itself.
+    defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/underlyingauthorityreference
 
   - id: vatRegistrationUnitType
     label: vat registration unit type
@@ -4040,7 +4279,7 @@ datatype:
   - id: Euid
     label: EUID
     upper_value: xsd:string
-    pattern: '[A-Z]{2}[A-Z0-9]+\.[A-Z0-9]+'
+    pattern: '[A-Z]{2}[A-Z0-9]+[.][A-Z0-9]+'
     comment: The European Unique Identifier (EUID) for companies based on a standardized format defined by the Business Registers Interconnection System (BRIS) and ISO 6523. It consists of three parts&colon;<li>Country Code&colon; An ISO 3166-1 alpha-2 code indicating the member state (e.g., DE for Germany, or EL for Greece).</li><li>Register Code / Court Identifier&colon; A code identifying the specific national or regional trade/commercial register or court (e.g., R3306 or K1101 in Germany).</li><li>Company Register Identifier&colon; The unique national registration number assigned to the company by that register (e.g., HRB12345 or HRB123456).</li> Part 2 and 3 are separated by a dot&colon; DEK1101.HRB12345 - Germany | local court cologne | HRB12345
     defined_by: https://sanastot.suomi.fi/en/terminology/webuild/concept/euid
 
